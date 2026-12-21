@@ -1,0 +1,1352 @@
+{
+  "tabular_benchmarks": [
+    {
+      "repo_id": "Mireu-Lab/UNSW-NB15",
+      "revision": "3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0",
+      "sha256_verified": true,
+      "verification_status": "VERIFIED",
+      "import_report": {
+        "total_records_seen": 82332,
+        "truncated_to_max_records": true,
+        "sampling_strategy": "stratified",
+        "sampling_seed": 42,
+        "max_records_cap": 5000,
+        "full_population_label_distribution": {
+          "Normal": 37000,
+          "Generic": 18871,
+          "Exploits": 11132,
+          "Fuzzers": 6062,
+          "DoS": 4089,
+          "Reconnaissance": 3496,
+          "Analysis": 677,
+          "Backdoor": 583,
+          "Shellcode": 378,
+          "Worms": 44
+        },
+        "sampled_label_distribution": {
+          "Normal": 2247,
+          "Generic": 1146,
+          "Exploits": 676,
+          "Fuzzers": 368,
+          "DoS": 248,
+          "Reconnaissance": 212,
+          "Analysis": 41,
+          "Backdoor": 36,
+          "Shellcode": 23,
+          "Worms": 3
+        },
+        "imported_records": 5000,
+        "duplicate_records": 0,
+        "rejected_records": 0,
+        "missing_field_counts": {},
+        "validation_errors": [],
+        "file_sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559"
+      },
+      "quality_label_dist": {
+        "malicious": 2132,
+        "suspicious": 621,
+        "benign": 2247
+      },
+      "original_label_dist": {
+        "Normal": 2247,
+        "Generic": 1146,
+        "Exploits": 676,
+        "Fuzzers": 368,
+        "DoS": 248,
+        "Reconnaissance": 212,
+        "Analysis": 41,
+        "Backdoor": 36,
+        "Shellcode": 23,
+        "Worms": 3
+      },
+      "split_metadata": {
+        "strategy": "random_seeded_deduplicated",
+        "seed": 42,
+        "ratios": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        },
+        "counts": {
+          "train": 3500,
+          "validation": 750,
+          "test": 750
+        },
+        "cross_split_duplicate_hashes": 0
+      },
+      "evaluation": {
+        "split_evaluated": "test",
+        "is_primary_eligible": false,
+        "records_evaluated": 0,
+        "excluded_unknown_labels": 0,
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "accuracy": null,
+        "false_positive_rate": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "applicable_rule_count": 0,
+        "not_applicable_rule_count": 7,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          }
+        ],
+        "limitations": [
+          "All 7 production detection rules are NOT_APPLICABLE to this dataset schema; aggregate Precision/Recall/F1/Accuracy/FPR are intentionally reported as N/A."
+        ]
+      }
+    },
+    {
+      "repo_id": "logtriage/security-log-samples",
+      "revision": "852d1f7684431947b7e325a7e3f798129c34e6cb",
+      "sha256_verified": true,
+      "verification_status": "VERIFIED",
+      "import_report": {
+        "total_records_seen": 114,
+        "truncated_to_max_records": false,
+        "sampling_strategy": "full",
+        "sampling_seed": null,
+        "max_records_cap": null,
+        "full_population_label_distribution": {
+          "benign": 54,
+          "malicious": 60
+        },
+        "sampled_label_distribution": {
+          "benign": 54,
+          "malicious": 60
+        },
+        "imported_records": 114,
+        "duplicate_records": 0,
+        "rejected_records": 0,
+        "missing_field_counts": {
+          "sigma_rules": 47
+        },
+        "validation_errors": [],
+        "file_sha256": "f38ec0d1f26320b47d90bf5663f8119b1ee87f01a3bb489beb67ca2d7dff9a18"
+      },
+      "quality_label_dist": {
+        "benign": 54,
+        "malicious": 60
+      },
+      "original_label_dist": {
+        "malicious": 60,
+        "benign": 54
+      },
+      "split_metadata": {
+        "strategy": "random_seeded_deduplicated",
+        "seed": 42,
+        "ratios": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        },
+        "counts": {
+          "train": 79,
+          "validation": 17,
+          "test": 18
+        },
+        "cross_split_duplicate_hashes": 0
+      },
+      "evaluation": {
+        "split_evaluated": "test",
+        "is_primary_eligible": false,
+        "records_evaluated": 0,
+        "excluded_unknown_labels": 0,
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "accuracy": null,
+        "false_positive_rate": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "applicable_rule_count": 0,
+        "not_applicable_rule_count": 7,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks IP addresses, timestamps, process/user context, and native log/IDS signatures.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          }
+        ],
+        "limitations": [
+          "All 7 production detection rules are NOT_APPLICABLE to this dataset schema; aggregate Precision/Recall/F1/Accuracy/FPR are intentionally reported as N/A."
+        ]
+      }
+    },
+    {
+      "repo_id": "mldiakhame/suricata-alerts-ctu-13",
+      "revision": "6e3c25e17d43e57bbc22b2d181d5030a3181df47",
+      "sha256_verified": true,
+      "verification_status": "UNVERIFIED",
+      "import_report": {
+        "total_records_seen": 536,
+        "truncated_to_max_records": false,
+        "sampling_strategy": "full",
+        "sampling_seed": null,
+        "max_records_cap": null,
+        "full_population_label_distribution": {
+          "YES": 268,
+          "NO": 268
+        },
+        "sampled_label_distribution": {
+          "YES": 268,
+          "NO": 268
+        },
+        "imported_records": 386,
+        "duplicate_records": 150,
+        "rejected_records": 0,
+        "missing_field_counts": {},
+        "validation_errors": [],
+        "file_sha256": "88b390a435879d543c3605739fb289af956660f5c2b6a3b321897f07f4cae498"
+      },
+      "quality_label_dist": {
+        "unknown": 386
+      },
+      "original_label_dist": {
+        "NO": 268,
+        "YES": 118
+      },
+      "split_metadata": {
+        "strategy": "random_seeded_deduplicated",
+        "seed": 42,
+        "ratios": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        },
+        "counts": {
+          "train": 270,
+          "validation": 57,
+          "test": 59
+        },
+        "cross_split_duplicate_hashes": 0
+      },
+      "evaluation": {
+        "split_evaluated": "test",
+        "is_primary_eligible": false,
+        "records_evaluated": 0,
+        "excluded_unknown_labels": 59,
+        "precision": null,
+        "recall": null,
+        "f1_score": null,
+        "accuracy": null,
+        "false_positive_rate": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "applicable_rule_count": 0,
+        "not_applicable_rule_count": 7,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "No labeled records available to evaluate.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          }
+        ],
+        "limitations": [
+          "Dataset verification_status is 'UNVERIFIED'. Results are informational only and NOT eligible for primary benchmark claims.",
+          "All 7 production detection rules are NOT_APPLICABLE to this dataset schema; aggregate Precision/Recall/F1/Accuracy/FPR are intentionally reported as N/A."
+        ]
+      }
+    }
+  ],
+  "logtriage_raw_samples": [
+    {
+      "telemetry_type": "linux_auth",
+      "source_files": [
+        "samples/auth-log/benign/authlog_normal.log",
+        "samples/auth-log/malicious/authlog_brute_force.log"
+      ],
+      "parsed_records": 47,
+      "duplicates": 0,
+      "parse_errors_count": 0,
+      "parse_errors_sample": [],
+      "quality_label_dist": {
+        "benign": 20,
+        "malicious": 27
+      },
+      "evaluation": {
+        "split_evaluated": "all",
+        "is_primary_eligible": false,
+        "records_evaluated": 47,
+        "excluded_unknown_labels": 0,
+        "precision": 0.8621,
+        "recall": 0.9259,
+        "f1_score": 0.8929,
+        "accuracy": 0.8723,
+        "false_positive_rate": 0.2,
+        "confusion_matrix": {
+          "tp": 25,
+          "fp": 4,
+          "tn": 16,
+          "fn": 2
+        },
+        "applicable_rule_count": 2,
+        "not_applicable_rule_count": 5,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain FIM/Sysmon file-event telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Rule requires source_system in ['suricata']; dataset contains ['linux_auth', 'linux_syslog'].",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "APPLICABLE",
+            "applicability_reason": "Linux authentication/sudo telemetry present.",
+            "tp": 3,
+            "fp": 4,
+            "tn": 16,
+            "fn": 24,
+            "precision": 0.4286,
+            "recall": 0.1111,
+            "f1_score": 0.1765,
+            "accuracy": 0.4043,
+            "false_positive_rate": 0.2
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "APPLICABLE",
+            "applicability_reason": "Linux/Wazuh SSH authentication telemetry present.",
+            "tp": 22,
+            "fp": 0,
+            "tn": 20,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.8148,
+            "f1_score": 0.898,
+            "accuracy": 0.8936,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks Suricata/Wazuh/Sysmon network telemetry with IP indicators.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Windows/Sysmon command-line telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Windows Security EventID 4625/logon telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          }
+        ],
+        "limitations": [
+          "5/7 rule(s) marked NOT_APPLICABLE for this telemetry type and excluded from aggregate firing."
+        ],
+        "note": "File-level labels from LogTriage paired benign/malicious samples. A malicious file may contain auxiliary benign/info lines (e.g., Suricata flow line, Linux Accepted/sudo line), so per-event FN reflects both rule specificity and file-level labeling granularity."
+      }
+    },
+    {
+      "telemetry_type": "suricata",
+      "source_files": [
+        "samples/suricata/benign/suricata_normal_traffic.json",
+        "samples/suricata/malicious/suricata_port_scan.json"
+      ],
+      "parsed_records": 14,
+      "duplicates": 0,
+      "parse_errors_count": 0,
+      "parse_errors_sample": [],
+      "quality_label_dist": {
+        "benign": 6,
+        "malicious": 8
+      },
+      "evaluation": {
+        "split_evaluated": "all",
+        "is_primary_eligible": false,
+        "records_evaluated": 14,
+        "excluded_unknown_labels": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1_score": 0.6667,
+        "accuracy": 0.7143,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 4,
+          "fp": 0,
+          "tn": 6,
+          "fn": 4
+        },
+        "applicable_rule_count": 2,
+        "not_applicable_rule_count": 5,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain FIM/Sysmon file-event telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Suricata/IDS signature telemetry present.",
+            "tp": 3,
+            "fp": 0,
+            "tn": 6,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.375,
+            "f1_score": 0.5455,
+            "accuracy": 0.6429,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Linux sudo telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain SSH authentication log telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "APPLICABLE",
+            "applicability_reason": "Network/IDS/C2 telemetry with IP indicators present.",
+            "tp": 1,
+            "fp": 0,
+            "tn": 6,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1_score": 0.2222,
+            "accuracy": 0.5,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Windows/Sysmon command-line telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Windows Security EventID 4625/logon telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          }
+        ],
+        "limitations": [
+          "5/7 rule(s) marked NOT_APPLICABLE for this telemetry type and excluded from aggregate firing."
+        ],
+        "note": "File-level labels from LogTriage paired benign/malicious samples. A malicious file may contain auxiliary benign/info lines (e.g., Suricata flow line, Linux Accepted/sudo line), so per-event FN reflects both rule specificity and file-level labeling granularity."
+      }
+    },
+    {
+      "telemetry_type": "sysmon_xml",
+      "source_files": [
+        "samples/sysmon/benign/sysmon_normal.xml",
+        "samples/sysmon/malicious/sysmon_attack.xml"
+      ],
+      "parsed_records": 8,
+      "duplicates": 0,
+      "parse_errors_count": 0,
+      "parse_errors_sample": [],
+      "quality_label_dist": {
+        "benign": 3,
+        "malicious": 5
+      },
+      "evaluation": {
+        "split_evaluated": "all",
+        "is_primary_eligible": false,
+        "records_evaluated": 8,
+        "excluded_unknown_labels": 0,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1_score": 0.5714,
+        "accuracy": 0.625,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 3
+        },
+        "applicable_rule_count": 4,
+        "not_applicable_rule_count": 3,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Sysmon/Wazuh host or file-integrity telemetry present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 5,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.375,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Rule requires source_system in ['suricata']; dataset contains ['sysmon'].",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Linux sudo telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain SSH authentication log telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "APPLICABLE",
+            "applicability_reason": "Network/IDS/C2 telemetry with IP indicators present.",
+            "tp": 1,
+            "fp": 0,
+            "tn": 3,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1_score": 0.3333,
+            "accuracy": 0.5,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows/Sysmon process/command-line telemetry present.",
+            "tp": 1,
+            "fp": 0,
+            "tn": 3,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1_score": 0.3333,
+            "accuracy": 0.5,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows Security/EVTX logon telemetry present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 5,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.375,
+            "false_positive_rate": 0.0
+          }
+        ],
+        "limitations": [
+          "3/7 rule(s) marked NOT_APPLICABLE for this telemetry type and excluded from aggregate firing."
+        ],
+        "note": "File-level labels from LogTriage paired benign/malicious samples. A malicious file may contain auxiliary benign/info lines (e.g., Suricata flow line, Linux Accepted/sudo line), so per-event FN reflects both rule specificity and file-level labeling granularity."
+      }
+    },
+    {
+      "telemetry_type": "wazuh",
+      "source_files": [
+        "samples/wazuh/benign/wazuh_normal.json",
+        "samples/wazuh/malicious/wazuh_brute_force.json"
+      ],
+      "parsed_records": 9,
+      "duplicates": 0,
+      "parse_errors_count": 0,
+      "parse_errors_sample": [],
+      "quality_label_dist": {
+        "benign": 3,
+        "malicious": 6
+      },
+      "evaluation": {
+        "split_evaluated": "all",
+        "is_primary_eligible": false,
+        "records_evaluated": 9,
+        "excluded_unknown_labels": 0,
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1_score": 0.5455,
+        "accuracy": 0.4444,
+        "false_positive_rate": 0.6667,
+        "confusion_matrix": {
+          "tp": 3,
+          "fp": 2,
+          "tn": 1,
+          "fn": 3
+        },
+        "applicable_rule_count": 6,
+        "not_applicable_rule_count": 1,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Sysmon/Wazuh host or file-integrity telemetry present.",
+            "tp": 0,
+            "fp": 1,
+            "tn": 2,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.2222,
+            "false_positive_rate": 0.3333
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Rule requires source_system in ['suricata']; dataset contains ['wazuh'].",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "APPLICABLE",
+            "applicability_reason": "Linux authentication/sudo telemetry present.",
+            "tp": 0,
+            "fp": 1,
+            "tn": 2,
+            "fn": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.2222,
+            "false_positive_rate": 0.3333
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "APPLICABLE",
+            "applicability_reason": "Linux/Wazuh SSH authentication telemetry present.",
+            "tp": 3,
+            "fp": 0,
+            "tn": 3,
+            "fn": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.6667,
+            "accuracy": 0.6667,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "APPLICABLE",
+            "applicability_reason": "Network/IDS/C2 telemetry with IP indicators present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 6,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.3333,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows/Sysmon process/command-line telemetry present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 6,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.3333,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows Security/EVTX logon telemetry present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 6,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.3333,
+            "false_positive_rate": 0.0
+          }
+        ],
+        "limitations": [
+          "1/7 rule(s) marked NOT_APPLICABLE for this telemetry type and excluded from aggregate firing."
+        ],
+        "note": "File-level labels from LogTriage paired benign/malicious samples. A malicious file may contain auxiliary benign/info lines (e.g., Suricata flow line, Linux Accepted/sudo line), so per-event FN reflects both rule specificity and file-level labeling granularity."
+      }
+    },
+    {
+      "telemetry_type": "windows_evtx_xml",
+      "source_files": [
+        "samples/evtx/benign/windows_normal_logons.xml",
+        "samples/evtx/malicious/windows_brute_force.xml",
+        "samples/evtx/malicious/windows_kerberoasting.xml"
+      ],
+      "parsed_records": 34,
+      "duplicates": 0,
+      "parse_errors_count": 0,
+      "parse_errors_sample": [],
+      "quality_label_dist": {
+        "benign": 7,
+        "malicious": 27
+      },
+      "evaluation": {
+        "split_evaluated": "all",
+        "is_primary_eligible": false,
+        "records_evaluated": 34,
+        "excluded_unknown_labels": 0,
+        "precision": 1.0,
+        "recall": 0.4815,
+        "f1_score": 0.65,
+        "accuracy": 0.5882,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 7,
+          "fn": 14
+        },
+        "applicable_rule_count": 2,
+        "not_applicable_rule_count": 5,
+        "per_rule_results": [
+          {
+            "rule_key": "RULE-FILE-INTEGRITY",
+            "name": "File Integrity Modification",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain FIM/Sysmon file-event telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-NETWORK-SCAN",
+            "name": "Network Scanning & Reconnaissance",
+            "severity": "medium",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Rule requires source_system in ['suricata']; dataset contains ['windows_security'].",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-PRIVILEGE-SUDO",
+            "name": "Linux Privilege Elevation via Sudo",
+            "severity": "low",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain Linux sudo telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SSH-BRUTE-FORCE",
+            "name": "SSH Brute-Force Attempts",
+            "severity": "high",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset does not contain SSH authentication log telemetry.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-NETWORK",
+            "name": "Suspicious Network Communication / C2 Indicators",
+            "severity": "critical",
+            "status": "NOT_APPLICABLE",
+            "applicability_reason": "Dataset lacks Suricata/Wazuh/Sysmon network telemetry with IP indicators.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1_score": null,
+            "accuracy": null,
+            "false_positive_rate": null
+          },
+          {
+            "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+            "name": "Suspicious PowerShell Execution",
+            "severity": "high",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows/Sysmon process/command-line telemetry present.",
+            "tp": 0,
+            "fp": 0,
+            "tn": 7,
+            "fn": 27,
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "accuracy": 0.2059,
+            "false_positive_rate": 0.0
+          },
+          {
+            "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+            "name": "Windows Failed Logon Activity",
+            "severity": "medium",
+            "status": "APPLICABLE",
+            "applicability_reason": "Windows Security/EVTX logon telemetry present.",
+            "tp": 13,
+            "fp": 0,
+            "tn": 7,
+            "fn": 14,
+            "precision": 1.0,
+            "recall": 0.4815,
+            "f1_score": 0.65,
+            "accuracy": 0.5882,
+            "false_positive_rate": 0.0
+          }
+        ],
+        "limitations": [
+          "5/7 rule(s) marked NOT_APPLICABLE for this telemetry type and excluded from aggregate firing."
+        ],
+        "note": "File-level labels from LogTriage paired benign/malicious samples. A malicious file may contain auxiliary benign/info lines (e.g., Suricata flow line, Linux Accepted/sudo line), so per-event FN reflects both rule specificity and file-level labeling granularity."
+      }
+    }
+  ]
+}

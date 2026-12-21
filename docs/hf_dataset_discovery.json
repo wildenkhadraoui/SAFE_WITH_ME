@@ -1,0 +1,395 @@
+{
+  "CICIDS2017": [
+    {
+      "id": "bvsam/cic-ids-2017",
+      "author": "bvsam",
+      "sha": "70bac6246d99cf046186a02e1cce6883e2ffe7ea",
+      "downloads": 5139,
+      "likes": 4,
+      "license": null,
+      "last_modified": "2025-12-09",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "machine_learning/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+        "machine_learning/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+        "machine_learning/Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+        "machine_learning/Monday-WorkingHours.pcap_ISCX.csv.parquet",
+        "machine_learning/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv.parquet",
+        "machine_learning/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017"
+    },
+    {
+      "id": "c01dsnap/CIC-IDS2017",
+      "author": "c01dsnap",
+      "sha": "4e9edfa727f800b6f595bc2ee7420527156562b2",
+      "downloads": 4968,
+      "likes": 6,
+      "license": "other",
+      "last_modified": "2023-11-30",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "LICENSE",
+        "Monday-WorkingHours.pcap_ISCX.csv",
+        "README.md",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+      ],
+      "url": "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017"
+    },
+    {
+      "id": "bencorn/CICIDS2017",
+      "author": "bencorn",
+      "sha": "811c007f08d693a8a8b4226c197c138391806ce6",
+      "downloads": 3053,
+      "likes": 2,
+      "license": "other",
+      "last_modified": "2026-03-05",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "csvs/GeneratedLabelledFlows.zip",
+        "csvs/MachineLearningCSV.zip",
+        "pcaps/Friday-WorkingHours.pcap",
+        "pcaps/Monday-WorkingHours.pcap",
+        "pcaps/Thursday-WorkingHours.pcap",
+        "pcaps/Tuesday-WorkingHours.pcap"
+      ],
+      "url": "https://huggingface.co/datasets/bencorn/CICIDS2017"
+    },
+    {
+      "id": "rdpahalavan/CIC-IDS2017",
+      "author": "rdpahalavan",
+      "sha": "eee96b6abc2c4bb621fd67679a4aa24bddc4be6a",
+      "downloads": 2123,
+      "likes": 5,
+      "license": "apache-2.0",
+      "last_modified": "2023-07-22",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Network-Flows/CICIDS_Flow.parquet",
+        "Packet-Bytes/Packet_Bytes_File_1.parquet",
+        "Packet-Bytes/Packet_Bytes_File_10.parquet",
+        "Packet-Bytes/Packet_Bytes_File_11.parquet",
+        "Packet-Bytes/Packet_Bytes_File_12.parquet",
+        "Packet-Bytes/Packet_Bytes_File_13.parquet",
+        "Packet-Bytes/Packet_Bytes_File_14.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/rdpahalavan/CIC-IDS2017"
+    },
+    {
+      "id": "muzom/CIC-IDS2017",
+      "author": "muzom",
+      "sha": "b33f3052398ffd63463ce3120fec2acbb68e2ff6",
+      "downloads": 1978,
+      "likes": 1,
+      "license": "other",
+      "last_modified": "2026-07-13",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "LICENSE",
+        "Monday-WorkingHours.pcap_ISCX.csv",
+        "README.md",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+      ],
+      "url": "https://huggingface.co/datasets/muzom/CIC-IDS2017"
+    }
+  ],
+  "CSE-CIC-IDS2018": [
+    {
+      "id": "init5iv3/BCCC-CSE-CIC-IDS2018",
+      "author": "init5iv3",
+      "sha": "bcdc020ea93d544ba7a25408c9511734365f519b",
+      "downloads": 1032,
+      "likes": 0,
+      "license": "mit",
+      "last_modified": "2026-11-19",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "analysis.py",
+        "chunk_01.parquet",
+        "chunk_02.parquet",
+        "chunk_03.parquet",
+        "chunk_04.parquet",
+        "chunk_05.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/init5iv3/BCCC-CSE-CIC-IDS2018"
+    },
+    {
+      "id": "pcy12345BSU/CSE-CIC-IDS-2018",
+      "author": "pcy12345BSU",
+      "sha": "40cedbe52df7d83dde3c57ab3e70251add9c8e34",
+      "downloads": 285,
+      "likes": 1,
+      "license": "other",
+      "last_modified": "2026-04-08",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "data/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+        "data/Friday-16-02-2018_TrafficForML_CICFlowMeter.csv",
+        "data/Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+        "data/Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv",
+        "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "data/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv"
+      ],
+      "url": "https://huggingface.co/datasets/pcy12345BSU/CSE-CIC-IDS-2018"
+    },
+    {
+      "id": "abluva/CSE-CIC-IDS2018-V2",
+      "author": "abluva",
+      "sha": "a4c1fe3dbfc95e7f4ba5e69dbb5f86b10797d6cf",
+      "downloads": 96,
+      "likes": 1,
+      "license": "apache-2.0",
+      "last_modified": "2024-11-26",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "CSE-CIC-IDS-2018-V2.csv",
+        "README.md",
+        "scaler.pickle"
+      ],
+      "url": "https://huggingface.co/datasets/abluva/CSE-CIC-IDS2018-V2"
+    },
+    {
+      "id": "ddosdub/CSECICIDS2018",
+      "author": "ddosdub",
+      "sha": "42795a552e9b79b5c60a19f3a75032ada641d519",
+      "downloads": 42,
+      "likes": 0,
+      "license": "apache-2.0",
+      "last_modified": "2025-03-07",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "cse-binary.parquet",
+        "csecicids2018.parquet",
+        "global_matrix.npy",
+        "images.zip",
+        "sampled_images.zip"
+      ],
+      "url": "https://huggingface.co/datasets/ddosdub/CSECICIDS2018"
+    },
+    {
+      "id": "index0/CSE-CIC-IDS2018",
+      "author": "index0",
+      "sha": "da4c37498e9af4ab9acce92f015581fd8ce2b831",
+      "downloads": 7,
+      "likes": 0,
+      "license": "ecl-2.0",
+      "last_modified": "2025-11-22",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md"
+      ],
+      "url": "https://huggingface.co/datasets/index0/CSE-CIC-IDS2018"
+    }
+  ],
+  "UNSW-NB15": [
+    {
+      "id": "rdpahalavan/UNSW-NB15",
+      "author": "rdpahalavan",
+      "sha": "25ecbc46f36eba3f2637544977904207036ac776",
+      "downloads": 3203,
+      "likes": 7,
+      "license": "apache-2.0",
+      "last_modified": "2023-07-22",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Network-Flows/UNSW_Flow.parquet",
+        "Packet-Bytes/Packet_Bytes_File_1.parquet",
+        "Packet-Bytes/Packet_Bytes_File_10.parquet",
+        "Packet-Bytes/Packet_Bytes_File_11.parquet",
+        "Packet-Bytes/Packet_Bytes_File_12.parquet",
+        "Packet-Bytes/Packet_Bytes_File_13.parquet",
+        "Packet-Bytes/Packet_Bytes_File_14.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/rdpahalavan/UNSW-NB15"
+    },
+    {
+      "id": "Mouwiya/UNSW-NB15",
+      "author": "Mouwiya",
+      "sha": "8ad6b19373f143086a66f52b0d6035a6959d83a9",
+      "downloads": 2348,
+      "likes": 3,
+      "license": null,
+      "last_modified": "2024-05-15",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "NUSW-NB15_features.csv",
+        "README.md",
+        "UNSW_NB15_training-set.csv",
+        "data/train-00000-of-00002.parquet",
+        "data/train-00001-of-00002.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/Mouwiya/UNSW-NB15"
+    },
+    {
+      "id": "Mireu-Lab/UNSW-NB15",
+      "author": "Mireu-Lab",
+      "sha": "3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0",
+      "downloads": 1932,
+      "likes": 1,
+      "license": "gpl-3.0",
+      "last_modified": "2024-07-18",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Archives/NF-UNSW-NB15.zip",
+        "Archives/UNSW-NB15.zip",
+        "Archives/Wireshark-File.zip",
+        "README.md",
+        "test.csv",
+        "train.csv"
+      ],
+      "url": "https://huggingface.co/datasets/Mireu-Lab/UNSW-NB15"
+    },
+    {
+      "id": "lacg030175/UNSW-NB15",
+      "author": "lacg030175",
+      "sha": "34ee5744ecb143db1b12623670f754f56c36b94b",
+      "downloads": 684,
+      "likes": 0,
+      "license": "cc-by-4.0",
+      "last_modified": "2026-04-13",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "random/test-00000-of-00001.parquet",
+        "random/train-00000-of-00001.parquet",
+        "random_3way/test-00000-of-00001.parquet",
+        "random_3way/train-00000-of-00001.parquet",
+        "random_3way/validation-00000-of-00001.parquet",
+        "standard/test-00000-of-00001.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/lacg030175/UNSW-NB15"
+    },
+    {
+      "id": "wwydmanski/UNSW-NB15",
+      "author": "wwydmanski",
+      "sha": "961c58a6aab1f4736f6a34be968d672a515a886e",
+      "downloads": 648,
+      "likes": 2,
+      "license": null,
+      "last_modified": "2023-02-26",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "test.parquet",
+        "train.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/wwydmanski/UNSW-NB15"
+    }
+  ],
+  "Bot-IoT": [
+    {
+      "id": "GoelPriyanka22/BoT_IoT_5percent_merged",
+      "author": "GoelPriyanka22",
+      "sha": "0d73701b8966617c29bca153014d2249d8b7c4b1",
+      "downloads": 203,
+      "likes": 0,
+      "license": null,
+      "last_modified": "2026-11-25",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "bot_final.csv"
+      ],
+      "url": "https://huggingface.co/datasets/GoelPriyanka22/BoT_IoT_5percent_merged"
+    },
+    {
+      "id": "masoltani/bot-iot",
+      "author": "masoltani",
+      "sha": "70789eca9b96238287c759bb403a5688d686b05b",
+      "downloads": 163,
+      "likes": 0,
+      "license": null,
+      "last_modified": "2025-03-02",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "balanced_dataset.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/masoltani/bot-iot"
+    },
+    {
+      "id": "wassim249/ids-bot-iot",
+      "author": "wassim249",
+      "sha": "3ecd8ea8433862bb3dca59562677d621b437ba89",
+      "downloads": 52,
+      "likes": 0,
+      "license": null,
+      "last_modified": "2024-12-04",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "data/test-00000-of-00001.parquet",
+        "data/train-00000-of-00001.parquet",
+        "data/validation-00000-of-00001.parquet"
+      ],
+      "url": "https://huggingface.co/datasets/wassim249/ids-bot-iot"
+    },
+    {
+      "id": "Ben11304/IoT-Bot-DiFL",
+      "author": "Ben11304",
+      "sha": "60b3cf1683f34cd1963493b622c5d6d97ba416a2",
+      "downloads": 37,
+      "likes": 0,
+      "license": null,
+      "last_modified": "2025-06-16",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "16_clients_dataset/server_data.csv",
+        "16_clients_dataset/test_data.csv",
+        "16_clients_dataset/testloader_0.csv",
+        "16_clients_dataset/testloader_1.csv",
+        "16_clients_dataset/testloader_10.csv",
+        "16_clients_dataset/testloader_11.csv",
+        "16_clients_dataset/testloader_12.csv"
+      ],
+      "url": "https://huggingface.co/datasets/Ben11304/IoT-Bot-DiFL"
+    },
+    {
+      "id": "praveet/Bot-IOT_LLM",
+      "author": "praveet",
+      "sha": "ce25d27f1d9720f0c9dc421944ce206beea08be7",
+      "downloads": 31,
+      "likes": 1,
+      "license": "mit",
+      "last_modified": "2024-03-06",
+      "gated": false,
+      "sample_files": [
+        ".gitattributes",
+        "Final.csv",
+        "README.md"
+      ],
+      "url": "https://huggingface.co/datasets/praveet/Bot-IOT_LLM"
+    }
+  ],
+  "windows security log": [],
+  "linux auth log": [],
+  "cybersecurity intrusion": []
+}

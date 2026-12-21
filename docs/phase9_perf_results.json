@@ -1,0 +1,41 @@
+{
+  "app_startup_ms": 29.05,
+  "api_timings": {
+    "GET /api/v1/health": {
+      "runs": 10,
+      "min_ms": 1.99,
+      "mean_ms": 2.79,
+      "max_ms": 6.71
+    },
+    "GET /api/v1/events": {
+      "runs": 10,
+      "min_ms": 3.72,
+      "mean_ms": 7.86,
+      "max_ms": 41.21
+    },
+    "GET /api/v1/detection-rules": {
+      "runs": 10,
+      "min_ms": 15.64,
+      "mean_ms": 24.15,
+      "max_ms": 70.5
+    },
+    "GET /api/v1/alerts": {
+      "runs": 10,
+      "min_ms": 14.63,
+      "mean_ms": 16.97,
+      "max_ms": 22.17
+    },
+    "GET /api/v1/datasets/catalog": {
+      "runs": 10,
+      "min_ms": 7.02,
+      "mean_ms": 23.38,
+      "max_ms": 161.24
+    },
+    "GET /api/v1/ai/evaluation/summary": {
+      "runs": 10,
+      "min_ms": 2362.33,
+      "mean_ms": 2573.88,
+      "max_ms": 2968.25
+    }
+  }
+}

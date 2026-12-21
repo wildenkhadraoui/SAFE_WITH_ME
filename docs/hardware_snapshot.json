@@ -1,0 +1,128 @@
+{
+  "timestamp_utc": "2026-12-20T11:28:52.563286+00:00",
+  "os": {
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.26300",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python_version": "3.11.9",
+    "python_executable": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe"
+  },
+  "cpu": {
+    "processor": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "logical_cores": 12,
+    "physical_cores": 8,
+    "max_clock_mhz": 2400
+  },
+  "memory": {
+    "total_gib": 31.71,
+    "available_gib": 18.26
+  },
+  "disk": {
+    "path": "C:\\Users\\user\\Documents\\safewithme",
+    "total_gib": 475.86,
+    "used_gib": 260.74,
+    "free_gib": 215.12
+  },
+  "gpu": {
+    "nvidia_smi_available": true,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "vram_total_mib": 6144,
+        "vram_free_mib": 6002,
+        "vram_total_gib": 6.0,
+        "driver_version": "581.86"
+      }
+    ],
+    "cuda_driver_version": "13.0",
+    "nvcc_version": null
+  },
+  "tools": {
+    "git": "git version 2.56.1.windows.1",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "docker": "Docker version 29.10.2, build 57d3ebd",
+    "docker_compose": "Docker Compose version v5.8.1",
+    "ollama": null,
+    "psql": null
+  },
+  "python_packages": {
+    "torch": {
+      "installed": false,
+      "version": null
+    },
+    "transformers": {
+      "installed": false,
+      "version": null
+    },
+    "datasets": {
+      "installed": false,
+      "version": null
+    },
+    "peft": {
+      "installed": false,
+      "version": null
+    },
+    "trl": {
+      "installed": false,
+      "version": null
+    },
+    "accelerate": {
+      "installed": false,
+      "version": null
+    },
+    "bitsandbytes": {
+      "installed": false,
+      "version": null
+    },
+    "sentence_transformers": {
+      "installed": false,
+      "version": null
+    },
+    "chromadb": {
+      "installed": false,
+      "version": null
+    },
+    "fastapi": {
+      "installed": false,
+      "version": null
+    },
+    "sqlalchemy": {
+      "installed": false,
+      "version": null
+    },
+    "alembic": {
+      "installed": false,
+      "version": null
+    },
+    "pydantic": {
+      "installed": false,
+      "version": null
+    },
+    "pytest": {
+      "installed": false,
+      "version": null
+    }
+  },
+  "ai_assessment": {
+    "hardware_tier": "entry_gpu_6gb",
+    "system_ram_gib": 31.71,
+    "max_vram_gib": 6.0,
+    "recommended_model": "Qwen2.5-1.5B-Instruct (primary) / Qwen2.5-3B-Instruct (inference Q4_K_M)",
+    "quantization": "Q4_K_M (Ollama inference) / 4-bit NF4 (QLoRA fine-tuning)",
+    "inference_runtime": "Ollama (Q4_K_M GGUF) for SOC service; HF Transformers + PEFT for controlled A/B evaluation",
+    "local_finetuning_feasibility": "Feasible for Qwen2.5-1.5B-Instruct with QLoRA (4-bit NF4, gradient checkpointing). Qwen2.5-3B-Instruct QLoRA is tight on 6 GB VRAM; prefer WSL2 or optional Colab/Kaggle T4.",
+    "suggested_lora_config": {
+      "method": "QLoRA (4-bit NF4)",
+      "batch_size": 1,
+      "gradient_accumulation_steps": 16,
+      "max_seq_length": 512,
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "gradient_checkpointing": true
+    },
+    "optional_external_training": true
+  }
+}

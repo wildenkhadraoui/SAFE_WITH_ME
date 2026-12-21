@@ -1,0 +1,532 @@
+{
+  "mode": "semantic",
+  "top_k": 5,
+  "cases_evaluated": 7,
+  "generation_evaluated": false,
+  "metrics": {
+    "mean_precision_at_k": 0.9429,
+    "hit_rate_at_k": 1.0,
+    "mrr": 1.0,
+    "mean_context_keyword_coverage": 0.9286,
+    "mean_citation_correctness": null
+  },
+  "cases": [
+    {
+      "id": "ssh_bf",
+      "category": "SSH Brute Force",
+      "question": "How should an analyst investigate repeated SSH brute-force failures and a subsequent accepted login?",
+      "expected_sources": [
+        "playbook_ssh_brute_force.md",
+        "safe_with_me_detection_rules.md",
+        "mitre_attack_reference.md"
+      ],
+      "expected_keywords": [
+        "ssh",
+        "T1110",
+        "source_ip",
+        "authorized_keys"
+      ],
+      "retrieval_ms": 25.76,
+      "precision_at_k": 1.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 0.75,
+      "matched_keywords": [
+        "ssh",
+        "T1110",
+        "source_ip"
+      ],
+      "retrieved": [
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-SSH-BRUTE-FORCE \u2014 SSH Brute-Force Attempts",
+          "score": 0.6843,
+          "vector_score": 0.6843,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "mitre_attack_reference.md",
+          "section": "T1110 \u2014 Brute Force (Credential Access)",
+          "score": 0.6091,
+          "vector_score": 0.6091,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_ssh_brute_force.md",
+          "section": "Detection Indicators",
+          "score": 0.5852,
+          "vector_score": 0.5852,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_ssh_brute_force.md",
+          "section": "SSH Brute-Force Investigation Playbook",
+          "score": 0.5693,
+          "vector_score": 0.5693,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_ssh_brute_force.md",
+          "section": "False-Positive Considerations",
+          "score": 0.565,
+          "vector_score": 0.565,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "powershell",
+      "category": "Suspicious PowerShell",
+      "question": "What flags indicate suspicious PowerShell execution and which Sysmon Event IDs should be reviewed?",
+      "expected_sources": [
+        "playbook_suspicious_powershell.md",
+        "mitre_attack_reference.md",
+        "safe_with_me_detection_rules.md"
+      ],
+      "expected_keywords": [
+        "EncodedCommand",
+        "T1059.001",
+        "Sysmon",
+        "4104"
+      ],
+      "retrieval_ms": 24.07,
+      "precision_at_k": 1.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 1.0,
+      "matched_keywords": [
+        "EncodedCommand",
+        "T1059.001",
+        "Sysmon",
+        "4104"
+      ],
+      "retrieved": [
+        {
+          "filename": "mitre_attack_reference.md",
+          "section": "T1059.001 \u2014 PowerShell (Execution)",
+          "score": 0.8012,
+          "vector_score": 0.8012,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-SUSPICIOUS-POWERSHELL \u2014 Suspicious PowerShell Execution",
+          "score": 0.766,
+          "vector_score": 0.766,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_suspicious_powershell.md",
+          "section": "Detection Indicators",
+          "score": 0.7359,
+          "vector_score": 0.7359,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_suspicious_powershell.md",
+          "section": "Analyst Investigation Checklist (Human-Reviewed)",
+          "score": 0.6393,
+          "vector_score": 0.6393,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_suspicious_powershell.md",
+          "section": "Suspicious PowerShell Execution Triage Playbook",
+          "score": 0.5918,
+          "vector_score": 0.5918,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "network_scan",
+      "category": "Network Scanning",
+      "question": "How do Suricata alerts identify network scanning (T1046) and what false positives are common?",
+      "expected_sources": [
+        "playbook_network_and_c2.md",
+        "safe_with_me_detection_rules.md",
+        "mitre_attack_reference.md"
+      ],
+      "expected_keywords": [
+        "T1046",
+        "Suricata",
+        "scanner",
+        "scan"
+      ],
+      "retrieval_ms": 24.04,
+      "precision_at_k": 1.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 1.0,
+      "matched_keywords": [
+        "T1046",
+        "Suricata",
+        "scanner",
+        "scan"
+      ],
+      "retrieved": [
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-NETWORK-SCAN \u2014 Network Scanning & Reconnaissance",
+          "score": 0.7308,
+          "vector_score": 0.7308,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "mitre_attack_reference.md",
+          "section": "T1046 \u2014 Network Service Discovery (Discovery)",
+          "score": 0.6495,
+          "vector_score": 0.6495,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-SUSPICIOUS-NETWORK \u2014 Suspicious Network Communication / C2 Indicators",
+          "score": 0.6052,
+          "vector_score": 0.6052,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_network_and_c2.md",
+          "section": "Key Evidence",
+          "score": 0.5886,
+          "vector_score": 0.5886,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_network_and_c2.md",
+          "section": "Network Scanning (T1046)",
+          "score": 0.5741,
+          "vector_score": 0.5741,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "suspicious_c2",
+      "category": "Suspicious Network / C2",
+      "question": "How should analysts triage suspicious C2 beacon traffic and local threat intelligence matches?",
+      "expected_sources": [
+        "playbook_network_and_c2.md",
+        "safe_with_me_detection_rules.md",
+        "mitre_attack_reference.md"
+      ],
+      "expected_keywords": [
+        "T1071",
+        "IOC",
+        "beacon",
+        "false positive"
+      ],
+      "retrieval_ms": 24.08,
+      "precision_at_k": 1.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 0.75,
+      "matched_keywords": [
+        "T1071",
+        "beacon",
+        "false positive"
+      ],
+      "retrieved": [
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-SUSPICIOUS-NETWORK \u2014 Suspicious Network Communication / C2 Indicators",
+          "score": 0.5692,
+          "vector_score": 0.5692,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_network_and_c2.md",
+          "section": "Key Evidence",
+          "score": 0.5352,
+          "vector_score": 0.5352,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_network_and_c2.md",
+          "section": "Suspicious Network / C2 Communication (T1071)",
+          "score": 0.5074,
+          "vector_score": 0.5074,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "playbook_network_and_c2.md",
+          "section": "Network Scanning & Suspicious C2 Communication Playbook",
+          "score": 0.5001,
+          "vector_score": 0.5001,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-NETWORK-SCAN \u2014 Network Scanning & Reconnaissance",
+          "score": 0.4316,
+          "vector_score": 0.4316,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "mitre_sudo",
+      "category": "MITRE ATT&CK / Sudo",
+      "question": "Which MITRE ATT&CK technique covers Linux sudo privilege escalation in SAFE_WITH_ME?",
+      "expected_sources": [
+        "mitre_attack_reference.md",
+        "safe_with_me_mitre_mappings.md",
+        "safe_with_me_detection_rules.md"
+      ],
+      "expected_keywords": [
+        "T1548.003",
+        "sudo",
+        "Privilege Escalation"
+      ],
+      "retrieval_ms": 24.23,
+      "precision_at_k": 1.0,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 1.0,
+      "matched_keywords": [
+        "T1548.003",
+        "sudo",
+        "Privilege Escalation"
+      ],
+      "retrieved": [
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "RULE-PRIVILEGE-SUDO \u2014 Linux Privilege Elevation via Sudo",
+          "score": 0.6162,
+          "vector_score": 0.6162,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_mitre_mappings.md",
+          "section": "SAFE_WITH_ME MITRE ATT&CK Mapped Techniques",
+          "score": 0.5829,
+          "vector_score": 0.5829,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_mitre_mappings.md",
+          "section": "T1548.003 \u2014 Abuse Elevation Control Mechanism: Sudo and Sudo Caching (Privilege Escalation)",
+          "score": 0.5751,
+          "vector_score": 0.5751,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "mitre_attack_reference.md",
+          "section": "T1548.003 \u2014 Sudo and Sudo Caching (Privilege Escalation)",
+          "score": 0.5217,
+          "vector_score": 0.5217,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "mitre_attack_reference.md",
+          "section": "MITRE ATT&CK Enterprise Reference Summary (SAFE_WITH_ME Subset)",
+          "score": 0.5027,
+          "vector_score": 0.5027,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "incident_ir",
+      "category": "Incident Investigation",
+      "question": "What are the four NIST incident response lifecycle phases and OWASP logging principles?",
+      "expected_sources": [
+        "nist_owasp_defensive_guide.md"
+      ],
+      "expected_keywords": [
+        "Preparation",
+        "Detection and Analysis",
+        "Containment",
+        "UTC"
+      ],
+      "retrieval_ms": 23.72,
+      "precision_at_k": 0.8,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 1.0,
+      "matched_keywords": [
+        "Preparation",
+        "Detection and Analysis",
+        "Containment",
+        "UTC"
+      ],
+      "retrieved": [
+        {
+          "filename": "nist_owasp_defensive_guide.md",
+          "section": "NIST Incident Response Lifecycle (Four Phases)",
+          "score": 0.6417,
+          "vector_score": 0.6417,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "nist_owasp_defensive_guide.md",
+          "section": "NIST SP 800-61 & OWASP Defensive Monitoring Summary",
+          "score": 0.5697,
+          "vector_score": 0.5697,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "nist_owasp_defensive_guide.md",
+          "section": "OWASP Defensive Logging Principles",
+          "score": 0.5262,
+          "vector_score": 0.5262,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "PHASE2_EVENT_COLLECTION.md",
+          "section": "1. Overview",
+          "score": 0.4677,
+          "vector_score": 0.4677,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": false
+        },
+        {
+          "filename": "nist_owasp_defensive_guide.md",
+          "section": "Prompt-Injection Defense for Security AI (OWASP LLM Top 10 Concepts)",
+          "score": 0.4222,
+          "vector_score": 0.4222,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        }
+      ],
+      "generation": null
+    },
+    {
+      "id": "risk_score",
+      "category": "Risk Score Interpretation",
+      "question": "Explain the SAFE_WITH_ME EGAP 0-100 risk score formula, weights, and limitations.",
+      "expected_sources": [
+        "EGAP_RISK_SCORING.md"
+      ],
+      "expected_keywords": [
+        "0.30",
+        "0.25",
+        "0.20",
+        "experimental"
+      ],
+      "retrieval_ms": 23.26,
+      "precision_at_k": 0.8,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "context_keyword_coverage": 1.0,
+      "matched_keywords": [
+        "0.30",
+        "0.25",
+        "0.20",
+        "experimental"
+      ],
+      "retrieved": [
+        {
+          "filename": "EGAP_RISK_SCORING.md",
+          "section": "SAFE_WITH_ME \u2014 Explainable Risk Scoring Model (EGAP)",
+          "score": 0.8266,
+          "vector_score": 0.8266,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "EGAP_RISK_SCORING.md",
+          "section": "3. Limitations & Scientific Integrity",
+          "score": 0.531,
+          "vector_score": 0.531,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "EGAP_RISK_SCORING.md",
+          "section": "2. Risk Tiers",
+          "score": 0.5185,
+          "vector_score": 0.5185,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "EGAP_RISK_SCORING.md",
+          "section": "1. Formula",
+          "score": 0.4635,
+          "vector_score": 0.4635,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": true
+        },
+        {
+          "filename": "safe_with_me_detection_rules.md",
+          "section": "SAFE_WITH_ME Detection Rules Catalog",
+          "score": 0.4123,
+          "vector_score": 0.4123,
+          "keyword_score": null,
+          "retrieval_mode": "semantic",
+          "relevant": false
+        }
+      ],
+      "generation": null
+    }
+  ]
+}

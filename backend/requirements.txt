@@ -1,0 +1,20 @@
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+sqlalchemy>=2.0.35,<3.0.0
+alembic>=1.14.0,<2.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+python-dotenv>=1.0.1,<2.0.0
+httpx>=0.27.0,<1.0.0
+
+# Phase 5 — Local RAG & Knowledge Intelligence
+# Runs cached ONNX all-MiniLM-L6-v2 on CPU via onnxruntime + tokenizers (zero PyTorch required).
+# Compatible with both tokenizers >= 1.0 (compile API) and < 1.0 via LocalMiniLMProvider.
+chromadb>=0.5.0,<2.0.0
+pypdf>=5.0.0,<7.0.0
+python-docx>=1.1.0,<2.0.0
+python-multipart>=0.0.12,<1.0.0
+
+# Phase 8 — Authentication & Password Hashing
+bcrypt>=4.2.0,<6.0.0

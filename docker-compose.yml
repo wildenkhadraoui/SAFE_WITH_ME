@@ -1,0 +1,108 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: safe_with_me_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-safe_with_me}
+      POSTGRES_USER: ${POSTGRES_USER:-safe_with_me_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_dev_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-safe_with_me_user} -d ${POSTGRES_DB:-safe_with_me}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: safe_with_me_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      APP_NAME: ${APP_NAME:-SAFE_WITH_ME}
+      APP_ENV: ${APP_ENV:-development}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      API_V1_PREFIX: ${API_V1_PREFIX:-/api/v1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000}
+      SECRET_KEY: ${SECRET_KEY:-change_me_dev_only_secret_key}
+      ENABLE_AUTONOMOUS_RESPONSE: "false"
+      RESPONSE_SIMULATION_MODE: "true"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-safe_with_me_user}:${POSTGRES_PASSWORD:-change_me_dev_only}@db:5432/${POSTGRES_DB:-safe_with_me}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      BASE_MODEL_NAME: ${BASE_MODEL_NAME:-qwen2.5:1.5b}
+      CHROMA_PERSIST_DIR: /app/chroma_db
+      EMBEDDING_DEVICE: cpu
+      RAG_HYBRID_ALPHA: ${RAG_HYBRID_ALPHA:-0.50}
+      RAG_TOP_K: ${RAG_TOP_K:-3}
+      RAG_RERANK_ENABLED: ${RAG_RERANK_ENABLED:-true}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-true}
+      SESSION_TTL_MINUTES: ${SESSION_TTL_MINUTES:-480}
+      ALLOW_FIRST_USER_BOOTSTRAP_ADMIN: ${ALLOW_FIRST_USER_BOOTSTRAP_ADMIN:-true}
+    volumes:
+      - chroma_data:/app/chroma_db
+      - dataset_data:/app/data/datasets
+      - uploads_data:/app/uploads/knowledge_base
+      - onnx_cache:/home/safewithme/.cache/chroma
+      - ./docs:/app/docs:ro
+      - ./training:/app/training:ro
+      - ./knowledge-base:/app/knowledge-base:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    container_name: safe_with_me_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  postgres_data:
+  chroma_data:
+  dataset_data:
+  uploads_data:
+  onnx_cache:

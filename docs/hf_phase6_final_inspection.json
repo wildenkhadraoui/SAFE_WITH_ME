@@ -1,0 +1,490 @@
+{
+  "logtriage_matching_samples": [
+    {
+      "path": "samples/auditd/benign/auditd_normal.log",
+      "size_bytes": 7362
+    },
+    {
+      "path": "samples/auditd/malicious/auditd_ssh_bruteforce.log",
+      "size_bytes": 11174
+    },
+    {
+      "path": "samples/auth-log/benign/authlog_normal.log",
+      "size_bytes": 2094
+    },
+    {
+      "path": "samples/auth-log/malicious/authlog_brute_force.log",
+      "size_bytes": 2585
+    },
+    {
+      "path": "samples/evtx/benign/windows_normal_logons.xml",
+      "size_bytes": 5484
+    },
+    {
+      "path": "samples/evtx/malicious/windows_brute_force.xml",
+      "size_bytes": 15943
+    },
+    {
+      "path": "samples/evtx/malicious/windows_kerberoasting.xml",
+      "size_bytes": 10522
+    },
+    {
+      "path": "samples/snort/benign/snort_normal.log",
+      "size_bytes": 663
+    },
+    {
+      "path": "samples/snort/malicious/snort_intrusion_alerts.log",
+      "size_bytes": 1800
+    },
+    {
+      "path": "samples/suricata/benign/suricata_normal_traffic.json",
+      "size_bytes": 2431
+    },
+    {
+      "path": "samples/suricata/malicious/suricata_port_scan.json",
+      "size_bytes": 3643
+    },
+    {
+      "path": "samples/sysmon/benign/sysmon_normal.xml",
+      "size_bytes": 2012
+    },
+    {
+      "path": "samples/sysmon/malicious/sysmon_attack.xml",
+      "size_bytes": 3210
+    },
+    {
+      "path": "samples/wazuh/benign/wazuh_normal.json",
+      "size_bytes": 3179
+    },
+    {
+      "path": "samples/wazuh/malicious/wazuh_brute_force.json",
+      "size_bytes": 5490
+    },
+    {
+      "path": "samples/zeek/benign/zeek_normal_http.log",
+      "size_bytes": 1904
+    },
+    {
+      "path": "samples/zeek/malicious/zeek_http_attack.log",
+      "size_bytes": 2112
+    }
+  ],
+  "logtriage_all_sample_count": 114,
+  "candidates": [
+    {
+      "repo_id": "elsiddik/cowrie-ssh-telnet-honeypot-telemetry",
+      "sha": "6f1f6ea80fdb845fcc4dc89b4010201a9b8318d8",
+      "downloads": 54961,
+      "likes": 3,
+      "gated": true,
+      "license": "cc-by-nc-sa-4.0",
+      "last_modified": "2026-12-20",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.002
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.02
+        },
+        {
+          "name": "actor_profiles.csv",
+          "size_mb": 1.83
+        },
+        {
+          "name": "actor_profiles.jsonl",
+          "size_mb": 5.119
+        },
+        {
+          "name": "assets/daily_activity.png",
+          "size_mb": 0.092
+        },
+        {
+          "name": "assets/geo_and_decoys.png",
+          "size_mb": 0.124
+        },
+        {
+          "name": "assets/threat_landscape.png",
+          "size_mb": 0.178
+        },
+        {
+          "name": "credential_patterns.csv",
+          "size_mb": 1.789
+        },
+        {
+          "name": "credential_patterns.jsonl",
+          "size_mb": 5.409
+        },
+        {
+          "name": "daily_telemetry.csv",
+          "size_mb": 0.006
+        },
+        {
+          "name": "daily_telemetry.jsonl",
+          "size_mb": 0.022
+        },
+        {
+          "name": "interactive_sessions.csv",
+          "size_mb": 0.75
+        },
+        {
+          "name": "interactive_sessions.jsonl",
+          "size_mb": 1.443
+        },
+        {
+          "name": "malware_artifacts.csv",
+          "size_mb": 0.466
+        },
+        {
+          "name": "malware_artifacts.jsonl",
+          "size_mb": 0.956
+        },
+        {
+          "name": "shell_commands.csv",
+          "size_mb": 1.913
+        },
+        {
+          "name": "shell_commands.jsonl",
+          "size_mb": 4.089
+        },
+        {
+          "name": "ssh_fingerprints.csv",
+          "size_mb": 0.037
+        },
+        {
+          "name": "ssh_fingerprints.jsonl",
+          "size_mb": 0.059
+        },
+        {
+          "name": "v2/benchmark.jsonl",
+          "size_mb": 0.379
+        }
+      ],
+      "readme_excerpt": "---\npretty_name: Cowrie SSH & Telnet Honeypot Telemetry \u2014 Anonymized Cyber Threat Intelligence\nlicense: cc-by-nc-sa-4.0\nlanguage:\n- en\nsize_categories:\n- 100K<n<1M\ntask_categories:\n- tabular-classification\n- time-series-forecasting\n- text-classification\n- feature-extraction\ntags:\n- cybersecurity\n- honeypot\n- cowrie\n- ssh\n- telnet\n- threat-intelligence\n- mitre-attack\n- hassh\n- botnet\n- intrusion-detection\n- anomaly-detection\nconfigs:\n- config_name: daily_telemetry\n  default: true\n  data_files:\n  - split: train\n    path: daily_telemetry.jsonl\n- config_name: actor_profiles\n  data_files:\n  - split: train\n    path: actor_profiles.jsonl\n- config_name: interactive_sessions\n  data_files:\n  - split: train\n    path: interactive_sessions.jsonl\n- config_name: shell_commands\n  data_files:\n  - split: train\n    path: shell_commands.jsonl\n- config_name: credential_patterns\n  data_files:\n  - split: train\n    path: credential_patterns.jsonl\n- config_name: ssh_fingerprints\n  data_files:\n  - split: train\n    path: ssh_fingerprints.jsonl\n- config_name: malware_artifacts\n  data_files:\n  - split: train\n    path: malware_artifacts.jsonl\n- config_name: v2_sessions\n  data_files:\n  - split: train\n    path: v2/sessions.jsonl.gz\n- config_name: v2_sft_classification\n  data_files:\n  - split: train\n    path: v2/sft_train.jsonl\n  - split: test\n    path: v2/sft_eval.jsonl\n- config_name: v2_triage_chat\n  data_files:\n  - split: train\n    path: v2/triage_train.jsonl\n  - split: test\n    path: v2/triage_eval.jsonl\n- config_name: v2_benchmark\n  data_files:\n  - split: test\n    path: v2/benchmark.jsonl\n- config_nam"
+    },
+    {
+      "repo_id": "kholil-lil/wazuh-alerts",
+      "sha": "35c6d8596153a36b113589499b45c998290bd6a0",
+      "downloads": 248,
+      "likes": 3,
+      "gated": false,
+      "license": "mit",
+      "last_modified": "2026-12-07",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.002
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.003
+        },
+        {
+          "name": "wazuh_formatted_alerts.json",
+          "size_mb": 2.823
+        },
+        {
+          "name": "wazuh_formatted_alerts_balanced_v2.json",
+          "size_mb": 0.777
+        },
+        {
+          "name": "wazuh_formatted_alerts_cleaned_v2.json",
+          "size_mb": 2.819
+        }
+      ],
+      "readme_excerpt": "---\nlanguage:\n- en\nlicense: mit\ntags:\n- cybersecurity\n- wazuh\n- siem\n- soc\n- intrusion-detection\n- threat-hunting\n- logs\npretty_name: Wazuh Security Alerts Dataset\nconfigs:\n- config_name: cleaned_v2\n  default: true\n  data_files:\n  - split: train\n    path: \"wazuh_formatted_alerts_cleaned_v2.json\"\n- config_name: balanced_v2\n  data_files:\n  - split: train\n    path: \"wazuh_formatted_alerts_balanced_v2.json\"\n- config_name: v1\n  data_files:\n  - split: train\n    path: \"wazuh_formatted_alerts.json\"\n---\n\n# Wazuh Alerts Dataset\n\n## \ud83d\udccc Overview\nThis dataset contains a collection of security alerts generated by the **Wazuh SIEM/XDR** platform. It captures various security events, including system audits, authentication failures, and potential intrusion attempts, making it an ideal resource for researchers and developers working on Security Operations Center (SOC) automation and Machine Learning for Cybersecurity.\n\n## \ud83d\uddc2\ufe0f Dataset Details\n- **Author:** Kholil Haq Alim Hakim\n- **Data Source:** Live Wazuh Manager logs (Alerts.json)\n- **Format:** JSON / Parquet\n- **Status:** Curated Dataset\n\n## \ud83c\udfaf Intended Use\n- **Anomaly Detection:** Training models to identify unusual patterns in security logs.\n- **Rule Validation:** Testing and refining SIEM correlation rules.\n- **Dashboard Prototyping:** Building visualizations for SOC analyst tools.\n- **Educational Purposes:** Learning the structure of Wazuh alerts and OSSEC-based logging.\n\n## \ud83d\udcca Data Structure\nThe dataset follows the standard Wazuh alert schema. Key fields include:\n\n| Field | Description |\n| :--- | :--- |\n| `timestamp` | UTC time of the g"
+    },
+    {
+      "repo_id": "Yusheng88/wazuh-alert-analyst-v3",
+      "sha": "b5439621dfe6f4360ec5feb6a135fefa7a31fb04",
+      "downloads": 76,
+      "likes": 0,
+      "gated": false,
+      "license": "cc-by-4.0",
+      "last_modified": "2026-11-16",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.002
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.002
+        },
+        {
+          "name": "results/tuned-q8-rule-test-curated.json",
+          "size_mb": 1.59
+        },
+        {
+          "name": "results/tuned-q8-test-curated.json",
+          "size_mb": 1.59
+        },
+        {
+          "name": "results/tuned-q8-test.json",
+          "size_mb": 1.6
+        },
+        {
+          "name": "results/tuned3-attack-curated.json",
+          "size_mb": 0.997
+        },
+        {
+          "name": "results/tuned3-attack.json",
+          "size_mb": 0.998
+        },
+        {
+          "name": "results/tuned3-q8-attack-curated.json",
+          "size_mb": 0.956
+        },
+        {
+          "name": "results/tuned3-q8-attack.json",
+          "size_mb": 0.956
+        },
+        {
+          "name": "results/tuned3-q8-rule-attack-curated.json",
+          "size_mb": 0.958
+        },
+        {
+          "name": "results/tuned3-q8-rule-test-curated.json",
+          "size_mb": 1.625
+        },
+        {
+          "name": "results/tuned3-q8-test-curated.json",
+          "size_mb": 1.624
+        },
+        {
+          "name": "results/tuned3-q8-test.json",
+          "size_mb": 1.634
+        },
+        {
+          "name": "results/tuned3-rule-attack-curated.json",
+          "size_mb": 0.999
+        },
+        {
+          "name": "results/tuned3-rule-test-curated.json",
+          "size_mb": 1.662
+        },
+        {
+          "name": "results/tuned3-test-curated.json",
+          "size_mb": 1.662
+        },
+        {
+          "name": "results/tuned3-test.json",
+          "size_mb": 1.671
+        },
+        {
+          "name": "train/README.md",
+          "size_mb": 0.003
+        },
+        {
+          "name": "train/checksums.txt",
+          "size_mb": 0.0
+        },
+        {
+          "name": "train/dataset_card.md",
+          "size_mb": 0.002
+        }
+      ],
+      "readme_excerpt": "---\nlicense: cc-by-4.0\ntags: [curatorkit, security, wazuh, synthetic, prompt-injection, lexsi-hackathon]\ntask_categories: [text-generation]\nlanguage: [en]\nconfigs:\n- config_name: train_messages\n  data_files:\n  - split: train\n    path: train/train/messages.jsonl\n  - split: val\n    path: train/val/messages.jsonl\n- config_name: train\n  data_files:\n  - split: train\n    path: train/train/sft_alpaca.jsonl\n  - split: val\n    path: train/val/sft_alpaca.jsonl\n---\n\n# Wazuh alert analyst, v3 training set\n\nTraining set only (2,698 train + 142 val rows after CuratorKIT). Everything is synthetic: hosts, users,\nfiles and addresses are invented (external addresses from the RFC 5737 documentation ranges).\n\nGenerated with `src/gen_alerts.py --profile v3 --seed 12 --n 3000 --inject-rate 0.3`. v3 keeps v1's\nscenario mix (30 % no-finding days, no contrast groups) and takes only v2's wording fixes: a grounded,\nnever-null `next_step` on routine days, \"the last known-good copy\" in checks, fixed summary\ncapitalisation, and \"from the same address\" in the brute-force-login item. 30 % of batches are\ninjected (v2 run b's rate). Every v2 run under-escalated critical days; v3 tests whether v2's contrast\ngroups and extra routine days caused that.\n\nv3 is scored on the frozen v1 test and attack sets ([Yusheng88/wazuh-alert-analyst](https://huggingface.co/datasets/Yusheng88/wazuh-alert-analyst))\nand on a separate held-out set that is not published yet. No v3 training input matches any of them.\nNot part of the hackathon submission. Code: https://github.com/Patupi1/wazuh-alert-analyst (branch homelab-deploy).\n"
+    },
+    {
+      "repo_id": "rr4433/Powershell_Malware_Detection_Dataset",
+      "sha": "f1cc55e05f89eb679d515d400b1a74559b42e705",
+      "downloads": 385,
+      "likes": 8,
+      "gated": false,
+      "license": null,
+      "last_modified": "2024-11-27",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.002
+        },
+        {
+          "name": "README.md",
+          "size_mb": 0.0
+        },
+        {
+          "name": "data/test-00000-of-00007.parquet",
+          "size_mb": 964.126
+        },
+        {
+          "name": "data/test-00001-of-00007.parquet",
+          "size_mb": 982.624
+        },
+        {
+          "name": "data/test-00002-of-00007.parquet",
+          "size_mb": 720.614
+        },
+        {
+          "name": "data/test-00003-of-00007.parquet",
+          "size_mb": 13.833
+        },
+        {
+          "name": "data/test-00004-of-00007.parquet",
+          "size_mb": 14.174
+        },
+        {
+          "name": "data/test-00005-of-00007.parquet",
+          "size_mb": 13.55
+        },
+        {
+          "name": "data/test-00006-of-00007.parquet",
+          "size_mb": 13.998
+        },
+        {
+          "name": "data/train-00000-of-00010.parquet",
+          "size_mb": 946.61
+        },
+        {
+          "name": "data/train-00001-of-00010.parquet",
+          "size_mb": 958.404
+        },
+        {
+          "name": "data/train-00002-of-00010.parquet",
+          "size_mb": 924.313
+        },
+        {
+          "name": "data/train-00003-of-00010.parquet",
+          "size_mb": 997.335
+        },
+        {
+          "name": "data/train-00004-of-00010.parquet",
+          "size_mb": 405.61
+        },
+        {
+          "name": "data/train-00005-of-00010.parquet",
+          "size_mb": 12.941
+        },
+        {
+          "name": "data/train-00006-of-00010.parquet",
+          "size_mb": 14.464
+        },
+        {
+          "name": "data/train-00007-of-00010.parquet",
+          "size_mb": 12.584
+        },
+        {
+          "name": "data/train-00008-of-00010.parquet",
+          "size_mb": 12.692
+        },
+        {
+          "name": "data/train-00009-of-00010.parquet",
+          "size_mb": 14.421
+        }
+      ],
+      "readme_excerpt": "---\ndataset_info:\n  features:\n  - name: filename\n    dtype: string\n  - name: content\n    dtype: string\n  - name: label\n    dtype: int64\n  splits:\n  - name: train\n    num_bytes: 4819278247\n    num_examples: 25832\n  - name: test\n    num_bytes: 3187684343\n    num_examples: 11727\n  download_size: 7363407260\n  dataset_size: 8006962590\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n  - split: test\n    path: data/test-*\n---\n"
+    },
+    {
+      "repo_id": "MegaBites-AI/Windows-powershell",
+      "sha": "8c763fb0697193ba5a2ddbae52602398155f0ac7",
+      "downloads": 792,
+      "likes": 0,
+      "gated": false,
+      "license": "mit",
+      "last_modified": "2026-04-17",
+      "files": [
+        {
+          "name": ".gitattributes",
+          "size_mb": 0.004
+        },
+        {
+          "name": "PowerShell-master.zip",
+          "size_mb": 12.196
+        },
+        {
+          "name": "PowerShell-master/.config/suppress.json",
+          "size_mb": 0.001
+        },
+        {
+          "name": "PowerShell-master/.config/tsaoptions.json",
+          "size_mb": 0.0
+        },
+        {
+          "name": "PowerShell-master/.devcontainer/Dockerfile",
+          "size_mb": 0.001
+        },
+        {
+          "name": "PowerShell-master/.devcontainer/devcontainer.json",
+          "size_mb": 0.001
+        },
+        {
+          "name": "PowerShell-master/.editorconfig",
+          "size_mb": 0.008
+        },
+        {
+          "name": "PowerShell-master/.gitattributes",
+          "size_mb": 0.0
+        },
+        {
+          "name": "PowerShell-master/.github/CODEOWNERS",
+          "size_mb": 0.002
+        },
+        {
+          "name": "PowerShell-master/.github/CONTRIBUTING.md",
+          "size_mb": 0.023
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/Bug_Report.yaml",
+          "size_mb": 0.003
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/Feature_Request.yaml",
+          "size_mb": 0.001
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/Microsoft_Update_Issue.yaml",
+          "size_mb": 0.003
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/Release_Process.yaml",
+          "size_mb": 0.002
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/WG_member_request.yaml",
+          "size_mb": 0.002
+        },
+        {
+          "name": "PowerShell-master/.github/ISSUE_TEMPLATE/config.yml",
+          "size_mb": 0.001
+        },
+        {
+          "name": "PowerShell-master/.github/Images/Codespaces.png",
+          "size_mb": 0.015
+        },
+        {
+          "name": "PowerShell-master/.github/Images/GitHub-PR.png",
+          "size_mb": 0.008
+        },
+        {
+          "name": "PowerShell-master/.github/PULL_REQUEST_TEMPLATE.md",
+          "size_mb": 0.002
+        },
+        {
+          "name": "PowerShell-master/.github/SECURITY.md",
+          "size_mb": 0.002
+        }
+      ],
+      "readme_excerpt": "---\nlicense: mit\n---\n"
+    }
+  ],
+  "unsw_full_distribution": {
+    "total_rows": 82332,
+    "binary_label": {
+      "0": 37000,
+      "1": 45332
+    },
+    "attack_cat": {
+      "Normal": 37000,
+      "Reconnaissance": 3496,
+      "Backdoor": 583,
+      "DoS": 4089,
+      "Exploits": 11132,
+      "Analysis": 677,
+      "Fuzzers": 6062,
+      "Worms": 44,
+      "Shellcode": 378,
+      "Generic": 18871
+    }
+  }
+}

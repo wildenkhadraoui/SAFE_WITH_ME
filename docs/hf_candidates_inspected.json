@@ -1,0 +1,449 @@
+[
+  {
+    "repo_id": "Mireu-Lab/UNSW-NB15",
+    "author": "Mireu-Lab",
+    "sha": "3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0",
+    "downloads": 1932,
+    "likes": 1,
+    "license": "gpl-3.0",
+    "gated": false,
+    "last_modified": "2024-07-18",
+    "files": [
+      {
+        "name": "Archives/NF-UNSW-NB15.zip",
+        "size_mb": 2.74
+      },
+      {
+        "name": "Archives/UNSW-NB15.zip",
+        "size_mb": 11.61
+      },
+      {
+        "name": "Archives/Wireshark-File.zip",
+        "size_mb": 10676.06
+      },
+      {
+        "name": "README.md",
+        "size_mb": 0.0
+      },
+      {
+        "name": "test.csv",
+        "size_mb": 30.8
+      },
+      {
+        "name": "train.csv",
+        "size_mb": 14.67
+      }
+    ],
+    "readme_excerpt": "---\nlicense: gpl-3.0\ntags:\n- Network Security\n---\n# UNSW-NB15\n\n\n> This data is provided through the Train, Test CSV file provided by UNSW-NB15.\n\n\n[link](https://research.unsw.edu.au/projects/unsw-nb15-dataset)\n\n\n\n## Labels\n\nThe label of the data set is as follows.\n\n|#|Column|Non-Null|Count|Dtype|\n|---|---|---|---|---|\n|0|id|82332|non-null|int64|\n|1|dur|82332|non-null|float64\n|2|proto|82332|non-null|object|\n|3|service|82332|non-null|object|\n|4|state|82332|non-null|object|\n|5|spkts|82332|non-null|int64|\n|6|dpkts|82332|non-null|int64|\n|7|sbytes|82332|non-null|int64|\n|8|dbytes|82332|non-null|int64|\n|9|rate|82332|non-null|float64\n|10|sttl|82332|non-null|int64|\n|11|dttl|82332|non-null|int64|\n|12|s"
+  },
+  {
+    "repo_id": "lacg030175/UNSW-NB15",
+    "author": "lacg030175",
+    "sha": "34ee5744ecb143db1b12623670f754f56c36b94b",
+    "downloads": 684,
+    "likes": 0,
+    "license": "cc-by-4.0",
+    "gated": false,
+    "last_modified": "2026-04-13",
+    "files": [
+      {
+        "name": "README.md",
+        "size_mb": 0.01
+      },
+      {
+        "name": "random/test-00000-of-00001.parquet",
+        "size_mb": 28.79
+      },
+      {
+        "name": "random/train-00000-of-00001.parquet",
+        "size_mb": 111.93
+      },
+      {
+        "name": "random_3way/test-00000-of-00001.parquet",
+        "size_mb": 15.34
+      },
+      {
+        "name": "random_3way/train-00000-of-00001.parquet",
+        "size_mb": 111.93
+      },
+      {
+        "name": "random_3way/validation-00000-of-00001.parquet",
+        "size_mb": 15.3
+      },
+      {
+        "name": "standard/test-00000-of-00001.parquet",
+        "size_mb": 5.99
+      },
+      {
+        "name": "standard/train-00000-of-00001.parquet",
+        "size_mb": 12.18
+      },
+      {
+        "name": "temporal/test-00000-of-00001.parquet",
+        "size_mb": 5.96
+      },
+      {
+        "name": "temporal/train-00000-of-00001.parquet",
+        "size_mb": 12.09
+      }
+    ],
+    "readme_excerpt": "---\nlanguage:\n- en\nlicense: cc-by-4.0\nsize_categories:\n- 1M<n<10M\ntask_categories:\n- tabular-classification\ntags:\n- network-intrusion-detection\n- cybersecurity\n- UNSW-NB15\n- IDS\n- binary-classification\n- multi-class-classification\npretty_name: UNSW-NB15 Network Intrusion Detection\nconfigs:\n  - config_name: temporal_3way\n    data_files:\n      - split: train\n        path: temporal_3way/train-*\n      - split: test\n        path: temporal_3way/test-*\n      - split: validation\n        path: temporal_3way/validation-*\n    default: true\n  - config_name: random_3way\n    data_files:\n      - split: train\n        path: random_3way/train-*\n      - split: test\n        path: random_3way/test-*\n      - spli"
+  },
+  {
+    "repo_id": "rdpahalavan/UNSW-NB15",
+    "author": "rdpahalavan",
+    "sha": "25ecbc46f36eba3f2637544977904207036ac776",
+    "downloads": 3203,
+    "likes": 7,
+    "license": "apache-2.0",
+    "gated": false,
+    "last_modified": "2023-07-22",
+    "files": [
+      {
+        "name": "Network-Flows/UNSW_Flow.parquet",
+        "size_mb": 174.88
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_1.parquet",
+        "size_mb": 5994.24
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_10.parquet",
+        "size_mb": 6114.86
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_11.parquet",
+        "size_mb": 6078.27
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_12.parquet",
+        "size_mb": 6195.51
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_13.parquet",
+        "size_mb": 6196.08
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_14.parquet",
+        "size_mb": 6183.51
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_15.parquet",
+        "size_mb": 6374.67
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_16.parquet",
+        "size_mb": 6249.15
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_17.parquet",
+        "size_mb": 6092.55
+      }
+    ],
+    "readme_excerpt": ""
+  },
+  {
+    "repo_id": "rdpahalavan/CIC-IDS2017",
+    "author": "rdpahalavan",
+    "sha": "eee96b6abc2c4bb621fd67679a4aa24bddc4be6a",
+    "downloads": 2123,
+    "likes": 5,
+    "license": "apache-2.0",
+    "gated": false,
+    "last_modified": "2023-07-22",
+    "files": [
+      {
+        "name": "Network-Flows/CICIDS_Flow.parquet",
+        "size_mb": 352.68
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_1.parquet",
+        "size_mb": 4065.39
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_10.parquet",
+        "size_mb": 822.76
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_11.parquet",
+        "size_mb": 3241.66
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_12.parquet",
+        "size_mb": 2254.24
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_13.parquet",
+        "size_mb": 2129.3
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_14.parquet",
+        "size_mb": 1868.06
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_15.parquet",
+        "size_mb": 2200.51
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_16.parquet",
+        "size_mb": 2134.82
+      },
+      {
+        "name": "Packet-Bytes/Packet_Bytes_File_17.parquet",
+        "size_mb": 1347.5
+      }
+    ],
+    "readme_excerpt": ""
+  },
+  {
+    "repo_id": "c01dsnap/CIC-IDS2017",
+    "author": "c01dsnap",
+    "sha": "4e9edfa727f800b6f595bc2ee7420527156562b2",
+    "downloads": 4968,
+    "likes": 6,
+    "license": "other",
+    "gated": false,
+    "last_modified": "2023-11-30",
+    "files": [
+      {
+        "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "size_mb": 73.55
+      },
+      {
+        "name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "size_mb": 73.34
+      },
+      {
+        "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "size_mb": 55.62
+      },
+      {
+        "name": "LICENSE",
+        "size_mb": 0.0
+      },
+      {
+        "name": "Monday-WorkingHours.pcap_ISCX.csv",
+        "size_mb": 168.73
+      },
+      {
+        "name": "README.md",
+        "size_mb": 0.0
+      },
+      {
+        "name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "size_mb": 79.25
+      },
+      {
+        "name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "size_mb": 49.61
+      },
+      {
+        "name": "Tuesday-WorkingHours.pcap_ISCX.csv",
+        "size_mb": 128.82
+      },
+      {
+        "name": "Wednesday-workingHours.pcap_ISCX.csv",
+        "size_mb": 214.74
+      }
+    ],
+    "readme_excerpt": "---\nlicense: other\nlicense_name: other\nlicense_link: LICENSE\n---\nThe CICIDS2017 dataset consists of labeled network flows, including full packet payloads in pcap format, the corresponding profiles and the labeled flows (GeneratedLabelledFlows.zip) and CSV files for machine and deep learning purpose (MachineLearningCSV.zip) are publicly available for researchers. If you are using our dataset, you should cite our related paper which outlining the details of the dataset and its underlying principles:\n\n* Iman Sharafaldin, Arash Habibi Lashkari, and Ali A. Ghorbani, \u201cToward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization\u201d, 4th International Conference on Inform"
+  },
+  {
+    "repo_id": "init5iv3/BCCC-CSE-CIC-IDS2018",
+    "author": "init5iv3",
+    "sha": "bcdc020ea93d544ba7a25408c9511734365f519b",
+    "downloads": 1032,
+    "likes": 0,
+    "license": "mit",
+    "gated": false,
+    "last_modified": "2026-11-19",
+    "files": [
+      {
+        "name": "README.md",
+        "size_mb": 0.01
+      },
+      {
+        "name": "analysis.py",
+        "size_mb": 0.01
+      },
+      {
+        "name": "chunk_01.parquet",
+        "size_mb": 2956.44
+      },
+      {
+        "name": "chunk_02.parquet",
+        "size_mb": 369.8
+      },
+      {
+        "name": "chunk_03.parquet",
+        "size_mb": 310.5
+      },
+      {
+        "name": "chunk_04.parquet",
+        "size_mb": 0.27
+      },
+      {
+        "name": "chunk_05.parquet",
+        "size_mb": 2820.76
+      },
+      {
+        "name": "chunk_06.parquet",
+        "size_mb": 1252.35
+      },
+      {
+        "name": "chunk_07.parquet",
+        "size_mb": 0.26
+      },
+      {
+        "name": "chunk_08.parquet",
+        "size_mb": 3241.32
+      }
+    ],
+    "readme_excerpt": "---\nlicense: mit\nlanguage:\n- en\ntags:\n- intrusion-detection\n- network-logs\n- cybersecurity\n- firewall\npretty_name: Network Traffic Dataset\n---\n\n# Network Traffic Detection Dataset\n\nA curated dataset for **network traffic anomaly detection**, derived from the **[BCCC-CSE-CIC-IDS2018](https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/large-scale-intrusion-detection-dataset-bccc-cse-cic-ids2018/)** intrusion detection dataset, which itself is an enhanced version of [CSE-CIC-IDS2018](https://www.unb.ca/cic/datasets/ids-2018.html)  \nThis dataset is restructured for modern machine learning and deep learning research on **network security** and **intrusion detection**.\n\n> "
+  },
+  {
+    "repo_id": "praveet/Bot-IOT_LLM",
+    "author": "praveet",
+    "sha": "ce25d27f1d9720f0c9dc421944ce206beea08be7",
+    "downloads": 31,
+    "likes": 1,
+    "license": "mit",
+    "gated": false,
+    "last_modified": "2024-03-06",
+    "files": [
+      {
+        "name": "Final.csv",
+        "size_mb": 153.67
+      },
+      {
+        "name": "README.md",
+        "size_mb": 0.0
+      }
+    ],
+    "readme_excerpt": "---\nlicense: mit\n---\n"
+  },
+  {
+    "repo_id": "yasirchemmakh/Cicids2017_Suricata_Logs",
+    "author": "yasirchemmakh",
+    "sha": "4eff191541ec896f9c50f84ef6fdc8e3e50766cb",
+    "downloads": 102,
+    "likes": 1,
+    "license": null,
+    "gated": false,
+    "last_modified": "2024-06-28",
+    "files": [
+      {
+        "name": "README.md",
+        "size_mb": 0.0
+      },
+      {
+        "name": "data/train-00000-of-00004.parquet",
+        "size_mb": 80.14
+      },
+      {
+        "name": "data/train-00001-of-00004.parquet",
+        "size_mb": 71.48
+      },
+      {
+        "name": "data/train-00002-of-00004.parquet",
+        "size_mb": 77.08
+      },
+      {
+        "name": "data/train-00003-of-00004.parquet",
+        "size_mb": 40.05
+      }
+    ],
+    "readme_excerpt": "---\ndataset_info:\n  features:\n  - name: Flow ID\n    dtype: string\n  - name: event_types\n    dtype: string\n  - name: log\n    dtype: string\n  - name: alerted\n    dtype: bool\n  - name: class\n    dtype: string\n  - name: truth\n    dtype: bool\n  - name: start\n    dtype: string\n  - name: age\n    dtype: int64\n  - name: Day\n    dtype: string\n  - name: event_type_alert\n    dtype: string\n  - name: num_tokens\n    dtype: int64\n  - name: label\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 1893626956\n    num_examples: 1668626\n  download_size: 281804338\n  dataset_size: 1893626956\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n"
+  },
+  {
+    "repo_id": "mldiakhame/suricata-alerts-ctu-13",
+    "author": "mldiakhame",
+    "sha": "6e3c25e17d43e57bbc22b2d181d5030a3181df47",
+    "downloads": 56,
+    "likes": 2,
+    "license": null,
+    "gated": false,
+    "last_modified": "2024-02-07",
+    "files": [
+      {
+        "name": "test.jsonl",
+        "size_mb": 1.02
+      },
+      {
+        "name": "train.jsonl",
+        "size_mb": 3.9
+      }
+    ],
+    "readme_excerpt": ""
+  },
+  {
+    "repo_id": "logtriage/security-log-samples",
+    "author": "logtriage",
+    "sha": "852d1f7684431947b7e325a7e3f798129c34e6cb",
+    "downloads": 365,
+    "likes": 1,
+    "license": "cc-by-4.0",
+    "gated": false,
+    "last_modified": "2026-12-16",
+    "files": [
+      {
+        "name": "CITATION.cff",
+        "size_mb": 0.0
+      },
+      {
+        "name": "LICENSE",
+        "size_mb": 0.0
+      },
+      {
+        "name": "README.md",
+        "size_mb": 0.0
+      },
+      {
+        "name": "manifest.csv",
+        "size_mb": 0.03
+      },
+      {
+        "name": "manifest.json",
+        "size_mb": 0.04
+      },
+      {
+        "name": "reports/ip-blocklists/2026-10.json",
+        "size_mb": 0.02
+      },
+      {
+        "name": "reports/ip-blocklists/2026-11.json",
+        "size_mb": 0.02
+      },
+      {
+        "name": "reports/server-attacks/2026-09.json",
+        "size_mb": 0.02
+      },
+      {
+        "name": "reports/server-attacks/2026-10.json",
+        "size_mb": 0.02
+      },
+      {
+        "name": "reports/server-attacks/2026-11.json",
+        "size_mb": 0.03
+      }
+    ],
+    "readme_excerpt": "---\nlicense: cc-by-4.0\npretty_name: Security Log Samples (malicious and benign, 50+ formats)\nlanguage:\n- en\ntags:\n- cybersecurity\n- security\n- logs\n- log-analysis\n- threat-detection\n- detection-engineering\n- sigma\n- siem\ntask_categories:\n- text-classification\nsize_categories:\n- n<1K\nconfigs:\n- config_name: manifest\n  data_files: manifest.csv\n---\n\n# Security log samples\n\nPaired **malicious** and **benign** sample logs for more than 50 security log formats, for testing log\nparsers, detection rules and analytics, plus the monthly data behind two LogTriage research reports.\nPublished by [LogTriage](https://logtriage.app); the same files are on\n[GitHub](https://github.com/logtriage-cyber/security"
+  },
+  {
+    "repo_id": "ameyjoshi8198/auth-log-db",
+    "author": "ameyjoshi8198",
+    "sha": "87ba75f6881665986b558ae4baf04779d2f04aa5",
+    "downloads": 7,
+    "likes": 0,
+    "license": null,
+    "gated": false,
+    "last_modified": "2026-05-04",
+    "files": [
+      {
+        "name": "auth_llm-v3.sqlite",
+        "size_mb": 424.73
+      }
+    ],
+    "readme_excerpt": ""
+  }
+]

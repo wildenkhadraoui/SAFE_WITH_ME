@@ -1,0 +1,766 @@
+[
+  {
+    "name": "UNSW-NB15 (Training Split CSV Mirror)",
+    "repo_id": "Mireu-Lab/UNSW-NB15",
+    "revision": "3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0",
+    "local_file": "data/datasets/unsw_nb15_train.csv",
+    "size_bytes": 15380800,
+    "expected_sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+    "actual_sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+    "sha256_verified": true,
+    "verification_status": "VERIFIED",
+    "source_kind": "public_benchmark",
+    "license_name": "Academic research (UNSW Canberra); HF mirror declares gpl-3.0 \u2014 verify commercial use",
+    "import_status": "imported",
+    "validation_status": "valid",
+    "import_report": {
+      "total_records_seen": 82332,
+      "truncated_to_max_records": true,
+      "max_records_cap": 5000,
+      "imported_records": 5000,
+      "duplicate_records": 0,
+      "rejected_records": 0,
+      "missing_field_counts": {},
+      "validation_errors": [],
+      "file_sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559"
+    },
+    "quality_report": {
+      "total_stored_records": 5000,
+      "normalized_label_distribution": {
+        "benign": 243,
+        "suspicious": 1450,
+        "malicious": 3307
+      },
+      "original_label_distribution": {
+        "Exploits": 2003,
+        "DoS": 1208,
+        "Fuzzers": 765,
+        "Reconnaissance": 597,
+        "Normal": 243,
+        "Analysis": 88,
+        "Shellcode": 60,
+        "Backdoor": 29,
+        "Worms": 7
+      },
+      "label_source_distribution": {
+        "original_mapped": 5000
+      },
+      "split_distribution": {
+        "unassigned": 5000
+      },
+      "timestamp_coverage": {
+        "present": 0,
+        "missing": 5000,
+        "min": null,
+        "max": null
+      },
+      "missing_core_fields": {
+        "source_ip": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        },
+        "destination_ip": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        },
+        "source_port": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        },
+        "destination_port": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        },
+        "protocol": {
+          "missing": 0,
+          "pct_missing": 0.0
+        },
+        "hostname": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        },
+        "username": {
+          "missing": 5000,
+          "pct_missing": 100.0
+        }
+      },
+      "duplicate_count_at_import": 0,
+      "rejected_count_at_import": 0,
+      "numeric_feature_summary": {
+        "id": {
+          "count": 2000,
+          "min": 1.0,
+          "max": 2000.0,
+          "mean": 1000.5
+        },
+        "dur": {
+          "count": 2000,
+          "min": 0.0,
+          "max": 59.9957,
+          "mean": 2.4049
+        },
+        "spkts": {
+          "count": 2000,
+          "min": 1.0,
+          "max": 6874.0,
+          "mean": 23.9635
+        },
+        "dpkts": {
+          "count": 2000,
+          "min": 0.0,
+          "max": 11018.0,
+          "mean": 19.554
+        },
+        "sbytes": {
+          "count": 2000,
+          "min": 46.0,
+          "max": 9045600.0,
+          "mean": 18246.6405
+        },
+        "dbytes": {
+          "count": 2000,
+          "min": 0.0,
+          "max": 14657531.0,
+          "mean": 16839.5755
+        }
+      },
+      "warnings": [
+        "Dataset has no timestamp column; temporal splitting is unavailable (random seeded split used)."
+      ]
+    },
+    "split_metadata": {
+      "strategy": "random_seeded_deduplicated",
+      "seed": 42,
+      "ratios": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "counts": {
+        "train": 3500,
+        "validation": 750,
+        "test": 750
+      },
+      "cross_split_duplicate_hashes": 0
+    },
+    "evaluation": {
+      "split_evaluated": "test",
+      "is_primary_eligible": true,
+      "records_evaluated": 750,
+      "excluded_unknown_labels": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1_score": null,
+      "accuracy": 0.048,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 36,
+        "fn": 714
+      },
+      "per_rule_results": [
+        {
+          "rule_key": "RULE-FILE-INTEGRITY",
+          "name": "File Integrity Modification",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-NETWORK-SCAN",
+          "name": "Network Scanning & Reconnaissance",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-PRIVILEGE-SUDO",
+          "name": "Linux Privilege Elevation via Sudo",
+          "severity": "low",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SSH-BRUTE-FORCE",
+          "name": "SSH Brute-Force Attempts",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-NETWORK",
+          "name": "Suspicious Network Communication / C2 Indicators",
+          "severity": "critical",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+          "name": "Suspicious PowerShell Execution",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+          "name": "Windows Failed Logon Activity",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 36,
+          "fn": 714,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.048,
+          "false_positive_rate": 0.0
+        }
+      ],
+      "limitations": [
+        "No existing SAFE_WITH_ME detection rules fired on this dataset (expected when records lack matching signature, command-line, or structured host/log fields)."
+      ]
+    },
+    "sample_ai_example_count": 3,
+    "sample_feature_count": 45,
+    "sample_features": [
+      "id",
+      "dur",
+      "proto",
+      "service",
+      "state",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "rate",
+      "sttl",
+      "dttl",
+      "sload",
+      "dload",
+      "sloss"
+    ]
+  },
+  {
+    "name": "LogTriage Security Log Samples (Manifest)",
+    "repo_id": "logtriage/security-log-samples",
+    "revision": "852d1f7684431947b7e325a7e3f798129c34e6cb",
+    "local_file": "data/datasets/logtriage_manifest.csv",
+    "size_bytes": 27800,
+    "expected_sha256": "f38ec0d1f26320b47d90bf5663f8119b1ee87f01a3bb489beb67ca2d7dff9a18",
+    "actual_sha256": "f38ec0d1f26320b47d90bf5663f8119b1ee87f01a3bb489beb67ca2d7dff9a18",
+    "sha256_verified": true,
+    "verification_status": "VERIFIED",
+    "source_kind": "public_benchmark",
+    "license_name": "CC-BY-4.0 (verified via LICENSE + HF card)",
+    "import_status": "imported",
+    "validation_status": "valid",
+    "import_report": {
+      "total_records_seen": 114,
+      "truncated_to_max_records": false,
+      "max_records_cap": 5000,
+      "imported_records": 114,
+      "duplicate_records": 0,
+      "rejected_records": 0,
+      "missing_field_counts": {
+        "sigma_rules": 47
+      },
+      "validation_errors": [],
+      "file_sha256": "f38ec0d1f26320b47d90bf5663f8119b1ee87f01a3bb489beb67ca2d7dff9a18"
+    },
+    "quality_report": {
+      "total_stored_records": 114,
+      "normalized_label_distribution": {
+        "benign": 54,
+        "malicious": 60
+      },
+      "original_label_distribution": {
+        "malicious": 60,
+        "benign": 54
+      },
+      "label_source_distribution": {
+        "original_mapped": 114
+      },
+      "split_distribution": {
+        "unassigned": 114
+      },
+      "timestamp_coverage": {
+        "present": 0,
+        "missing": 114,
+        "min": null,
+        "max": null
+      },
+      "missing_core_fields": {
+        "source_ip": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "destination_ip": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "source_port": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "destination_port": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "protocol": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "hostname": {
+          "missing": 114,
+          "pct_missing": 100.0
+        },
+        "username": {
+          "missing": 114,
+          "pct_missing": 100.0
+        }
+      },
+      "duplicate_count_at_import": 0,
+      "rejected_count_at_import": 0,
+      "numeric_feature_summary": {
+        "bytes": {
+          "count": 114,
+          "min": 543.0,
+          "max": 15943.0,
+          "mean": 2931.0263
+        },
+        "lines": {
+          "count": 114,
+          "min": 1.0,
+          "max": 382.0,
+          "mean": 32.5439
+        }
+      },
+      "warnings": [
+        "Dataset has no timestamp column; temporal splitting is unavailable (random seeded split used)."
+      ]
+    },
+    "split_metadata": {
+      "strategy": "random_seeded_deduplicated",
+      "seed": 42,
+      "ratios": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "counts": {
+        "train": 79,
+        "validation": 17,
+        "test": 18
+      },
+      "cross_split_duplicate_hashes": 0
+    },
+    "evaluation": {
+      "split_evaluated": "test",
+      "is_primary_eligible": true,
+      "records_evaluated": 18,
+      "excluded_unknown_labels": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1_score": null,
+      "accuracy": 0.5,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 9,
+        "fn": 9
+      },
+      "per_rule_results": [
+        {
+          "rule_key": "RULE-FILE-INTEGRITY",
+          "name": "File Integrity Modification",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-NETWORK-SCAN",
+          "name": "Network Scanning & Reconnaissance",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-PRIVILEGE-SUDO",
+          "name": "Linux Privilege Elevation via Sudo",
+          "severity": "low",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SSH-BRUTE-FORCE",
+          "name": "SSH Brute-Force Attempts",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-NETWORK",
+          "name": "Suspicious Network Communication / C2 Indicators",
+          "severity": "critical",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+          "name": "Suspicious PowerShell Execution",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        },
+        {
+          "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+          "name": "Windows Failed Logon Activity",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 9,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0,
+          "f1_score": null,
+          "accuracy": 0.5,
+          "false_positive_rate": 0.0
+        }
+      ],
+      "limitations": [
+        "No existing SAFE_WITH_ME detection rules fired on this dataset (expected when records lack matching signature, command-line, or structured host/log fields)."
+      ]
+    },
+    "sample_ai_example_count": 3,
+    "sample_feature_count": 10,
+    "sample_features": [
+      "path",
+      "format",
+      "format_name",
+      "category",
+      "label",
+      "bytes",
+      "lines",
+      "sha256",
+      "sigma_rules",
+      "reference"
+    ]
+  },
+  {
+    "name": "CTU-13 Suricata Alerts (JSONL Mirror)",
+    "repo_id": "mldiakhame/suricata-alerts-ctu-13",
+    "revision": "6e3c25e17d43e57bbc22b2d181d5030a3181df47",
+    "local_file": "data/datasets/ctu13_suricata_test.jsonl",
+    "size_bytes": 1065683,
+    "expected_sha256": "88b390a435879d543c3605739fb289af956660f5c2b6a3b321897f07f4cae498",
+    "actual_sha256": "88b390a435879d543c3605739fb289af956660f5c2b6a3b321897f07f4cae498",
+    "sha256_verified": true,
+    "verification_status": "UNVERIFIED",
+    "source_kind": "public_benchmark",
+    "license_name": "UNSPECIFIED on HF card",
+    "import_status": "imported",
+    "validation_status": "warnings",
+    "import_report": {
+      "total_records_seen": 536,
+      "truncated_to_max_records": false,
+      "max_records_cap": 5000,
+      "imported_records": 386,
+      "duplicate_records": 150,
+      "rejected_records": 0,
+      "missing_field_counts": {},
+      "validation_errors": [],
+      "file_sha256": "88b390a435879d543c3605739fb289af956660f5c2b6a3b321897f07f4cae498"
+    },
+    "quality_report": {
+      "total_stored_records": 386,
+      "normalized_label_distribution": {
+        "unknown": 386
+      },
+      "original_label_distribution": {
+        "NO": 268,
+        "YES": 118
+      },
+      "label_source_distribution": {
+        "unknown": 386
+      },
+      "split_distribution": {
+        "unassigned": 386
+      },
+      "timestamp_coverage": {
+        "present": 0,
+        "missing": 386,
+        "min": null,
+        "max": null
+      },
+      "missing_core_fields": {
+        "source_ip": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "destination_ip": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "source_port": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "destination_port": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "protocol": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "hostname": {
+          "missing": 386,
+          "pct_missing": 100.0
+        },
+        "username": {
+          "missing": 386,
+          "pct_missing": 100.0
+        }
+      },
+      "duplicate_count_at_import": 150,
+      "rejected_count_at_import": 0,
+      "numeric_feature_summary": {},
+      "warnings": [
+        "386 record(s) have 'unknown' normalized label (excluded from binary metrics).",
+        "Dataset has no timestamp column; temporal splitting is unavailable (random seeded split used).",
+        "Verification status is UNVERIFIED; do not use as primary benchmark evidence.",
+        "Single-class label distribution detected; FPR/Precision/Recall may be undefined."
+      ]
+    },
+    "split_metadata": {
+      "strategy": "random_seeded_deduplicated",
+      "seed": 42,
+      "ratios": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "counts": {
+        "train": 270,
+        "validation": 57,
+        "test": 59
+      },
+      "cross_split_duplicate_hashes": 0
+    },
+    "evaluation": {
+      "split_evaluated": "test",
+      "is_primary_eligible": false,
+      "records_evaluated": 0,
+      "excluded_unknown_labels": 59,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "accuracy": null,
+      "false_positive_rate": null,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "per_rule_results": [
+        {
+          "rule_key": "RULE-FILE-INTEGRITY",
+          "name": "File Integrity Modification",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-NETWORK-SCAN",
+          "name": "Network Scanning & Reconnaissance",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-PRIVILEGE-SUDO",
+          "name": "Linux Privilege Elevation via Sudo",
+          "severity": "low",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-SSH-BRUTE-FORCE",
+          "name": "SSH Brute-Force Attempts",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-NETWORK",
+          "name": "Suspicious Network Communication / C2 Indicators",
+          "severity": "critical",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-SUSPICIOUS-POWERSHELL",
+          "name": "Suspicious PowerShell Execution",
+          "severity": "high",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        },
+        {
+          "rule_key": "RULE-WINDOWS-FAILED-LOGON",
+          "name": "Windows Failed Logon Activity",
+          "severity": "medium",
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "accuracy": null,
+          "false_positive_rate": null
+        }
+      ],
+      "limitations": [
+        "Dataset verification_status is 'UNVERIFIED'. Results are informational only and NOT eligible for primary benchmark claims.",
+        "Zero positive (malicious/suspicious) records in evaluated slice; Recall undefined.",
+        "Zero negative (benign) records in evaluated slice; FPR undefined.",
+        "No existing SAFE_WITH_ME detection rules fired on this dataset (expected when records lack matching signature, command-line, or structured host/log fields)."
+      ]
+    },
+    "sample_ai_example_count": 3,
+    "sample_feature_count": 2,
+    "sample_features": [
+      "text",
+      "label"
+    ]
+  }
+]

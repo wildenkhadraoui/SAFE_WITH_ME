@@ -1,0 +1,194 @@
+[
+  {
+    "repo_id": "bolu61/loghub_2",
+    "author": "bolu61",
+    "downloads": 3690,
+    "likes": 4,
+    "gated": false,
+    "last_modified": "2025-05-28",
+    "license": null,
+    "matched_queries": [
+      "loghub"
+    ]
+  },
+  {
+    "repo_id": "YvanCarre/Loghub_dataset",
+    "author": "YvanCarre",
+    "downloads": 1060,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2025-10-05",
+    "license": null,
+    "matched_queries": [
+      "loghub"
+    ]
+  },
+  {
+    "repo_id": "logtriage/security-log-samples",
+    "author": "logtriage",
+    "downloads": 365,
+    "likes": 1,
+    "gated": false,
+    "last_modified": "2026-12-16",
+    "license": null,
+    "matched_queries": [
+      "security-log-samples"
+    ]
+  },
+  {
+    "repo_id": "kholil-lil/wazuh-alerts",
+    "author": "kholil-lil",
+    "downloads": 248,
+    "likes": 3,
+    "gated": false,
+    "last_modified": "2026-12-07",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "Yusheng88/wazuh-alert-analyst",
+    "author": "Yusheng88",
+    "downloads": 169,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-11-16",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "Yusheng88/wazuh-alert-analyst-v2",
+    "author": "Yusheng88",
+    "downloads": 160,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-11-16",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "wy777/wazuh-alerts",
+    "author": "wy777",
+    "downloads": 111,
+    "likes": 1,
+    "gated": false,
+    "last_modified": "2026-03-29",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "B4lt/gemma4-loghub-sft-dataset",
+    "author": "B4lt",
+    "downloads": 95,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-05-02",
+    "license": null,
+    "matched_queries": [
+      "loghub"
+    ]
+  },
+  {
+    "repo_id": "Yusheng88/wazuh-alert-analyst-v3",
+    "author": "Yusheng88",
+    "downloads": 76,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-11-16",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "cowWhySo/sysmon-configuration-dpo",
+    "author": "cowWhySo",
+    "downloads": 56,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2025-01-31",
+    "license": null,
+    "matched_queries": [
+      "sysmon"
+    ]
+  },
+  {
+    "repo_id": "ruf0x/wazuh-alerts",
+    "author": "ruf0x",
+    "downloads": 43,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-02-28",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "0xyf/sysmon-QnA-v2",
+    "author": "0xyf",
+    "downloads": 37,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2024-11-14",
+    "license": null,
+    "matched_queries": [
+      "sysmon"
+    ]
+  },
+  {
+    "repo_id": "rmon05/FSTFrame_Loghub_Apache_Dataset",
+    "author": "rmon05",
+    "downloads": 35,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-12-07",
+    "license": null,
+    "matched_queries": [
+      "loghub"
+    ]
+  },
+  {
+    "repo_id": "HighTechHighLevel/wazuh-guide",
+    "author": "HighTechHighLevel",
+    "downloads": 31,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2026-05-20",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "O3S/wazuhAPI",
+    "author": "O3S",
+    "downloads": 28,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2024-06-24",
+    "license": null,
+    "matched_queries": [
+      "wazuh"
+    ]
+  },
+  {
+    "repo_id": "0xyf/sysmon-QnA",
+    "author": "0xyf",
+    "downloads": 25,
+    "likes": 0,
+    "gated": false,
+    "last_modified": "2024-11-09",
+    "license": null,
+    "matched_queries": [
+      "sysmon"
+    ]
+  }
+]

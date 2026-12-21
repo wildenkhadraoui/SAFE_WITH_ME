@@ -1,0 +1,105 @@
+{
+  "description": "Clearly labeled SYNTHETIC sample security events for demonstrating SAFE_WITH_ME Phase 2 parsers and Events Explorer. Never confuse these with real collected telemetry.",
+  "data_origin": "synthetic",
+  "suricata": [
+    {
+      "timestamp": "2026-12-20T11:01:12.400000+0000",
+      "event_type": "alert",
+      "src_ip": "198.51.100.44",
+      "src_port": 54321,
+      "dest_ip": "10.0.10.25",
+      "dest_port": 22,
+      "proto": "TCP",
+      "in_iface": "eth0",
+      "flow_id": 10000001,
+      "alert": {
+        "action": "allowed",
+        "signature_id": 2001219,
+        "signature": "[SYNTHETIC] ET SCAN Potential SSH Scan",
+        "category": "Attempted Information Leak",
+        "severity": 2
+      },
+      "flow": {
+        "pkts_toserver": 18,
+        "bytes_toserver": 1240
+      }
+    },
+    {
+      "timestamp": "2026-12-20T11:05:30.100000+0000",
+      "event_type": "alert",
+      "src_ip": "203.0.113.77",
+      "src_port": 49102,
+      "dest_ip": "10.0.10.14",
+      "dest_port": 443,
+      "proto": "TCP",
+      "in_iface": "eth0",
+      "flow_id": 10000002,
+      "alert": {
+        "action": "blocked",
+        "signature_id": 2019401,
+        "signature": "[SYNTHETIC] Possible C2 Beacon User-Agent",
+        "category": "A Network Trojan was detected",
+        "severity": 1
+      }
+    }
+  ],
+  "windows": [
+    {
+      "EventID": 1,
+      "Channel": "Microsoft-Windows-Sysmon/Operational",
+      "Computer": "WIN-LAB-01.local",
+      "UtcTime": "2026-12-20T11:08:04.000Z",
+      "EventData": {
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "CommandLine": "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand UABpAG4AZwA=",
+        "User": "LAB\\analyst_test",
+        "ProcessId": 4120,
+        "ParentImage": "C:\\Windows\\explorer.exe"
+      }
+    },
+    {
+      "EventID": 4625,
+      "Channel": "Security",
+      "Computer": "WIN-LAB-02.local",
+      "TimeCreated": "2026-12-20T11:09:15.000Z",
+      "EventData": {
+        "TargetUserName": "svc_backup",
+        "IpAddress": "198.51.100.88",
+        "IpPort": 51200,
+        "LogonType": 3
+      }
+    }
+  ],
+  "linux_lines": [
+    "2026-12-20T11:02:10+00:00 linux-srv-01 sshd[2411]: Failed password for invalid user admin from 198.51.100.44 port 54322 ssh2",
+    "2026-12-20T11:02:13+00:00 linux-srv-01 sshd[2412]: Failed password for root from 198.51.100.44 port 54324 ssh2",
+    "2026-12-20T11:03:02+00:00 linux-srv-01 sshd[2450]: Accepted publickey for ops_user from 10.0.10.5 port 50112 ssh2",
+    "2026-12-20T11:04:19+00:00 linux-srv-01 sudo[2499]: ops_user : TTY=pts/0 ; PWD=/home/ops_user ; USER=root ; COMMAND=/usr/bin/systemctl status ssh"
+  ],
+  "wazuh": [
+    {
+      "timestamp": "2026-12-20T11:10:00.000+0000",
+      "agent": {
+        "id": "001",
+        "name": "linux-srv-01",
+        "ip": "10.0.10.25"
+      },
+      "rule": {
+        "id": "5712",
+        "level": 10,
+        "description": "[SYNTHETIC] sshd: brute force trying to get access to the system.",
+        "groups": ["syslog", "sshd", "authentication_failures"],
+        "mitre": {
+          "id": ["T1110"],
+          "tactic": ["Credential Access"],
+          "technique": ["Brute Force"]
+        }
+      },
+      "data": {
+        "srcip": "198.51.100.44",
+        "srcuser": "root"
+      },
+      "location": "/var/log/auth.log"
+    }
+  ]
+}
