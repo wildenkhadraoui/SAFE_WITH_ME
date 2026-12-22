@@ -15,15 +15,15 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-soc-border bg-soc-surface/60 px-6 py-12 text-center">
-      <div className="mb-3 rounded-full border border-soc-border bg-soc-elevated p-3 text-slate-400">
+      <div className="mb-3 rounded-full border border-soc-border bg-soc-elevated p-3 text-soc-muted">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="text-sm font-semibold text-slate-200">{title}</h3>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
+      <h3 className="text-sm font-semibold text-[#2c224a]">{title}</h3>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-soc-muted">
         {description}
       </p>
       {phaseLabel && (
-        <span className="mt-3 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
+        <span className="mt-3 rounded-full border border-[#6b46d9]/40 bg-[#efeafd] px-2.5 py-0.5 font-mono text-[11px] text-[#4e2db3]">
           {phaseLabel}
         </span>
       )}

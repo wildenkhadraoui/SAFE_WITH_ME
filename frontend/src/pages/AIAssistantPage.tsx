@@ -60,46 +60,46 @@ function StructuredCard({
   return (
     <div className="space-y-3 text-xs">
       <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-        <span className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-cyan-300">
+        <span className="rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2 py-0.5 text-[#4e2db3]">
           {modelName ?? "local-model"}
         </span>
         {fallbackUsed ? (
-          <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-amber-300">
+          <span className="rounded border border-amber-500/45 bg-amber-50 px-2 py-0.5 text-amber-900">
             FALLBACK (NO LLM INFERENCE)
           </span>
         ) : (
-          <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-emerald-300">
+          <span className="rounded border border-emerald-600/35 bg-emerald-50 px-2 py-0.5 text-emerald-800">
             LOCAL OLLAMA
           </span>
         )}
         {citations && citations.length > 0 && (
-          <span className="rounded border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-indigo-300">
+          <span className="rounded border border-[#6b46d9]/35 bg-[#efeafd] px-2 py-0.5 text-[#522ebc]">
             RAG: {citations.length} source(s)
           </span>
         )}
         {latencyMs !== null && (
-          <span className="text-slate-500">{Math.round(latencyMs)} ms</span>
+          <span className="text-[#6e6685]">{Math.round(latencyMs)} ms</span>
         )}
-        <span className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-0.5 text-slate-400">
-          <ShieldCheck className="h-3 w-3 text-teal-400" />
+        <span className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-0.5 text-soc-muted">
+          <ShieldCheck className="h-3 w-3 text-soc-blue" />
           Human review required
         </span>
       </div>
 
-      <p className="text-sm font-medium leading-relaxed text-slate-100">
+      <p className="text-sm font-medium leading-relaxed text-soc-ink">
         {output.summary}
       </p>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <div className="rounded-md border border-emerald-500/25 bg-emerald-950/20 p-3">
-          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+        <div className="rounded-md border border-emerald-600/35 bg-emerald-50 p-3">
+          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
             <Database className="h-3.5 w-3.5" />
             Observed Evidence (Database)
           </div>
           {output.observed_evidence.length === 0 ? (
-            <p className="text-[11px] text-slate-400">No structured evidence items returned.</p>
+            <p className="text-[11px] text-soc-muted">No structured evidence items returned.</p>
           ) : (
-            <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-200">
+            <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#2c224a]">
               {output.observed_evidence.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -107,17 +107,17 @@ function StructuredCard({
           )}
         </div>
 
-        <div className="rounded-md border border-indigo-500/25 bg-indigo-950/20 p-3">
-          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
+        <div className="rounded-md border border-[#6b46d9]/35 bg-[#f2effd] p-3">
+          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#522ebc]">
             <BookOpen className="h-3.5 w-3.5" />
             Retrieved Cybersecurity Knowledge (RAG)
           </div>
           {retrievedList.length === 0 ? (
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-soc-muted">
               No knowledge base documents retrieved for this response.
             </p>
           ) : (
-            <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-200">
+            <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#2c224a]">
               {retrievedList.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -125,33 +125,33 @@ function StructuredCard({
           )}
         </div>
 
-        <div className="rounded-md border border-cyan-500/25 bg-cyan-950/20 p-3">
-          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+        <div className="rounded-md border border-[#6b46d9]/40 bg-[#f2effd] p-3">
+          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4e2db3]">
             <Sparkles className="h-3.5 w-3.5" />
             AI Interpretation
           </div>
-          <p className="whitespace-pre-wrap text-[11px] leading-relaxed text-slate-200">
+          <p className="whitespace-pre-wrap text-[11px] leading-relaxed text-[#2c224a]">
             {output.ai_interpretation}
           </p>
         </div>
 
-        <div className="rounded-md border border-amber-500/25 bg-amber-950/20 p-3">
-          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+        <div className="rounded-md border border-amber-500/45 bg-amber-50 p-3">
+          <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-900">
             <HelpCircle className="h-3.5 w-3.5" />
             Uncertainty & Limitations
           </div>
-          <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-300">
+          <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#453c61]">
             {output.uncertainty.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-md border border-teal-500/25 bg-teal-950/20 p-3 lg:col-span-2">
-          <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-teal-300">
+        <div className="rounded-md border border-[#0d74bd]/40 bg-[#edf6fc] p-3 lg:col-span-2">
+          <div className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#095d99]">
             Suggested Next Steps (Human-Reviewed)
           </div>
-          <ul className="list-disc space-y-1 pl-4 text-[11px] text-slate-200">
+          <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#2c224a]">
             {output.suggested_next_steps.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
@@ -161,14 +161,14 @@ function StructuredCard({
 
       {citations && citations.length > 0 && (
         <div className="rounded-md border border-soc-border bg-soc-bg/70 p-2.5">
-          <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-soc-muted">
             Source Citations
           </div>
           <div className="flex flex-wrap gap-1.5">
             {citations.map((c, i) => (
               <span
                 key={i}
-                className="rounded border border-indigo-500/30 bg-indigo-950/30 px-2 py-0.5 font-mono text-[10px] text-indigo-200"
+                className="rounded border border-[#6b46d9]/35 bg-[#f2effd] px-2 py-0.5 font-mono text-[10px] text-[#522ebc]"
               >
                 {String(c.filename ?? "doc")}
                 {c.section ? ` · ${String(c.section)}` : ""} (score {Number(c.score ?? 0).toFixed(2)})
@@ -178,7 +178,7 @@ function StructuredCard({
         </div>
       )}
 
-      <p className="text-[10px] text-slate-500">{output.confidence_note}</p>
+      <p className="text-[10px] text-[#6e6685]">{output.confidence_note}</p>
     </div>
   );
 }
@@ -330,18 +330,18 @@ export function AIAssistantPage() {
 
   const statusStyle =
     health?.status === "ready"
-      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-      : "border-amber-500/30 bg-amber-500/10 text-amber-300";
+      ? "border-emerald-600/35 bg-emerald-50 text-emerald-800"
+      : "border-amber-500/45 bg-amber-50 text-amber-900";
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-slate-100">
-            <BrainCircuit className="h-5 w-5 text-cyan-400" />
+          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-soc-ink">
+            <BrainCircuit className="h-5 w-5 text-soc-accent" />
             AI Security Analyst
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             Local, advisory-only SOC assistant powered by Ollama — never executes autonomous actions
           </p>
         </div>
@@ -357,7 +357,7 @@ export function AIAssistantPage() {
           <button
             type="button"
             onClick={() => void loadMeta()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-slate-200 hover:border-cyan-500/40"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a] hover:border-[#6b46d9]/40"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Check Status
@@ -366,7 +366,7 @@ export function AIAssistantPage() {
       </div>
 
       {health && health.status !== "ready" && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
+        <div className="flex items-start gap-2 rounded-lg border border-amber-500/45 bg-amber-50 px-4 py-3 text-xs text-amber-900">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <strong>{health.status.toUpperCase()}:</strong> {health.message} Requests will still return
@@ -376,7 +376,7 @@ export function AIAssistantPage() {
       )}
 
       <div className="grid grid-cols-1 gap-4 rounded-lg border border-soc-border bg-soc-surface p-3 md:grid-cols-6">
-        <div className="text-[11px] text-slate-400 md:col-span-1">
+        <div className="text-[11px] text-soc-muted md:col-span-1">
           Context Type
           <select
             aria-label="Context type"
@@ -385,7 +385,7 @@ export function AIAssistantPage() {
               setContextKind(e.target.value as typeof contextKind);
               setSelectedTargetId("");
             }}
-            className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-slate-200"
+            className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#2c224a]"
           >
             <option value="alert">Alert Analysis</option>
             <option value="event">Event Explanation</option>
@@ -393,13 +393,13 @@ export function AIAssistantPage() {
             <option value="risk">EGAP Risk Breakdown</option>
           </select>
         </div>
-        <div className="text-[11px] text-slate-400 md:col-span-4">
+        <div className="text-[11px] text-soc-muted md:col-span-4">
           Select Existing Database Record
           <select
             aria-label="Target record"
             value={selectedTargetId}
             onChange={(e) => setSelectedTargetId(e.target.value)}
-            className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-slate-200"
+            className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#2c224a]"
           >
             <option value="">Choose a {contextKind} record...</option>
             {targetOptions.map((opt) => (
@@ -414,7 +414,7 @@ export function AIAssistantPage() {
             type="button"
             disabled={!selectedTargetId || sending}
             onClick={() => void handleContextAnalyze()}
-            className="w-full rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-teal-500 disabled:opacity-50"
+            className="w-full rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#095d99] disabled:opacity-50"
           >
             Analyze Record
           </button>
@@ -422,7 +422,7 @@ export function AIAssistantPage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -435,17 +435,17 @@ export function AIAssistantPage() {
               setActiveConvId(null);
               setMessages([]);
             }}
-            className="mb-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20"
+            className="mb-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-[#6b46d9]/40 bg-[#efeafd] px-3 py-1.5 text-xs font-medium text-[#4e2db3] hover:bg-[#e4dbfb]"
           >
             <MessageSquarePlus className="h-3.5 w-3.5" />
             New Session
           </button>
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6e6685]">
             Saved Sessions
           </div>
           <div className="mt-2 max-h-[420px] flex-1 space-y-1 overflow-y-auto">
             {conversations.length === 0 ? (
-              <p className="py-4 text-center text-[11px] text-slate-500">
+              <p className="py-4 text-center text-[11px] text-[#6e6685]">
                 No conversations yet.
               </p>
             ) : (
@@ -454,8 +454,8 @@ export function AIAssistantPage() {
                   key={c.id}
                   className={`group flex items-center justify-between gap-1 rounded px-2 py-1.5 text-[11px] ${
                     activeConvId === c.id
-                      ? "bg-cyan-500/15 text-cyan-200"
-                      : "text-slate-400 hover:bg-soc-elevated hover:text-slate-200"
+                      ? "bg-[#efeafd] text-[#4e2db3]"
+                      : "text-soc-muted hover:bg-soc-elevated hover:text-[#2c224a]"
                   }`}
                 >
                   <button
@@ -469,7 +469,7 @@ export function AIAssistantPage() {
                     type="button"
                     aria-label="Delete conversation"
                     onClick={() => void handleDeleteConversation(c.id)}
-                    className="opacity-60 hover:text-rose-300 hover:opacity-100"
+                    className="opacity-60 hover:text-[#a82248] hover:opacity-100"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
@@ -484,10 +484,10 @@ export function AIAssistantPage() {
             {messages.length === 0 && (
               <div className="space-y-4 py-6">
                 <div className="text-center">
-                  <p className="text-sm font-medium text-slate-200">
+                  <p className="text-sm font-medium text-[#2c224a]">
                     Ask the local SAFE_WITH_ME AI Security Analyst
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-soc-muted">
                     Responses always separate database evidence from AI interpretation and uncertainty.
                   </p>
                 </div>
@@ -498,7 +498,7 @@ export function AIAssistantPage() {
                       type="button"
                       disabled={sending}
                       onClick={() => void handleSend(q)}
-                      className="rounded-md border border-soc-border bg-soc-elevated/70 p-3 text-left text-xs text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-200"
+                      className="rounded-md border border-soc-border bg-soc-elevated/70 p-3 text-left text-xs text-[#453c61] transition hover:border-[#6b46d9]/40 hover:text-[#4e2db3]"
                     >
                       {q}
                     </button>
@@ -513,7 +513,7 @@ export function AIAssistantPage() {
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "user" ? (
-                  <div className="max-w-xl rounded-lg border border-cyan-500/30 bg-cyan-950/40 px-4 py-2.5 text-xs text-slate-100">
+                  <div className="max-w-xl rounded-lg border border-[#6b46d9]/40 bg-[#f2effd] px-4 py-2.5 text-xs text-soc-ink">
                     {msg.content}
                   </div>
                 ) : (
@@ -531,7 +531,7 @@ export function AIAssistantPage() {
                         latencyMs={msg.latency_ms}
                       />
                     ) : (
-                      <p className="text-xs text-slate-200">{msg.content}</p>
+                      <p className="text-xs text-[#2c224a]">{msg.content}</p>
                     )}
                   </div>
                 )}
@@ -539,7 +539,7 @@ export function AIAssistantPage() {
             ))}
 
             {sending && (
-              <div className="flex items-center gap-2 text-xs text-cyan-300">
+              <div className="flex items-center gap-2 text-xs text-[#4e2db3]">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Running local inference via Ollama ({health?.configured_model ?? "qwen2.5:1.5b"})...
               </div>
@@ -553,7 +553,7 @@ export function AIAssistantPage() {
             }}
             className="space-y-2 border-t border-soc-border p-3"
           >
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-soc-muted">
               <label className="inline-flex cursor-pointer items-center gap-1.5">
                 <input
                   type="checkbox"
@@ -568,7 +568,7 @@ export function AIAssistantPage() {
                   aria-label="RAG retrieval mode"
                   value={retrievalMode}
                   onChange={(e) => setRetrievalMode(e.target.value as typeof retrievalMode)}
-                  className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                  className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-[#453c61]"
                 >
                   <option value="hybrid">Hybrid (Vector+Keyword)</option>
                   <option value="semantic">Semantic Only</option>
@@ -583,12 +583,12 @@ export function AIAssistantPage() {
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Ask about events, alerts, playbooks, MITRE techniques, or risk scores..."
-                className="flex-1 rounded-md border border-soc-border bg-soc-bg px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500"
+                className="flex-1 rounded-md border border-soc-border bg-soc-bg px-3 py-2 text-xs text-soc-ink placeholder:text-[#6e6685]"
               />
               <button
                 type="submit"
                 disabled={!prompt.trim() || sending}
-                className="inline-flex items-center gap-1.5 rounded-md bg-cyan-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-cyan-500 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#6b46d9] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#5833c4] disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
                 Send

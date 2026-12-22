@@ -97,8 +97,8 @@ export function AlertsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Alerts</h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">Alerts</h1>
+          <p className="mt-0.5 text-xs text-soc-muted">
             Deduplicated detection alerts with explainable risk scores, evidence, and MITRE mappings
           </p>
         </div>
@@ -107,7 +107,7 @@ export function AlertsPage() {
             type="button"
             onClick={() => void handleRunDetection()}
             disabled={running}
-            className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99] disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             {running ? "Evaluating..." : "Evaluate Rules"}
@@ -115,7 +115,7 @@ export function AlertsPage() {
           <button
             type="button"
             onClick={() => void loadAlerts()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -132,20 +132,20 @@ export function AlertsPage() {
         className="grid grid-cols-1 gap-2 rounded-lg border border-soc-border bg-soc-surface p-3 md:grid-cols-6"
       >
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#6e6685]" />
           <input
             type="text"
             aria-label="Search alerts"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search alert title, host, IP, rule..."
-            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-slate-200 placeholder:text-slate-500"
+            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-[#2c224a] placeholder:text-[#6e6685]"
           />
         </div>
         <select
           value={severity}
           onChange={(e) => { setPage(1); setSeverity(e.target.value); }}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
         >
           <option value="">All severities</option>
           <option value="critical">CRITICAL</option>
@@ -156,7 +156,7 @@ export function AlertsPage() {
         <select
           value={statusFilter}
           onChange={(e) => { setPage(1); setStatusFilter(e.target.value); }}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
         >
           <option value="">All statuses</option>
           <option value="open">Open</option>
@@ -167,7 +167,7 @@ export function AlertsPage() {
         <select
           value={origin}
           onChange={(e) => { setPage(1); setOrigin(e.target.value); }}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
         >
           <option value="">All origins</option>
           <option value="real">Real</option>
@@ -176,7 +176,7 @@ export function AlertsPage() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
         >
           <option value="risk_score">Sort: Risk Score</option>
           <option value="last_seen_at">Sort: Last Seen</option>
@@ -185,7 +185,7 @@ export function AlertsPage() {
       </form>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -202,14 +202,14 @@ export function AlertsPage() {
       {data && data.items.length > 0 && (
         <div className="space-y-3">
           {selectedIds.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-cyan-500/40 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#6b46d9]/40 bg-[#f2effd] px-3 py-2 text-xs text-[#4e2db3]">
               <span>{selectedIds.length} alert(s) selected for bulk triage</span>
               <div className="flex items-center gap-2">
                 <select
                   aria-label="Bulk triage status"
                   value={bulkStatus}
                   onChange={(e) => setBulkStatus(e.target.value as typeof bulkStatus)}
-                  className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-200"
+                  className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#2c224a]"
                 >
                   <option value="investigating">Investigating</option>
                   <option value="resolved">Resolved</option>
@@ -218,7 +218,7 @@ export function AlertsPage() {
                 <button
                   type="button"
                   onClick={() => void handleBulkUpdate()}
-                  className="rounded bg-cyan-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-cyan-500"
+                  className="rounded bg-[#6b46d9] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#5833c4]"
                 >
                   Apply Bulk Status
                 </button>
@@ -230,7 +230,7 @@ export function AlertsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-soc-border bg-soc-elevated/50 text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-soc-border bg-soc-elevated/50 text-[11px] uppercase tracking-wider text-soc-muted">
                       <th className="w-8 px-2.5 py-2.5 font-medium" aria-label="Select" />
                       <th className="px-3 py-2.5 font-medium">Risk</th>
                       <th className="px-3 py-2.5 font-medium">Severity</th>
@@ -245,7 +245,7 @@ export function AlertsPage() {
                         key={alert.id}
                         onClick={() => setSelected(alert)}
                         className={`cursor-pointer transition hover:bg-soc-elevated/60 ${
-                          selected?.id === alert.id ? "bg-cyan-950/25" : ""
+                          selected?.id === alert.id ? "bg-[#f2effd]" : ""
                         }`}
                       >
                         <td
@@ -260,22 +260,22 @@ export function AlertsPage() {
                             className="h-3.5 w-3.5 accent-cyan-500"
                           />
                         </td>
-                        <td className="px-3 py-2.5 font-mono text-xs font-semibold text-cyan-300">
+                        <td className="px-3 py-2.5 font-mono text-xs font-semibold text-[#4e2db3]">
                         {alert.risk_score.toFixed(1)}
                       </td>
                       <td className="px-3 py-2.5">
                         <SeverityBadge severity={alert.severity} />
                       </td>
                       <td className="px-3 py-2.5">
-                        <div className="font-medium text-slate-100">{alert.title}</div>
-                        <div className="font-mono text-[10px] text-slate-500">
+                        <div className="font-medium text-soc-ink">{alert.title}</div>
+                        <div className="font-mono text-[10px] text-[#6e6685]">
                           {alert.rule_key} · {alert.event_count} event(s)
                         </div>
                       </td>
                       <td className="px-3 py-2.5">
                         <OriginBadge origin={alert.data_origin} isSynthetic={alert.is_synthetic} />
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[10px] uppercase text-slate-300">
+                      <td className="px-3 py-2.5 font-mono text-[10px] uppercase text-[#453c61]">
                         {alert.status.replace("_", " ")}
                       </td>
                     </tr>
@@ -283,7 +283,7 @@ export function AlertsPage() {
                 </tbody>
               </table>
             </div>
-            <div className="flex items-center justify-between border-t border-soc-border px-4 py-2 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between border-t border-soc-border px-4 py-2 text-[11px] text-soc-muted">
               <span>
                 Page {data.page} of {data.total_pages || 1} · {data.total} alert(s)
               </span>
@@ -310,24 +310,24 @@ export function AlertsPage() {
 
           <div className="rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
             {!selected ? (
-              <p className="text-slate-400">
+              <p className="text-soc-muted">
                 Select an alert to inspect its detection explanation, evidence, MITRE mapping, and risk breakdown.
               </p>
             ) : (
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-semibold text-slate-100">{selected.title}</h2>
+                  <h2 className="font-semibold text-soc-ink">{selected.title}</h2>
                   <SeverityBadge severity={selected.severity} />
                 </div>
-                <p className="rounded border border-soc-border bg-soc-bg/70 p-2.5 leading-relaxed text-slate-300">
+                <p className="rounded border border-soc-border bg-soc-bg/70 p-2.5 leading-relaxed text-[#453c61]">
                   {selected.explanation}
                 </p>
-                <label className="block text-[11px] text-slate-400">
+                <label className="block text-[11px] text-soc-muted">
                   Alert Status
                   <select
                     value={selected.status}
                     onChange={(e) => void handleStatusChange(selected.id, e.target.value)}
-                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-slate-200"
+                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#2c224a]"
                   >
                     <option value="open">Open</option>
                     <option value="investigating">Investigating</option>
@@ -336,26 +336,26 @@ export function AlertsPage() {
                   </select>
                 </label>
                 <div>
-                  <div className="font-semibold text-slate-300">
-                    Risk Score: <span className="font-mono text-cyan-300">{selected.risk_score.toFixed(1)} / 100</span>
+                  <div className="font-semibold text-[#453c61]">
+                    Risk Score: <span className="font-mono text-[#4e2db3]">{selected.risk_score.toFixed(1)} / 100</span>
                   </div>
                   <div className="mt-1.5 space-y-1">
                     {Object.entries(selected.risk_breakdown?.contributions ?? {}).map(([k, v]) => (
                       <div key={k} className="flex justify-between font-mono text-[11px]">
-                        <span className="text-slate-400">{k.replace("_", " ")}</span>
-                        <span className="text-slate-200">+{Number(v).toFixed(2)}</span>
+                        <span className="text-soc-muted">{k.replace("_", " ")}</span>
+                        <span className="text-[#2c224a]">+{Number(v).toFixed(2)}</span>
                       </div>
                     ))}
                   </div>
                 </div>
                 {selected.mitre_mappings.length > 0 && (
                   <div>
-                    <div className="mb-1 font-semibold text-slate-300">MITRE ATT&CK</div>
+                    <div className="mb-1 font-semibold text-[#453c61]">MITRE ATT&CK</div>
                     <div className="flex flex-wrap gap-1.5">
                       {selected.mitre_mappings.map((m) => (
                         <span
                           key={m.technique_id}
-                          className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300"
+                          className="rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2 py-0.5 font-mono text-[10px] text-[#4e2db3]"
                         >
                           {m.technique_id} · {m.name}
                         </span>

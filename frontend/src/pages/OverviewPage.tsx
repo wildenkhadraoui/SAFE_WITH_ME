@@ -21,14 +21,14 @@ interface OverviewPageProps {
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
-    active: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    healthy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    configured: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
-    degraded: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    disabled: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    unavailable: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-    not_configured: "border-slate-600/50 bg-slate-800/70 text-slate-300",
-    planned: "border-slate-700 bg-slate-900/70 text-slate-400",
+    active: "border-emerald-600/35 bg-emerald-50 text-emerald-800",
+    healthy: "border-emerald-600/35 bg-emerald-50 text-emerald-800",
+    configured: "border-[#6b46d9]/40 bg-[#efeafd] text-[#4e2db3]",
+    degraded: "border-amber-500/45 bg-amber-50 text-amber-900",
+    disabled: "border-amber-500/45 bg-amber-50 text-amber-900",
+    unavailable: "border-[#d03460]/45 bg-[#fdecef] text-[#a82248]",
+    not_configured: "border-soc-border bg-soc-elevated text-[#453c61]",
+    planned: "border-soc-border bg-soc-bg text-soc-muted",
   };
   return (
     <span
@@ -101,10 +101,10 @@ export function OverviewPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
             SOC Overview
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             SAFE_WITH_ME — AI-Powered Security Operations and Threat Intelligence
             Platform
           </p>
@@ -114,16 +114,16 @@ export function OverviewPage({
             type="button"
             onClick={() => void checkDeps()}
             disabled={depsLoading}
-            className="inline-flex items-center gap-2 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-[#2c224a] transition hover:border-[#6b46d9]/40 hover:text-[#4e2db3] disabled:opacity-50"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-soc-accent" />
             {depsLoading ? "Checking..." : "Check Dependencies"}
           </button>
           <button
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-500/50 hover:text-cyan-200 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs font-medium text-[#2c224a] transition hover:border-[#6b46d9]/40 hover:text-[#4e2db3] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh Status
@@ -134,11 +134,11 @@ export function OverviewPage({
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200"
+          className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]"
         >
           <strong className="font-semibold">Backend unreachable:</strong> {error}.
           Ensure FastAPI is running on port 8000 (or configure{" "}
-          <code className="font-mono text-rose-100">VITE_API_BASE_URL</code>).
+          <code className="font-mono text-[#a82248]">VITE_API_BASE_URL</code>).
         </div>
       )}
 
@@ -151,22 +151,22 @@ export function OverviewPage({
               className="rounded-lg border border-soc-border bg-soc-surface p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-soc-muted">
                   {card.label}
                 </span>
-                <Icon className="h-4 w-4 text-cyan-400/80" />
+                <Icon className="h-4 w-4 text-soc-accent" />
               </div>
-              <div className="mt-2 font-mono text-2xl font-semibold text-slate-100">
+              <div className="mt-2 font-mono text-2xl font-semibold text-soc-ink">
                 {card.value}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">{card.note}</p>
+              <p className="mt-1 text-[11px] text-[#6e6685]">{card.note}</p>
             </div>
           );
         })}
       </div>
 
       {depsError && (
-        <div role="alert" className="rounded-lg border border-amber-500/40 bg-amber-950/20 px-4 py-2.5 text-xs text-amber-200">
+        <div role="alert" className="rounded-lg border border-amber-500/45 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
           {depsError}
         </div>
       )}
@@ -175,12 +175,12 @@ export function OverviewPage({
         <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-muted">
                 Live Dependency Health
               </h2>
               <StatusBadge status={depsHealth.overall_status} />
             </div>
-            <span className="font-mono text-[10px] text-slate-500">
+            <span className="font-mono text-[10px] text-[#6e6685]">
               Checked {new Date(depsHealth.checked_at_utc).toLocaleTimeString()}
               {depsHealth.cached ? " (cached)" : ""}
             </span>
@@ -189,12 +189,12 @@ export function OverviewPage({
             {Object.entries(depsHealth.dependencies).map(([key, info]) => (
               <div key={key} className="rounded border border-soc-border bg-soc-bg/60 p-2.5 text-xs">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono text-[11px] font-medium text-slate-200">
+                  <span className="font-mono text-[11px] font-medium text-[#2c224a]">
                     {key.replace("_", " ")}
                   </span>
                   <StatusBadge status={info.status} />
                 </div>
-                <p className="mt-1 truncate text-[10px] text-slate-400" title={info.detail}>
+                <p className="mt-1 truncate text-[10px] text-soc-muted" title={info.detail}>
                   {info.detail}
                 </p>
               </div>
@@ -206,23 +206,23 @@ export function OverviewPage({
       {data && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <div className="rounded-lg border border-soc-border bg-soc-surface p-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-muted">
               Platform Health
             </h2>
             <dl className="mt-3 space-y-2 text-xs">
               <div className="flex items-start justify-between gap-3">
-                <dt className="shrink-0 text-slate-400">Current Phase</dt>
-                <dd className="text-right font-mono text-cyan-300">{data.current_phase}</dd>
+                <dt className="shrink-0 text-soc-muted">Current Phase</dt>
+                <dd className="text-right font-mono text-[#4e2db3]">{data.current_phase}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-400">API Version</dt>
-                <dd className="font-mono text-slate-200">v{data.version}</dd>
+                <dt className="text-soc-muted">API Version</dt>
+                <dd className="font-mono text-[#2c224a]">v{data.version}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-400">Database</dt>
+                <dt className="text-soc-muted">Database</dt>
                 <dd
                   className={`font-mono ${
-                    data.database_connected ? "text-emerald-300" : "text-amber-300"
+                    data.database_connected ? "text-emerald-800" : "text-amber-900"
                   }`}
                 >
                   {data.database_connected
@@ -231,25 +231,25 @@ export function OverviewPage({
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-400">Autonomous Response</dt>
-                <dd className="inline-flex items-center gap-1 font-mono text-emerald-300">
+                <dt className="text-soc-muted">Autonomous Response</dt>
+                <dd className="inline-flex items-center gap-1 font-mono text-emerald-800">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   {data.safety.autonomous_response_enabled ? "Enabled" : "Disabled"}
                 </dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-slate-400">Response Mode</dt>
-                <dd className="font-mono text-slate-200">
+                <dt className="text-soc-muted">Response Mode</dt>
+                <dd className="font-mono text-[#2c224a]">
                   {data.safety.simulation_mode ? "Simulation Only" : "Live"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-slate-400">A/B AI Experiment</dt>
+                <dt className="text-soc-muted">A/B AI Experiment</dt>
                 <dd
-                  className="inline-flex items-center gap-1 text-right font-mono text-slate-300"
+                  className="inline-flex items-center gap-1 text-right font-mono text-[#453c61]"
                   title="RAG vs baseline benchmarks are available in AI Model Laboratory; no fine-tuned LoRA adapter comparison is active."
                 >
-                  <FlaskConical className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                  <FlaskConical className="h-3.5 w-3.5 shrink-0 text-soc-accent" />
                   {data.ai_experiment_status === "no_active_comparison"
                     ? "No active comparison"
                     : data.ai_experiment_status.toUpperCase()}
@@ -259,13 +259,13 @@ export function OverviewPage({
           </div>
 
           <div className="rounded-lg border border-soc-border bg-soc-surface p-4 lg:col-span-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-muted">
               Integration Status
             </h2>
             <div className="mt-3 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-soc-border text-slate-400">
+                  <tr className="border-b border-soc-border text-soc-muted">
                     <th className="pb-2 font-medium">Integration</th>
                     <th className="pb-2 font-medium">Category</th>
                     <th className="pb-2 font-medium">Status</th>
@@ -274,8 +274,8 @@ export function OverviewPage({
                 <tbody className="divide-y divide-soc-border/60">
                   {data.integrations.map((item) => (
                     <tr key={item.name}>
-                      <td className="py-2 text-slate-200">{item.name}</td>
-                      <td className="py-2 font-mono text-[11px] text-slate-400">
+                      <td className="py-2 text-[#2c224a]">{item.name}</td>
+                      <td className="py-2 font-mono text-[11px] text-soc-muted">
                         {item.category}
                       </td>
                       <td className="py-2">
@@ -292,7 +292,7 @@ export function OverviewPage({
 
       {data && (
         <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-soc-muted">
             Module Implementation Roadmap
           </h2>
           <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -303,16 +303,16 @@ export function OverviewPage({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="text-xs font-semibold text-slate-200">
+                    <div className="text-xs font-semibold text-[#2c224a]">
                       {mod.name}
                     </div>
-                    <div className="mt-0.5 font-mono text-[10px] text-cyan-400">
+                    <div className="mt-0.5 font-mono text-[10px] text-soc-accent">
                       {mod.phase}
                     </div>
                   </div>
                   <StatusBadge status={mod.status} />
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+                <p className="mt-2 text-[11px] leading-relaxed text-soc-muted">
                   {mod.details}
                 </p>
               </div>

@@ -51,60 +51,60 @@ export function RiskAnalysisPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+        <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
           Risk Analysis (EGAP Scoring Model)
         </h1>
-        <p className="mt-0.5 text-xs text-slate-400">
+        <p className="mt-0.5 text-xs text-soc-muted">
           Transparent 0–100 explainable risk scoring using configurable experimental weights
         </p>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
 
       {summary && (
         <>
-          <div className="rounded-lg border border-cyan-500/30 bg-soc-surface p-4">
-            <div className="font-mono text-xs text-cyan-300">{summary.formula}</div>
-            <p className="mt-1 text-[11px] text-slate-400">{summary.experimental_notice}</p>
+          <div className="rounded-lg border border-[#6b46d9]/40 bg-soc-surface p-4">
+            <div className="font-mono text-xs text-[#4e2db3]">{summary.formula}</div>
+            <p className="mt-1 text-[11px] text-soc-muted">{summary.experimental_notice}</p>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-                <div className="text-[11px] text-slate-400">Alerts Scored</div>
-                <div className="mt-1 font-mono text-xl font-semibold text-slate-100">{summary.total_alerts_scored}</div>
+                <div className="text-[11px] text-soc-muted">Alerts Scored</div>
+                <div className="mt-1 font-mono text-xl font-semibold text-soc-ink">{summary.total_alerts_scored}</div>
               </div>
               <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-                <div className="text-[11px] text-slate-400">Avg Alert Risk</div>
-                <div className="mt-1 font-mono text-xl font-semibold text-cyan-300">{summary.avg_alert_risk.toFixed(1)}</div>
+                <div className="text-[11px] text-soc-muted">Avg Alert Risk</div>
+                <div className="mt-1 font-mono text-xl font-semibold text-[#4e2db3]">{summary.avg_alert_risk.toFixed(1)}</div>
               </div>
               <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-                <div className="text-[11px] text-slate-400">Max Alert Risk</div>
-                <div className="mt-1 font-mono text-xl font-semibold text-orange-300">{summary.max_alert_risk.toFixed(1)}</div>
+                <div className="text-[11px] text-soc-muted">Max Alert Risk</div>
+                <div className="mt-1 font-mono text-xl font-semibold text-orange-700">{summary.max_alert_risk.toFixed(1)}</div>
               </div>
               <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-                <div className="text-[11px] text-slate-400">Correlated Scored</div>
-                <div className="mt-1 font-mono text-xl font-semibold text-slate-100">{summary.total_correlated_scored}</div>
+                <div className="text-[11px] text-soc-muted">Correlated Scored</div>
+                <div className="mt-1 font-mono text-xl font-semibold text-soc-ink">{summary.total_correlated_scored}</div>
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="rounded-lg border border-soc-border bg-soc-surface p-4">
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-soc-muted">
                 Alert Risk Tier Distribution
               </h2>
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e2c46" />
-                    <XAxis dataKey="tier" stroke="#94a3b8" fontSize={11} />
-                    <YAxis allowDecimals={false} stroke="#94a3b8" fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#dcd4f0" />
+                    <XAxis dataKey="tier" stroke="#5b5373" fontSize={11} />
+                    <YAxis allowDecimals={false} stroke="#5b5373" fontSize={11} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: "#0d1424", border: "1px solid #1e2c46", fontSize: 12 }}
+                      contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #dcd4f0", color: "#1a1033", borderRadius: 8, fontSize: 12 }}
                     />
-                    <Bar dataKey="count" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="#6b46d9" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -114,17 +114,17 @@ export function RiskAnalysisPage() {
               onSubmit={(e) => void handleCalculate(e)}
               className="space-y-3 rounded-lg border border-soc-border bg-soc-surface p-4"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                <Calculator className="h-4 w-4 text-teal-400" />
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-soc-muted">
+                <Calculator className="h-4 w-4 text-soc-blue" />
                 Interactive Risk Simulator
               </div>
-              <div className="grid grid-cols-2 gap-3 text-[11px] text-slate-400">
+              <div className="grid grid-cols-2 gap-3 text-[11px] text-soc-muted">
                 <label>
                   Severity
                   <select
                     value={severity}
                     onChange={(e) => setSeverity(e.target.value)}
-                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-slate-200"
+                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#2c224a]"
                   >
                     <option value="info">info</option>
                     <option value="low">low</option>
@@ -140,7 +140,7 @@ export function RiskAnalysisPage() {
                     min={1}
                     value={eventCount}
                     onChange={(e) => setEventCount(Number(e.target.value) || 1)}
-                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-slate-200"
+                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-[#2c224a]"
                   />
                 </label>
                 <label>
@@ -150,7 +150,7 @@ export function RiskAnalysisPage() {
                     min={1}
                     value={correlatedCount}
                     onChange={(e) => setCorrelatedCount(Number(e.target.value) || 1)}
-                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-slate-200"
+                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-[#2c224a]"
                   />
                 </label>
                 <label>
@@ -160,11 +160,11 @@ export function RiskAnalysisPage() {
                     min={0}
                     value={tiHits}
                     onChange={(e) => setTiHits(Number(e.target.value) || 0)}
-                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-slate-200"
+                    className="mt-1 block w-full rounded border border-soc-border bg-soc-bg px-2 py-1.5 font-mono text-xs text-[#2c224a]"
                   />
                 </label>
                 <label className="col-span-2">
-                  Confidence (0–1): <span className="font-mono text-slate-200">{confidence}</span>
+                  Confidence (0–1): <span className="font-mono text-[#2c224a]">{confidence}</span>
                   <input
                     type="range"
                     min={0.1}
@@ -178,19 +178,19 @@ export function RiskAnalysisPage() {
               </div>
               <button
                 type="submit"
-                className="rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500"
+                className="rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99]"
               >
                 Compute Explainable Score
               </button>
               {calcResult && (
-                <div className="rounded border border-cyan-500/30 bg-soc-bg/80 p-3 text-xs">
-                  <div className="font-mono text-lg font-bold text-cyan-300">
+                <div className="rounded border border-[#6b46d9]/40 bg-soc-bg/80 p-3 text-xs">
+                  <div className="font-mono text-lg font-bold text-[#4e2db3]">
                     {calcResult.risk_score.toFixed(1)} / 100 ({calcResult.breakdown.risk_tier.toUpperCase()})
                   </div>
-                  <div className="mt-2 grid grid-cols-2 gap-1 font-mono text-[11px] text-slate-300">
+                  <div className="mt-2 grid grid-cols-2 gap-1 font-mono text-[11px] text-[#453c61]">
                     {Object.entries(calcResult.breakdown.contributions).map(([k, v]) => (
                       <div key={k}>
-                        {k}: <span className="text-teal-300">+{v.toFixed(2)}</span>
+                        {k}: <span className="text-[#095d99]">+{v.toFixed(2)}</span>
                       </div>
                     ))}
                   </div>

@@ -24,29 +24,29 @@ export function MitrePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+        <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
           MITRE ATT&CK Mappings
         </h1>
-        <p className="mt-0.5 text-xs text-slate-400">
+        <p className="mt-0.5 text-xs text-soc-muted">
           Verified Enterprise techniques linked strictly to implemented SAFE_WITH_ME detection rules
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2 rounded-lg border border-soc-border bg-soc-surface p-3">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#6e6685]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search technique ID or name..."
-            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-slate-200 placeholder:text-slate-500"
+            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-[#2c224a] placeholder:text-[#6e6685]"
           />
         </div>
         <select
           value={tactic}
           onChange={(e) => setTactic(e.target.value)}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
         >
           <option value="">All tactics</option>
           <option value="Credential Access">Credential Access</option>
@@ -59,7 +59,7 @@ export function MitrePage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -73,22 +73,22 @@ export function MitrePage() {
                   href={tech.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-cyan-300 hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#4e2db3] hover:underline"
                 >
                   {tech.technique_id}
                   <ExternalLink className="h-3 w-3" />
                 </a>
-                <h2 className="text-sm font-semibold text-slate-100">{tech.name}</h2>
+                <h2 className="text-sm font-semibold text-soc-ink">{tech.name}</h2>
               </div>
-              <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-slate-300">
+              <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-[#453c61]">
                 {tech.alert_count} alert(s)
               </span>
             </div>
-            <div className="text-[11px] font-medium text-teal-300">{tech.tactic}</div>
-            <p className="text-xs leading-relaxed text-slate-400">{tech.description}</p>
+            <div className="text-[11px] font-medium text-[#095d99]">{tech.tactic}</div>
+            <p className="text-xs leading-relaxed text-soc-muted">{tech.description}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {tech.mapped_rules.map((r) => (
-                <span key={r} className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                <span key={r} className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-[#453c61]">
                   {r}
                 </span>
               ))}

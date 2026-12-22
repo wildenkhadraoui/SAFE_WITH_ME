@@ -31,17 +31,17 @@ export function SettingsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
             Settings & Operational Reporting
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             User profile, RBAC permissions, non-secret AI/RAG/security configuration, and sanitized SOC summary exports
           </p>
         </div>
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-slate-200"
+          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -49,7 +49,7 @@ export function SettingsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -57,26 +57,26 @@ export function SettingsPage() {
       {settings && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-2 rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
-            <div className="flex items-center gap-2 font-semibold text-slate-100">
-              <Settings className="h-4 w-4 text-cyan-400" />
+            <div className="flex items-center gap-2 font-semibold text-soc-ink">
+              <Settings className="h-4 w-4 text-soc-accent" />
               User Profile & Role
             </div>
-            <div className="space-y-1 font-mono text-[11px] text-slate-300">
+            <div className="space-y-1 font-mono text-[11px] text-[#453c61]">
               <div>Username: {settings.profile.username}</div>
               <div>Email: {settings.profile.email}</div>
               <div>
-                Role: <span className="text-cyan-300">{settings.profile.role_label}</span>
+                Role: <span className="text-[#4e2db3]">{settings.profile.role_label}</span>
               </div>
             </div>
             <div className="pt-1">
-              <div className="mb-1 text-[10px] uppercase tracking-wider text-slate-400">
+              <div className="mb-1 text-[10px] uppercase tracking-wider text-soc-muted">
                 Granted Permissions ({settings.profile.permissions.length})
               </div>
               <div className="flex flex-wrap gap-1">
                 {settings.profile.permissions.map((perm) => (
                   <span
                     key={perm}
-                    className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] text-slate-300"
+                    className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] text-[#453c61]"
                   >
                     {perm}
                   </span>
@@ -86,29 +86,29 @@ export function SettingsPage() {
           </div>
 
           <div className="space-y-2 rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
-            <div className="flex items-center gap-2 font-semibold text-slate-100">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <div className="flex items-center gap-2 font-semibold text-soc-ink">
+              <ShieldCheck className="h-4 w-4 text-emerald-700" />
               Security & Runtime Guardrails
             </div>
-            <div className="space-y-1.5 font-mono text-[11px] text-slate-300">
+            <div className="space-y-1.5 font-mono text-[11px] text-[#453c61]">
               <div>
-                Phase: <span className="text-slate-100">{settings.health.current_phase}</span>
+                Phase: <span className="text-soc-ink">{settings.health.current_phase}</span>
               </div>
               <div>
                 Database:{" "}
-                <span className={settings.health.database_connected ? "text-emerald-300" : "text-amber-300"}>
+                <span className={settings.health.database_connected ? "text-emerald-800" : "text-amber-900"}>
                   {settings.health.database_connected ? "Connected" : "Offline"}
                 </span>
               </div>
               <div>
                 Autonomous Response:{" "}
-                <span className="text-emerald-300">
+                <span className="text-emerald-800">
                   {settings.security_config.autonomous_response_enabled ? "ENABLED" : "DISABLED (SAFE)"}
                 </span>
               </div>
               <div>
                 Simulation Mode:{" "}
-                <span className="text-cyan-300">
+                <span className="text-[#4e2db3]">
                   {settings.security_config.response_simulation_mode ? "SIMULATED" : "LIVE"}
                 </span>
               </div>
@@ -117,8 +117,8 @@ export function SettingsPage() {
             </div>
           </div>
 
-          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-slate-300">
-            <div className="mb-1 font-sans text-xs font-semibold text-slate-100">
+          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#453c61]">
+            <div className="mb-1 font-sans text-xs font-semibold text-soc-ink">
               Local AI Configuration
             </div>
             <div>Model: {settings.ai_config.base_model_name}</div>
@@ -127,8 +127,8 @@ export function SettingsPage() {
             <div>Context Window: {settings.ai_config.ollama_num_ctx}</div>
           </div>
 
-          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-slate-300">
-            <div className="mb-1 font-sans text-xs font-semibold text-slate-100">
+          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#453c61]">
+            <div className="mb-1 font-sans text-xs font-semibold text-soc-ink">
               RAG Configuration
             </div>
             <div>Embedding: {settings.rag_config.embedding_model_name}</div>
@@ -142,12 +142,12 @@ export function SettingsPage() {
       {report && (
         <div className="space-y-3 rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold text-slate-100">SOC Operational Summary Report</h2>
+            <h2 className="font-semibold text-soc-ink">SOC Operational Summary Report</h2>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => void downloadSocReport("json")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-slate-200"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#2c224a]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export JSON
@@ -155,7 +155,7 @@ export function SettingsPage() {
               <button
                 type="button"
                 onClick={() => void downloadSocReport("csv")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-slate-200"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#2c224a]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV

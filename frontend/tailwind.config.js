@@ -5,12 +5,19 @@ export default {
     extend: {
       colors: {
         soc: {
-          bg: "#070b14",
-          surface: "#0d1424",
-          elevated: "#121c30",
-          border: "#1e2c46",
-          accent: "#22d3ee",
+          bg: "#f5f3fa",
+          surface: "#ffffff",
+          elevated: "#ede8f9",
+          border: "#dcd4f0",
+          accent: "#6b46d9",
+          ink: "#1a1033",
+          muted: "#5b5373",
+          blue: "#0d74bd",
+          rose: "#d03460",
         },
+      },
+      boxShadow: {
+        "soc-card": "0 4px 20px -4px rgba(26, 16, 51, 0.06), 0 1px 3px rgba(107, 70, 217, 0.06)",
       },
       fontFamily: {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],

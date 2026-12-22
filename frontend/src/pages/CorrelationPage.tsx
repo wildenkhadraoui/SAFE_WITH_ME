@@ -69,15 +69,15 @@ export function CorrelationPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
             Event Correlation
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             Groups related alerts by time proximity, shared host, user, and IP address with full traceability
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-slate-400">
+          <label className="flex items-center gap-1.5 text-xs text-soc-muted">
             Window (min)
             <input
               type="number"
@@ -85,14 +85,14 @@ export function CorrelationPage() {
               max={1440}
               value={windowMinutes}
               onChange={(e) => setWindowMinutes(Number(e.target.value) || 30)}
-              className="w-16 rounded border border-soc-border bg-soc-bg px-2 py-1 font-mono text-xs text-slate-100"
+              className="w-16 rounded border border-soc-border bg-soc-bg px-2 py-1 font-mono text-xs text-soc-ink"
             />
           </label>
           <button
             type="button"
             onClick={() => void handleRun()}
             disabled={running}
-            className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99] disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             {running ? "Correlating..." : "Run Correlation"}
@@ -100,7 +100,7 @@ export function CorrelationPage() {
           <button
             type="button"
             onClick={() => void loadData()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -109,7 +109,7 @@ export function CorrelationPage() {
       </div>
 
       {runResult && (
-        <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-4 py-2.5 text-xs text-emerald-200">
+        <div className="rounded-lg border border-emerald-600/35 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
           Analyzed <strong>{runResult.alerts_analyzed}</strong> alerts ({runResult.window_minutes}m window) → Created{" "}
           <strong>{runResult.incidents_created}</strong> cluster(s), skipped{" "}
           <strong>{runResult.duplicates_skipped}</strong> duplicate(s).
@@ -117,13 +117,13 @@ export function CorrelationPage() {
       )}
 
       {promotedMsg && (
-        <div className="rounded-lg border border-cyan-500/30 bg-cyan-950/25 px-4 py-2.5 text-xs text-cyan-200">
+        <div className="rounded-lg border border-[#6b46d9]/40 bg-[#f2effd] px-4 py-2.5 text-xs text-[#4e2db3]">
           {promotedMsg}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -145,33 +145,33 @@ export function CorrelationPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={inc.severity} />
                   <OriginBadge origin={inc.data_origin} isSynthetic={inc.is_synthetic} />
-                  <span className="font-mono text-xs font-semibold text-cyan-300">
+                  <span className="font-mono text-xs font-semibold text-[#4e2db3]">
                     Risk: {inc.risk_score.toFixed(1)}/100
                   </span>
                 </div>
-                <h2 className="mt-1.5 text-sm font-semibold text-slate-100">{inc.title}</h2>
+                <h2 className="mt-1.5 text-sm font-semibold text-soc-ink">{inc.title}</h2>
               </div>
               <div className="flex flex-col items-end gap-1.5">
-                <span className="font-mono text-[10px] text-slate-400">
+                <span className="font-mono text-[10px] text-soc-muted">
                   {inc.alert_ids.length} alert(s) · {inc.event_ids.length} event(s) · {inc.window_minutes}m window
                 </span>
                 <button
                   type="button"
                   disabled={promotingId === inc.id}
                   onClick={() => void handlePromote(inc.id)}
-                  className="rounded border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 text-[10px] text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-50"
+                  className="rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2 py-0.5 text-[10px] text-[#4e2db3] hover:bg-[#e4dbfb] disabled:opacity-50"
                 >
                   {promotingId === inc.id ? "Promoting..." : "Promote to Incident Case"}
                 </button>
               </div>
             </div>
-            <p className="rounded border border-soc-border bg-soc-bg/60 p-2.5 text-xs text-slate-300">
+            <p className="rounded border border-soc-border bg-soc-bg/60 p-2.5 text-xs text-[#453c61]">
               {inc.correlation_reason}
             </p>
-            <div className="flex flex-wrap gap-4 font-mono text-[11px] text-slate-400">
-              <span>Hosts: <strong className="text-slate-200">{inc.affected_hosts.join(", ") || "—"}</strong></span>
-              <span>IPs: <strong className="text-slate-200">{inc.related_ips.join(", ") || "—"}</strong></span>
-              <span>Users: <strong className="text-slate-200">{inc.related_users.join(", ") || "—"}</strong></span>
+            <div className="flex flex-wrap gap-4 font-mono text-[11px] text-soc-muted">
+              <span>Hosts: <strong className="text-[#2c224a]">{inc.affected_hosts.join(", ") || "—"}</strong></span>
+              <span>IPs: <strong className="text-[#2c224a]">{inc.related_ips.join(", ") || "—"}</strong></span>
+              <span>Users: <strong className="text-[#2c224a]">{inc.related_users.join(", ") || "—"}</strong></span>
             </div>
           </div>
         ))}

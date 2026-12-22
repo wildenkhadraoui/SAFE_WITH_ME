@@ -118,8 +118,8 @@ const NAV_ITEMS: Array<{
 
 function PageLoader() {
   return (
-    <div className="flex items-center justify-center gap-2 py-20 text-xs text-slate-400">
-      <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
+    <div className="flex items-center justify-center gap-2 py-20 text-xs text-soc-muted">
+      <Loader2 className="h-4 w-4 animate-spin text-soc-accent" />
       <span>Loading module...</span>
     </div>
   );
@@ -153,15 +153,15 @@ function AppShell() {
   const activeItem = NAV_ITEMS.find((i) => i.key === activeNav) ?? NAV_ITEMS[0];
 
   return (
-    <div className="flex min-h-screen bg-soc-bg text-slate-100">
-      <aside className="hidden w-64 flex-col border-r border-soc-border bg-soc-surface md:flex">
+    <div className="flex min-h-screen bg-soc-bg text-soc-ink">
+      <aside className="hidden w-64 flex-col border-l-4 border-r border-l-soc-ink border-r-soc-border bg-soc-surface shadow-sm md:flex">
         <div className="flex items-center gap-3 border-b border-soc-border px-4 py-4">
           <SafeWithMeLogo className="h-8 w-8 shrink-0" />
           <div className="min-w-0">
-            <div className="font-mono text-sm font-bold tracking-wider text-slate-100">
+            <div className="font-mono text-sm font-bold tracking-wider text-soc-ink">
               SAFE_WITH_ME
             </div>
-            <div className="truncate text-[10px] text-slate-400">
+            <div className="truncate text-[10px] text-soc-muted">
               AI Security Operations
             </div>
           </div>
@@ -180,8 +180,8 @@ function AppShell() {
                 onClick={() => setActiveNav(item.key)}
                 className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs font-medium transition ${
                   selected
-                    ? "border border-cyan-500/30 bg-cyan-500/10 text-cyan-200"
-                    : "border border-transparent text-slate-400 hover:bg-soc-elevated hover:text-slate-200"
+                    ? "border border-[#6b46d9]/40 bg-[#efeafd] text-[#4e2db3]"
+                    : "border border-transparent text-soc-muted hover:bg-soc-elevated hover:text-[#2c224a]"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -189,9 +189,9 @@ function AppShell() {
                   <span>{item.label}</span>
                 </span>
                 {item.phase ? (
-                  <span className="font-mono text-[10px] text-slate-500">{item.phase}</span>
+                  <span className="font-mono text-[10px] text-[#6e6685]">{item.phase}</span>
                 ) : restricted ? (
-                  <span className="font-mono text-[9px] text-amber-400">ADMIN</span>
+                  <span className="font-mono text-[9px] text-amber-700">ADMIN</span>
                 ) : null}
               </button>
             );
@@ -202,17 +202,17 @@ function AppShell() {
           {user ? (
             <div className="flex items-center justify-between gap-2 rounded border border-soc-border bg-soc-bg/70 px-2.5 py-1.5">
               <div className="min-w-0">
-                <div className="flex items-center gap-1 truncate font-mono text-slate-200">
-                  <UserCheck className="h-3 w-3 shrink-0 text-emerald-400" />
+                <div className="flex items-center gap-1 truncate font-mono text-[#2c224a]">
+                  <UserCheck className="h-3 w-3 shrink-0 text-emerald-700" />
                   <span className="truncate">{user.username}</span>
                 </div>
-                <div className="font-mono text-[10px] text-cyan-300">{user.role}</div>
+                <div className="font-mono text-[10px] text-[#4e2db3]">{user.role}</div>
               </div>
               <button
                 type="button"
                 title="Sign out"
                 onClick={() => void signOut()}
-                className="rounded p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-300"
+                className="rounded p-1 text-soc-muted hover:bg-[#fadbe3] hover:text-[#a82248]"
               >
                 <LogOut className="h-3.5 w-3.5" />
               </button>
@@ -221,12 +221,12 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setActiveNav("admin")}
-              className="w-full rounded border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1.5 font-mono text-[10px] text-cyan-200 hover:bg-cyan-500/20"
+              className="w-full rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2.5 py-1.5 font-mono text-[10px] text-[#4e2db3] hover:bg-[#e4dbfb]"
             >
               Sign in (RBAC enforced)
             </button>
           )}
-          <div className="font-mono text-[10px] text-slate-500">
+          <div className="font-mono text-[10px] text-[#6e6685]">
             {status ? `v${status.version} · ${status.environment}` : "API offline"}
           </div>
         </div>
@@ -237,13 +237,13 @@ function AppShell() {
           {sessionExpired && (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/45 bg-amber-50 px-3 py-2 text-xs text-amber-900"
             >
               <span>Your session expired or was revoked. Please sign in again.</span>
               <button
                 type="button"
                 onClick={() => setActiveNav("admin")}
-                className="rounded border border-amber-400/40 px-2 py-0.5 font-mono text-[10px] hover:bg-amber-500/20"
+                className="rounded border border-amber-500/45 px-2 py-0.5 font-mono text-[10px] hover:bg-amber-100"
               >
                 Go to Sign In
               </button>
@@ -291,10 +291,10 @@ function AppShell() {
             ) : (
               <div className="space-y-4">
                 <div>
-                  <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+                  <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
                     {activeItem.label}
                   </h1>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-soc-muted">
                     SAFE_WITH_ME — Module scheduled in the phased implementation roadmap
                   </p>
                 </div>

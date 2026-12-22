@@ -249,19 +249,19 @@ export function IncidentsPage() {
   };
 
   const sourceBadgeClass = (src: string) => {
-    if (src === "ai") return "border-violet-500/40 bg-violet-500/10 text-violet-300";
-    if (src === "analyst") return "border-cyan-500/40 bg-cyan-500/10 text-cyan-300";
-    return "border-slate-600 bg-slate-800/60 text-slate-300";
+    if (src === "ai") return "border-[#6b46d9]/35 bg-[#efeafd] text-[#522ebc]";
+    if (src === "analyst") return "border-[#6b46d9]/40 bg-[#efeafd] text-[#4e2db3]";
+    return "border-soc-border bg-soc-elevated text-[#453c61]";
   };
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
             Incident Management & Response Simulation
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             Full incident lifecycle, analyst collaboration timeline, advisory AI summaries, and strictly SIMULATED response approval
           </p>
         </div>
@@ -269,7 +269,7 @@ export function IncidentsPage() {
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99]"
           >
             <Plus className="h-3.5 w-3.5" />
             New Incident
@@ -277,7 +277,7 @@ export function IncidentsPage() {
           <button
             type="button"
             onClick={() => void loadList()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -285,8 +285,8 @@ export function IncidentsPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-[11px] text-amber-200">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" />
+      <div className="flex items-center gap-2 rounded-md border border-amber-500/45 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-amber-700" />
         <span>
           <strong>SAFETY GUARDRAIL:</strong> All containment and response actions in SAFE_WITH_ME are strictly{" "}
           <span className="font-mono font-semibold">SIMULATED</span>. No operating-system commands, host isolations, or firewall changes are ever executed.
@@ -294,12 +294,12 @@ export function IncidentsPage() {
       </div>
 
       {notice && (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-950/25 px-3 py-2 text-xs text-emerald-200">
+        <div className="rounded-md border border-emerald-600/35 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-md border border-rose-500/40 bg-rose-950/30 px-3 py-2 text-xs text-rose-200">
+        <div role="alert" className="rounded-md border border-[#d03460]/45 bg-[#fdf1f4] px-3 py-2 text-xs text-[#a82248]">
           {error}
         </div>
       )}
@@ -310,7 +310,7 @@ export function IncidentsPage() {
           className="grid grid-cols-1 gap-3 rounded-lg border border-soc-border bg-soc-surface p-4 md:grid-cols-4"
         >
           <div className="md:col-span-2">
-            <label className="block text-[11px] text-slate-400">
+            <label className="block text-[11px] text-soc-muted">
               Incident Title
               <input
                 type="text"
@@ -318,16 +318,16 @@ export function IncidentsPage() {
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="e.g., Repeated SSH authentication failures on bastion-01"
-                className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+                className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
               />
             </label>
           </div>
-          <label className="block text-[11px] text-slate-400">
+          <label className="block text-[11px] text-soc-muted">
             Severity
             <select
               value={newSeverity}
               onChange={(e) => setNewSeverity(e.target.value as IncidentSeverity)}
-              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
             >
               <option value="low">LOW</option>
               <option value="medium">MEDIUM</option>
@@ -335,12 +335,12 @@ export function IncidentsPage() {
               <option value="critical">CRITICAL</option>
             </select>
           </label>
-          <label className="block text-[11px] text-slate-400">
+          <label className="block text-[11px] text-soc-muted">
             Data Origin
             <select
               value={newOrigin}
               onChange={(e) => setNewOrigin(e.target.value as typeof newOrigin)}
-              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
             >
               <option value="operational">Operational</option>
               <option value="synthetic">Synthetic</option>
@@ -348,38 +348,38 @@ export function IncidentsPage() {
             </select>
           </label>
           <div className="md:col-span-3">
-            <label className="block text-[11px] text-slate-400">
+            <label className="block text-[11px] text-soc-muted">
               Description
               <input
                 type="text"
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Initial triage summary..."
-                className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+                className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
               />
             </label>
           </div>
-          <label className="block text-[11px] text-slate-400">
+          <label className="block text-[11px] text-soc-muted">
             Category
             <input
               type="text"
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
-              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+              className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
             />
           </label>
           <div className="flex justify-end gap-2 md:col-span-4">
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="rounded border border-soc-border px-3 py-1.5 text-xs text-slate-300"
+              className="rounded border border-soc-border px-3 py-1.5 text-xs text-[#453c61]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="rounded bg-cyan-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-cyan-500 disabled:opacity-50"
+              className="rounded bg-[#6b46d9] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#5833c4] disabled:opacity-50"
             >
               Create Case
             </button>
@@ -394,12 +394,12 @@ export function IncidentsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search incidents..."
-          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100 md:col-span-2"
+          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink md:col-span-2"
         />
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
         >
           <option value="">All statuses</option>
           {STATUS_OPTIONS.map((s) => (
@@ -411,7 +411,7 @@ export function IncidentsPage() {
         <select
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
-          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
         >
           <option value="">All severities</option>
           <option value="critical">CRITICAL</option>
@@ -438,18 +438,18 @@ export function IncidentsPage() {
                 onClick={() => void selectCase(item.id)}
                 className={`w-full rounded-lg border p-3 text-left transition ${
                   selected?.id === item.id
-                    ? "border-cyan-500/50 bg-cyan-950/20"
+                    ? "border-[#6b46d9]/40 bg-[#f2effd]"
                     : "border-soc-border bg-soc-surface hover:bg-soc-elevated/60"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <SeverityBadge severity={item.severity} />
-                  <span className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] uppercase text-slate-300">
+                  <span className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#453c61]">
                     {item.status}
                   </span>
                 </div>
-                <div className="mt-1.5 text-xs font-semibold text-slate-100">{item.title}</div>
-                <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                <div className="mt-1.5 text-xs font-semibold text-soc-ink">{item.title}</div>
+                <div className="mt-1 flex items-center justify-between text-[10px] text-soc-muted">
                   <span className="flex items-center gap-1 font-mono">
                     <User className="h-3 w-3" />
                     {item.owner_username ?? "unassigned"}
@@ -462,7 +462,7 @@ export function IncidentsPage() {
 
           <div className="space-y-4 lg:col-span-2">
             {!selected ? (
-              <div className="rounded-lg border border-soc-border bg-soc-surface p-6 text-xs text-slate-400">
+              <div className="rounded-lg border border-soc-border bg-soc-surface p-6 text-xs text-soc-muted">
                 Select an incident case to manage lifecycle status, owner, notes, evidence, timeline, advisory AI summary, and simulated response actions.
               </div>
             ) : (
@@ -475,15 +475,15 @@ export function IncidentsPage() {
                         origin={selected.data_origin}
                         isSynthetic={selected.data_origin === "synthetic"}
                       />
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-[10px] text-[#6e6685]">
                         ID: {selected.id.slice(0, 8)}
                       </span>
                     </div>
-                    <h2 className="mt-1.5 text-base font-semibold text-slate-100">
+                    <h2 className="mt-1.5 text-base font-semibold text-soc-ink">
                       {selected.title}
                     </h2>
                     {selected.description && (
-                      <p className="mt-1 text-slate-300">{selected.description}</p>
+                      <p className="mt-1 text-[#453c61]">{selected.description}</p>
                     )}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -491,7 +491,7 @@ export function IncidentsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleAiSummarize()}
-                      className="inline-flex items-center gap-1 rounded border border-violet-500/40 bg-violet-500/10 px-2.5 py-1 text-[11px] text-violet-200 hover:bg-violet-500/20"
+                      className="inline-flex items-center gap-1 rounded border border-[#6b46d9]/35 bg-[#efeafd] px-2.5 py-1 text-[11px] text-[#522ebc] hover:bg-[#e4dbfb]"
                     >
                       <BrainCircuit className="h-3.5 w-3.5" />
                       AI Summarize
@@ -499,7 +499,7 @@ export function IncidentsPage() {
                     <button
                       type="button"
                       onClick={() => void downloadIncidentReport(selected.id, "json")}
-                      className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-slate-200"
+                      className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-[#2c224a]"
                     >
                       <Download className="h-3 w-3" />
                       JSON
@@ -507,7 +507,7 @@ export function IncidentsPage() {
                     <button
                       type="button"
                       onClick={() => void downloadIncidentReport(selected.id, "csv")}
-                      className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-slate-200"
+                      className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-[#2c224a]"
                     >
                       <FileText className="h-3 w-3" />
                       CSV
@@ -517,14 +517,14 @@ export function IncidentsPage() {
 
                 {/* Lifecycle & assignment */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="block text-[11px] text-slate-400">
+                  <label className="block text-[11px] text-soc-muted">
                     Lifecycle Status
                     <select
                       aria-label="Incident Status"
                       value={selected.status}
                       disabled={busy}
                       onChange={(e) => void handleUpdate({ status: e.target.value as IncidentStatus })}
-                      className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+                      className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
                     >
                       {STATUS_OPTIONS.map((s) => (
                         <option key={s} value={s}>
@@ -534,20 +534,20 @@ export function IncidentsPage() {
                     </select>
                   </label>
                   <div className="flex items-end gap-2">
-                    <label className="block flex-1 text-[11px] text-slate-400">
+                    <label className="block flex-1 text-[11px] text-soc-muted">
                       Assigned Owner
                       <input
                         type="text"
                         value={ownerInput}
                         onChange={(e) => setOwnerInput(e.target.value)}
-                        className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-100"
+                        className="mt-1 w-full rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-soc-ink"
                       />
                     </label>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => void handleUpdate({ owner_username: ownerInput })}
-                      className="rounded border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-[11px] text-cyan-200"
+                      className="rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2.5 py-1.5 text-[11px] text-[#4e2db3]"
                     >
                       Assign
                     </button>
@@ -556,14 +556,14 @@ export function IncidentsPage() {
 
                 {/* Advisory AI Summary */}
                 {selected.ai_summary && (
-                  <div className="rounded border border-violet-500/30 bg-violet-950/15 p-3">
-                    <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-violet-200">
+                  <div className="rounded border border-[#6b46d9]/35 bg-[#f2effd] p-3">
+                    <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-[#522ebc]">
                       <span>Advisory AI Summary (Human Review Required)</span>
-                      <span className="font-mono text-[10px] text-violet-300">
+                      <span className="font-mono text-[10px] text-[#522ebc]">
                         {String(selected.ai_summary.model_name ?? "local")}
                       </span>
                     </div>
-                    <p className="text-slate-200">
+                    <p className="text-[#2c224a]">
                       {String(
                         (selected.ai_summary.response as Record<string, unknown> | undefined)?.summary ??
                           "Summary attached."
@@ -573,8 +573,8 @@ export function IncidentsPage() {
                 )}
 
                 {/* Controlled Response Simulation */}
-                <div className="space-y-2.5 rounded border border-amber-500/30 bg-soc-bg/60 p-3">
-                  <div className="text-[11px] font-semibold text-amber-200">
+                <div className="space-y-2.5 rounded border border-amber-500/45 bg-soc-bg/60 p-3">
+                  <div className="text-[11px] font-semibold text-amber-900">
                     Controlled Response Actions (Strictly SIMULATED)
                   </div>
                   <form onSubmit={(e) => void handleRequestSim(e)} className="grid grid-cols-1 gap-2 sm:grid-cols-4">
@@ -582,7 +582,7 @@ export function IncidentsPage() {
                       aria-label="Simulated Action Type"
                       value={simType}
                       onChange={(e) => setSimType(e.target.value as SimulatedActionType)}
-                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-slate-200"
+                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-[#2c224a]"
                     >
                       {(Object.keys(SIM_ACTION_LABELS) as SimulatedActionType[]).map((k) => (
                         <option key={k} value={k}>
@@ -597,19 +597,19 @@ export function IncidentsPage() {
                       value={simTarget}
                       onChange={(e) => setSimTarget(e.target.value)}
                       placeholder="Target (IP, host, user)"
-                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-slate-200"
+                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-[#2c224a]"
                     />
                     <input
                       type="text"
                       value={simReason}
                       onChange={(e) => setSimReason(e.target.value)}
                       placeholder="Reason / justification"
-                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-slate-200"
+                      className="rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-[#2c224a]"
                     />
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded bg-amber-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-amber-500"
+                      className="rounded bg-amber-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-amber-700"
                     >
                       Request SIMULATED
                     </button>
@@ -622,16 +622,16 @@ export function IncidentsPage() {
                           className="flex flex-wrap items-center justify-between gap-2 rounded border border-soc-border bg-soc-surface px-2.5 py-2"
                         >
                           <div className="min-w-0">
-                            <div className="font-mono text-[11px] text-slate-100">
-                              <span className="mr-1.5 rounded bg-amber-500/20 px-1 py-0.5 text-[9px] text-amber-300">
+                            <div className="font-mono text-[11px] text-soc-ink">
+                              <span className="mr-1.5 rounded bg-amber-50 px-1 py-0.5 text-[9px] text-amber-900">
                                 {act.execution_mode}
                               </span>
                               {act.action_type} → {act.target}
                             </div>
-                            <div className="text-[10px] text-slate-400">{act.simulated_result}</div>
+                            <div className="text-[10px] text-soc-muted">{act.simulated_result}</div>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] uppercase text-slate-300">
+                            <span className="font-mono text-[10px] uppercase text-[#453c61]">
                               {act.status}
                             </span>
                             {act.status === "pending_approval" && (
@@ -648,7 +648,7 @@ export function IncidentsPage() {
                                   type="button"
                                   disabled={busy}
                                   onClick={() => void handleDecideSim(act.id, "reject")}
-                                  className="rounded bg-rose-600 px-2 py-0.5 text-[10px] text-white"
+                                  className="rounded bg-[#d03460] hover:bg-[#b4234c] px-2 py-0.5 text-[10px] text-white"
                                 >
                                   Reject
                                 </button>
@@ -664,7 +664,7 @@ export function IncidentsPage() {
                 {/* Notes & Evidence */}
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <form onSubmit={(e) => void handleAddNote(e)} className="space-y-2 rounded border border-soc-border bg-soc-bg/50 p-3">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#453c61]">
                       <span>Analyst Collaboration Note</span>
                       <select
                         value={noteType}
@@ -680,36 +680,36 @@ export function IncidentsPage() {
                       value={noteContent}
                       onChange={(e) => setNoteContent(e.target.value)}
                       placeholder="Record triage findings or handoff context..."
-                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1.5 text-[11px] text-slate-200"
+                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1.5 text-[11px] text-[#2c224a]"
                     />
                     <button
                       type="submit"
                       disabled={busy || !noteContent.trim()}
-                      className="rounded bg-cyan-600 px-2.5 py-1 text-[11px] text-white disabled:opacity-50"
+                      className="rounded bg-[#6b46d9] px-2.5 py-1 text-[11px] text-white disabled:opacity-50"
                     >
                       Post {noteType}
                     </button>
                   </form>
                   <form onSubmit={(e) => void handleAddEvidence(e)} className="space-y-2 rounded border border-soc-border bg-soc-bg/50 p-3">
-                    <div className="text-[11px] font-semibold text-slate-300">Attach Evidence</div>
+                    <div className="text-[11px] font-semibold text-[#453c61]">Attach Evidence</div>
                     <input
                       type="text"
                       value={evLabel}
                       onChange={(e) => setEvLabel(e.target.value)}
                       placeholder="Label (e.g., SHA-256 hash)"
-                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-slate-200"
+                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-[#2c224a]"
                     />
                     <input
                       type="text"
                       value={evValue}
                       onChange={(e) => setEvValue(e.target.value)}
                       placeholder="Observed value"
-                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-slate-200"
+                      className="w-full rounded border border-soc-border bg-soc-surface px-2 py-1 text-[11px] text-[#2c224a]"
                     />
                     <button
                       type="submit"
                       disabled={busy || !evLabel.trim() || !evValue.trim()}
-                      className="rounded bg-teal-600 px-2.5 py-1 text-[11px] text-white disabled:opacity-50"
+                      className="rounded bg-[#0d74bd] px-2.5 py-1 text-[11px] text-white disabled:opacity-50"
                     >
                       Attach Evidence
                     </button>
@@ -718,7 +718,7 @@ export function IncidentsPage() {
 
                 {/* Chronological Investigation Timeline */}
                 <div>
-                  <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-soc-muted">
                     Chronological Investigation Timeline ({selected.activities.length})
                   </h3>
                   <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
@@ -734,14 +734,14 @@ export function IncidentsPage() {
                             >
                               {a.source_type}
                             </span>
-                            <span className="font-mono text-[10px] text-slate-400">{a.actor}</span>
-                            <span className="font-mono text-[10px] text-slate-500">
+                            <span className="font-mono text-[10px] text-soc-muted">{a.actor}</span>
+                            <span className="font-mono text-[10px] text-[#6e6685]">
                               {a.activity_type}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-200">{a.summary}</p>
+                          <p className="text-[11px] text-[#2c224a]">{a.summary}</p>
                         </div>
-                        <span className="shrink-0 font-mono text-[10px] text-slate-500">
+                        <span className="shrink-0 font-mono text-[10px] text-[#6e6685]">
                           {new Date(a.created_at).toLocaleString()}
                         </span>
                       </div>

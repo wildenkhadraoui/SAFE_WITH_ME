@@ -1,11 +1,11 @@
 export function SeverityBadge({ severity }: { severity: string }) {
   const key = severity.toLowerCase();
   const styles: Record<string, string> = {
-    critical: "border-rose-500/40 bg-rose-500/15 text-rose-300",
-    high: "border-orange-500/40 bg-orange-500/15 text-orange-300",
-    medium: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-    low: "border-sky-500/40 bg-sky-500/15 text-sky-300",
-    info: "border-slate-600/60 bg-slate-800/80 text-slate-300",
+    critical: "border-[#d03460]/50 bg-[#fdecef] text-[#b4234c]",
+    high: "border-orange-500/45 bg-orange-50 text-orange-700",
+    medium: "border-amber-500/50 bg-amber-50 text-amber-800",
+    low: "border-[#0d74bd]/45 bg-[#eaf4fc] text-[#095d99]",
+    info: "border-soc-border bg-soc-elevated text-soc-muted",
   };
   return (
     <span
@@ -27,13 +27,13 @@ export function OriginBadge({
 }) {
   if (isSynthetic || origin !== "real") {
     return (
-      <span className="inline-flex rounded-full border border-fuchsia-500/40 bg-fuchsia-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-fuchsia-300">
+      <span className="inline-flex rounded-full border border-[#6b46d9]/40 bg-[#efeafd] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-[#5532bf]">
         {origin.replace("_", " ")}
       </span>
     );
   }
   return (
-    <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-emerald-300">
+    <span className="inline-flex rounded-full border border-emerald-600/35 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
       real
     </span>
   );

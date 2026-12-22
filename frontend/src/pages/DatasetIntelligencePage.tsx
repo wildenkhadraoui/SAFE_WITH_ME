@@ -44,22 +44,22 @@ import type {
 } from "../types/datasets";
 
 const VERIFICATION_STYLES: Record<string, string> = {
-  VERIFIED: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
-  PARTIALLY_VERIFIED: "border-amber-500/40 bg-amber-500/10 text-amber-300",
-  UNVERIFIED: "border-rose-500/40 bg-rose-500/10 text-rose-300",
+  VERIFIED: "border-emerald-600/35 bg-emerald-50 text-emerald-800",
+  PARTIALLY_VERIFIED: "border-amber-500/45 bg-amber-50 text-amber-900",
+  UNVERIFIED: "border-[#d03460]/45 bg-[#fdecef] text-[#a82248]",
 };
 
 const SOURCE_KIND_STYLES: Record<string, string> = {
-  public_benchmark: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
-  synthetic: "border-purple-500/40 bg-purple-500/10 text-purple-300",
-  operational: "border-slate-500/40 bg-slate-500/10 text-slate-200",
+  public_benchmark: "border-[#6b46d9]/40 bg-[#efeafd] text-[#4e2db3]",
+  synthetic: "border-[#6b46d9]/35 bg-[#efeafd] text-[#522ebc]",
+  operational: "border-soc-border bg-soc-elevated text-[#2c224a]",
 };
 
 const LABEL_COLORS: Record<string, string> = {
-  benign: "#10b981",
-  suspicious: "#f59e0b",
-  malicious: "#f43f5e",
-  unknown: "#64748b",
+  benign: "#0d74bd",
+  suspicious: "#d97706",
+  malicious: "#d03460",
+  unknown: "#6b46d9",
 };
 
 function fmtMetric(v: number | null | undefined): string {
@@ -239,10 +239,10 @@ export function DatasetIntelligencePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-soc-ink">
             Dataset Intelligence
           </h1>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-soc-muted">
             SAFE_WITH_ME Phase 6 — Provenance-verified Hugging Face datasets, quality profiling,
             leakage-free splits, and detection-rule evaluation (no threshold tuning, no fine-tuning).
           </p>
@@ -250,7 +250,7 @@ export function DatasetIntelligencePage() {
         <button
           type="button"
           onClick={() => void loadList()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-soc-elevated"
+          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-[#2c224a] hover:bg-soc-elevated"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -260,14 +260,14 @@ export function DatasetIntelligencePage() {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+          className="flex items-center gap-2 rounded-md border border-[#d03460]/45 bg-[#fdecef] px-3 py-2 text-xs text-[#a82248]"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {notice && (
-        <div className="flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
+        <div className="flex items-center gap-2 rounded-md border border-emerald-600/35 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{notice}</span>
         </div>
@@ -275,8 +275,8 @@ export function DatasetIntelligencePage() {
 
       {/* Import Form */}
       <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-200">
-          <Upload className="h-4 w-4 text-cyan-400" />
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+          <Upload className="h-4 w-4 text-soc-accent" />
           <span>Import Dataset (CSV, JSON, JSONL, TXT)</span>
         </div>
         <form onSubmit={handleImport} className="grid grid-cols-1 gap-3 md:grid-cols-4">
@@ -285,7 +285,7 @@ export function DatasetIntelligencePage() {
             type="file"
             accept=".csv,.json,.jsonl,.txt"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200 file:mr-2 file:rounded file:border-0 file:bg-cyan-500/20 file:px-2 file:py-1 file:text-xs file:text-cyan-200 md:col-span-2"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a] file:mr-2 file:rounded file:border-0 file:bg-[#efeafd] file:px-2 file:py-1 file:text-xs file:text-[#4e2db3] md:col-span-2"
           />
           <input
             aria-label="Dataset name"
@@ -293,13 +293,13 @@ export function DatasetIntelligencePage() {
             placeholder="Dataset name (optional)"
             value={dsName}
             onChange={(e) => setDsName(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           />
           <select
             aria-label="Source kind"
             value={dsSourceKind}
             onChange={(e) => setDsSourceKind(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           >
             <option value="public_benchmark">public_benchmark</option>
             <option value="synthetic">synthetic</option>
@@ -309,7 +309,7 @@ export function DatasetIntelligencePage() {
             aria-label="Verification status"
             value={dsVerification}
             onChange={(e) => setDsVerification(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           >
             <option value="UNVERIFIED">UNVERIFIED</option>
             <option value="PARTIALLY_VERIFIED">PARTIALLY_VERIFIED</option>
@@ -320,30 +320,30 @@ export function DatasetIntelligencePage() {
             placeholder="HF repo ID (e.g. Mireu-Lab/UNSW-NB15)"
             value={dsRepoId}
             onChange={(e) => setDsRepoId(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           />
           <input
             type="text"
             placeholder="Original publisher"
             value={dsPublisher}
             onChange={(e) => setDsPublisher(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           />
           <input
             type="text"
             placeholder="License"
             value={dsLicense}
             onChange={(e) => setDsLicense(e.target.value)}
-            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-slate-200"
+            className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
           />
           <div className="md:col-span-4 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-[#6e6685]">
               All imported rows are treated as untrusted passive data. SHA-256 deduplication enforced.
             </span>
             <button
               type="submit"
               disabled={!file || busy}
-              className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#6b46d9]/40 bg-[#efeafd] px-3 py-1.5 text-xs font-medium text-[#4e2db3] hover:bg-[#e4dbfb] disabled:opacity-50"
             >
               <Upload className="h-3.5 w-3.5" />
               {busy ? "Importing..." : "Import Dataset"}
@@ -355,8 +355,8 @@ export function DatasetIntelligencePage() {
       {/* Registered Datasets Table */}
       <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-            <Database className="h-4 w-4 text-cyan-400" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+            <Database className="h-4 w-4 text-soc-accent" />
             <span>Registered Datasets ({datasets.length})</span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -365,13 +365,13 @@ export function DatasetIntelligencePage() {
               placeholder="Search registry..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-slate-200"
+              className="rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-[#2c224a]"
             />
             <select
               aria-label="Filter by source kind"
               value={sourceKindFilter}
               onChange={(e) => setSourceKindFilter(e.target.value)}
-              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-200"
+              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#2c224a]"
             >
               <option value="">All origins</option>
               <option value="public_benchmark">public_benchmark</option>
@@ -382,7 +382,7 @@ export function DatasetIntelligencePage() {
               aria-label="Filter by verification status"
               value={verificationFilter}
               onChange={(e) => setVerificationFilter(e.target.value)}
-              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-200"
+              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#2c224a]"
             >
               <option value="">All verification</option>
               <option value="VERIFIED">VERIFIED</option>
@@ -401,7 +401,7 @@ export function DatasetIntelligencePage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-soc-border text-[11px] uppercase text-slate-400">
+              <thead className="border-b border-soc-border text-[11px] uppercase text-soc-muted">
                 <tr>
                   <th className="py-2 pr-3">Name</th>
                   <th className="py-2 pr-3">Origin</th>
@@ -419,12 +419,12 @@ export function DatasetIntelligencePage() {
                       key={ds.id}
                       onClick={() => setSelectedId(ds.id)}
                       className={`cursor-pointer transition ${
-                        selected ? "bg-cyan-500/10" : "hover:bg-soc-elevated/60"
+                        selected ? "bg-[#efeafd]" : "hover:bg-soc-elevated/60"
                       }`}
                     >
                       <td className="py-2 pr-3">
-                        <div className="font-medium text-slate-100">{ds.name}</div>
-                        <div className="font-mono text-[10px] text-slate-400">
+                        <div className="font-medium text-soc-ink">{ds.name}</div>
+                        <div className="font-mono text-[10px] text-soc-muted">
                           {ds.huggingface_repo_id || ds.filename || ds.file_format}
                         </div>
                       </td>
@@ -432,7 +432,7 @@ export function DatasetIntelligencePage() {
                         <span
                           className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
                             SOURCE_KIND_STYLES[ds.source_kind] ??
-                            "border-slate-500/40 bg-slate-500/10 text-slate-300"
+                            "border-soc-border bg-soc-elevated text-[#453c61]"
                           }`}
                         >
                           {ds.source_kind}
@@ -448,11 +448,11 @@ export function DatasetIntelligencePage() {
                           {ds.verification_status}
                         </span>
                       </td>
-                      <td className="py-2 pr-3 font-mono text-[11px] text-slate-300">
+                      <td className="py-2 pr-3 font-mono text-[11px] text-[#453c61]">
                         {ds.valid_record_count} / {ds.duplicate_record_count} /{" "}
                         {ds.rejected_record_count}
                       </td>
-                      <td className="py-2 pr-3 font-mono text-[11px] text-slate-400">
+                      <td className="py-2 pr-3 font-mono text-[11px] text-soc-muted">
                         {ds.import_status} · {ds.validation_status}
                       </td>
                       <td className="py-2 text-right">
@@ -463,7 +463,7 @@ export function DatasetIntelligencePage() {
                             e.stopPropagation();
                             void handleDelete(ds.id);
                           }}
-                          className="rounded p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-300"
+                          className="rounded p-1 text-soc-muted hover:bg-[#fadbe3] hover:text-[#a82248]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -482,8 +482,8 @@ export function DatasetIntelligencePage() {
         <section className="space-y-4 rounded-lg border border-soc-border bg-soc-surface p-4">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-soc-border pb-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-100">{detail.name}</h2>
-              <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+              <h2 className="text-sm font-semibold text-soc-ink">{detail.name}</h2>
+              <p className="mt-0.5 font-mono text-[10px] text-soc-muted">
                 SHA-256: {detail.file_sha256 || "N/A"} · License: {detail.license_name}
               </p>
             </div>
@@ -492,7 +492,7 @@ export function DatasetIntelligencePage() {
                 type="button"
                 disabled={busy}
                 onClick={() => void handleSplit()}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-slate-200 hover:bg-soc-elevated disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-[#2c224a] hover:bg-soc-elevated disabled:opacity-50"
               >
                 <Split className="h-3.5 w-3.5" />
                 Split (70/15/15)
@@ -503,7 +503,7 @@ export function DatasetIntelligencePage() {
                 onChange={(e) =>
                   setEvalSplit(e.target.value as "test" | "validation" | "train" | "all")
                 }
-                className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-200"
+                className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#2c224a]"
               >
                 <option value="test">test</option>
                 <option value="validation">validation</option>
@@ -514,7 +514,7 @@ export function DatasetIntelligencePage() {
                 type="button"
                 disabled={busy}
                 onClick={() => void handleEvaluate()}
-                className="inline-flex items-center gap-1 rounded border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 text-xs font-medium text-cyan-200 hover:bg-cyan-500/25 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2.5 py-1 text-xs font-medium text-[#4e2db3] hover:bg-[#e4dbfb] disabled:opacity-50"
               >
                 <Play className="h-3.5 w-3.5" />
                 Evaluate Rules
@@ -522,14 +522,14 @@ export function DatasetIntelligencePage() {
               <button
                 type="button"
                 onClick={() => void downloadDatasetExport(detail.id, "json")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-300 hover:bg-soc-elevated"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#453c61] hover:bg-soc-elevated"
               >
                 <Download className="h-3 w-3" /> JSON
               </button>
               <button
                 type="button"
                 onClick={() => void downloadDatasetExport(detail.id, "csv")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-slate-300 hover:bg-soc-elevated"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#453c61] hover:bg-soc-elevated"
               >
                 <Download className="h-3 w-3" /> CSV
               </button>
@@ -539,22 +539,24 @@ export function DatasetIntelligencePage() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Label distribution chart */}
             <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-              <div className="mb-2 text-xs font-medium text-slate-300">
+              <div className="mb-2 text-xs font-medium text-[#453c61]">
                 Normalized Label Distribution
               </div>
               {labelChartData.length === 0 ? (
-                <p className="text-xs text-slate-500">No label statistics available yet.</p>
+                <p className="text-xs text-[#6e6685]">No label statistics available yet.</p>
               ) : (
                 <div className="h-44">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={labelChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                      <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 11 }} />
-                      <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#dcd4f0" />
+                      <XAxis dataKey="label" tick={{ fill: "#5b5373", fontSize: 11 }} />
+                      <YAxis tick={{ fill: "#5b5373", fontSize: 11 }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: "#0f172a",
-                          border: "1px solid #334155",
+                          backgroundColor: "#ffffff",
+                          border: "1px solid #dcd4f0",
+                          color: "#1a1033",
+                          borderRadius: 8,
                           fontSize: 12,
                         }}
                       />
@@ -562,7 +564,7 @@ export function DatasetIntelligencePage() {
                         {labelChartData.map((entry) => (
                           <Cell
                             key={entry.label}
-                            fill={LABEL_COLORS[entry.label] ?? "#38bdf8"}
+                            fill={LABEL_COLORS[entry.label] ?? "#6b46d9"}
                           />
                         ))}
                       </Bar>
@@ -571,7 +573,7 @@ export function DatasetIntelligencePage() {
                 </div>
               )}
               {detail.split_metadata?.strategy && (
-                <p className="mt-2 font-mono text-[10px] text-slate-400">
+                <p className="mt-2 font-mono text-[10px] text-soc-muted">
                   Split: {detail.split_metadata.strategy} · seed={detail.split_metadata.seed} ·
                   cross-split overlap={detail.split_metadata.cross_split_duplicate_hashes ?? 0}
                 </p>
@@ -580,14 +582,14 @@ export function DatasetIntelligencePage() {
 
             {/* Confusion Matrix & Metrics */}
             <div className="rounded border border-soc-border bg-soc-bg/60 p-3">
-              <div className="mb-2 flex items-center justify-between text-xs font-medium text-slate-300">
+              <div className="mb-2 flex items-center justify-between text-xs font-medium text-[#453c61]">
                 <span>Detection Rule Evaluation</span>
                 {latestEval && (
                   <span
                     className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
                       latestEval.is_primary_eligible
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                        : "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                        ? "border-emerald-600/35 bg-emerald-50 text-emerald-800"
+                        : "border-amber-500/45 bg-amber-50 text-amber-900"
                     }`}
                   >
                     {latestEval.is_primary_eligible ? "Primary Eligible" : "Informational Only"}
@@ -595,7 +597,7 @@ export function DatasetIntelligencePage() {
                 )}
               </div>
               {!latestEval ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6e6685]">
                   No evaluation run yet. Click &quot;Evaluate Rules&quot; to measure existing
                   SAFE_WITH_ME rules without modifying thresholds.
                 </p>
@@ -603,44 +605,44 @@ export function DatasetIntelligencePage() {
                 <div className="space-y-3">
                   <div className="grid grid-cols-5 gap-2 text-center font-mono text-[11px]">
                     <div className="rounded border border-soc-border bg-soc-surface p-2">
-                      <div className="text-[10px] text-slate-400">Precision</div>
-                      <div className="text-slate-100">{fmtMetric(latestEval.precision)}</div>
+                      <div className="text-[10px] text-soc-muted">Precision</div>
+                      <div className="text-soc-ink">{fmtMetric(latestEval.precision)}</div>
                     </div>
                     <div className="rounded border border-soc-border bg-soc-surface p-2">
-                      <div className="text-[10px] text-slate-400">Recall</div>
-                      <div className="text-slate-100">{fmtMetric(latestEval.recall)}</div>
+                      <div className="text-[10px] text-soc-muted">Recall</div>
+                      <div className="text-soc-ink">{fmtMetric(latestEval.recall)}</div>
                     </div>
                     <div className="rounded border border-soc-border bg-soc-surface p-2">
-                      <div className="text-[10px] text-slate-400">F1</div>
-                      <div className="text-slate-100">{fmtMetric(latestEval.f1_score)}</div>
+                      <div className="text-[10px] text-soc-muted">F1</div>
+                      <div className="text-soc-ink">{fmtMetric(latestEval.f1_score)}</div>
                     </div>
                     <div className="rounded border border-soc-border bg-soc-surface p-2">
-                      <div className="text-[10px] text-slate-400">Accuracy</div>
-                      <div className="text-slate-100">{fmtMetric(latestEval.accuracy)}</div>
+                      <div className="text-[10px] text-soc-muted">Accuracy</div>
+                      <div className="text-soc-ink">{fmtMetric(latestEval.accuracy)}</div>
                     </div>
                     <div className="rounded border border-soc-border bg-soc-surface p-2">
-                      <div className="text-[10px] text-slate-400">FPR</div>
-                      <div className="text-slate-100">
+                      <div className="text-[10px] text-soc-muted">FPR</div>
+                      <div className="text-soc-ink">
                         {fmtMetric(latestEval.false_positive_rate)}
                       </div>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-center font-mono text-xs">
-                    <div className="rounded border border-emerald-500/30 bg-emerald-500/10 p-2 text-emerald-200">
+                    <div className="rounded border border-emerald-600/35 bg-emerald-50 p-2 text-emerald-800">
                       TP: {latestEval.confusion_matrix.tp}
                     </div>
-                    <div className="rounded border border-amber-500/30 bg-amber-500/10 p-2 text-amber-200">
+                    <div className="rounded border border-amber-500/45 bg-amber-50 p-2 text-amber-900">
                       FP: {latestEval.confusion_matrix.fp}
                     </div>
-                    <div className="rounded border border-rose-500/30 bg-rose-500/10 p-2 text-rose-200">
+                    <div className="rounded border border-[#d03460]/45 bg-[#fdecef] p-2 text-[#a82248]">
                       FN: {latestEval.confusion_matrix.fn}
                     </div>
-                    <div className="rounded border border-cyan-500/30 bg-cyan-500/10 p-2 text-cyan-200">
+                    <div className="rounded border border-[#6b46d9]/40 bg-[#efeafd] p-2 text-[#4e2db3]">
                       TN: {latestEval.confusion_matrix.tn}
                     </div>
                   </div>
                   {latestEval.limitations.length > 0 && (
-                    <ul className="space-y-1 text-[11px] text-amber-200/90">
+                    <ul className="space-y-1 text-[11px] text-amber-900/90">
                       {latestEval.limitations.map((lim) => (
                         <li key={lim} className="flex items-start gap-1.5">
                           <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -656,11 +658,11 @@ export function DatasetIntelligencePage() {
 
           {latestEval && latestEval.per_rule_results.length > 0 && (
             <div className="overflow-x-auto">
-              <div className="mb-1.5 text-xs font-medium text-slate-300">
+              <div className="mb-1.5 text-xs font-medium text-[#453c61]">
                 Per-Rule Performance (split: {latestEval.split_evaluated})
               </div>
               <table className="w-full text-left text-[11px]">
-                <thead className="border-b border-soc-border text-slate-400">
+                <thead className="border-b border-soc-border text-soc-muted">
                   <tr>
                     <th className="py-1.5 pr-3">Rule</th>
                     <th className="py-1.5 pr-3">Status</th>
@@ -674,20 +676,20 @@ export function DatasetIntelligencePage() {
                 <tbody className="divide-y divide-soc-border/50 font-mono">
                   {latestEval.per_rule_results.map((r) => (
                     <tr key={r.rule_key} title={r.applicability_reason || undefined}>
-                      <td className="py-1.5 pr-3 text-slate-200">{r.rule_key}</td>
+                      <td className="py-1.5 pr-3 text-[#2c224a]">{r.rule_key}</td>
                       <td className="py-1.5 pr-3">
                         <span
                           className={`rounded border px-1.5 py-0.5 text-[9px] ${
                             r.status === "NOT_APPLICABLE"
-                              ? "border-slate-500/40 bg-slate-500/10 text-slate-400"
-                              : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                              ? "border-soc-border bg-soc-elevated text-soc-muted"
+                              : "border-emerald-600/35 bg-emerald-50 text-emerald-800"
                           }`}
                         >
                           {r.status ?? "APPLICABLE"}
                         </span>
                       </td>
-                      <td className="py-1.5 pr-3 text-slate-400">{r.severity}</td>
-                      <td className="py-1.5 pr-3 text-slate-300">
+                      <td className="py-1.5 pr-3 text-soc-muted">{r.severity}</td>
+                      <td className="py-1.5 pr-3 text-[#453c61]">
                         {r.status === "NOT_APPLICABLE"
                           ? "—"
                           : `${r.tp} / ${r.fp} / ${r.tn} / ${r.fn}`}
@@ -706,8 +708,8 @@ export function DatasetIntelligencePage() {
 
       {/* Curated Hugging Face Catalog */}
       <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-200">
-          <FlaskConical className="h-4 w-4 text-cyan-400" />
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+          <FlaskConical className="h-4 w-4 text-soc-accent" />
           <span>Curated Hugging Face Dataset Catalog ({catalog.length})</span>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -718,8 +720,8 @@ export function DatasetIntelligencePage() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-semibold text-slate-100">{item.name}</div>
-                  <div className="font-mono text-[10px] text-cyan-300">
+                  <div className="text-xs font-semibold text-soc-ink">{item.name}</div>
+                  <div className="font-mono text-[10px] text-[#4e2db3]">
                     {item.huggingface_repo_id}
                   </div>
                 </div>
@@ -731,15 +733,15 @@ export function DatasetIntelligencePage() {
                   {item.verification_status}
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-400">{item.notes}</p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-500">
+              <p className="mt-1.5 text-[11px] text-soc-muted">{item.notes}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#6e6685]">
                 <span>License: {item.license_name}</span>
                 {item.original_url && (
                   <a
                     href={item.original_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-cyan-300 hover:underline"
+                    className="inline-flex items-center gap-1 text-[#4e2db3] hover:underline"
                   >
                     Source <ExternalLink className="h-3 w-3" />
                   </a>
