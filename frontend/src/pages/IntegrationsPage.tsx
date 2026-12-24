@@ -36,7 +36,7 @@ export function IntegrationsPage() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#e2e8ff]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Re-verify Health
@@ -44,7 +44,7 @@ export function IntegrationsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
+        <div role="alert" className="rounded-lg border border-[#ff2e7a]/45 bg-[#2c0a1e]/75 px-4 py-3 text-xs text-[#ff8cb8]">
           {error}
         </div>
       )}
@@ -66,8 +66,8 @@ export function IntegrationsPage() {
               <span
                 className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[10px] uppercase ${
                   item.healthy
-                    ? "border-emerald-600/35 bg-emerald-50 text-emerald-800"
-                    : "border-amber-500/45 bg-amber-50 text-amber-900"
+                    ? "border-emerald-400/35 bg-emerald-500/12 text-[#6ee7b7]"
+                    : "border-amber-400/40 bg-amber-400/12 text-amber-200"
                 }`}
               >
                 {item.healthy ? (
@@ -81,12 +81,12 @@ export function IntegrationsPage() {
             <div className="grid grid-cols-2 gap-2 font-mono text-[10px] text-soc-muted">
               <span>
                 Configured:{" "}
-                <strong className="text-[#2c224a]">{item.configured ? "Yes" : "No"}</strong>
+                <strong className="text-[#e2e8ff]">{item.configured ? "Yes" : "No"}</strong>
               </span>
               {item.ingested_events !== undefined && (
                 <span>
                   Ingested:{" "}
-                  <strong className="text-[#4e2db3]">{item.ingested_events} event(s)</strong>
+                  <strong className="text-[#7be6ff]">{item.ingested_events} event(s)</strong>
                 </span>
               )}
             </div>
@@ -96,7 +96,7 @@ export function IntegrationsPage() {
               </div>
             )}
             {item.last_error && (
-              <div className="rounded border border-amber-500/45 bg-amber-50 px-2 py-1 text-[10px] text-amber-900">
+              <div className="rounded border border-amber-400/40 bg-amber-400/12 px-2 py-1 text-[10px] text-amber-200">
                 {item.last_error}
               </div>
             )}

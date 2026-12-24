@@ -54,6 +54,14 @@ services:
       ENABLE_API_DOCS: ${ENABLE_API_DOCS:-true}
       SESSION_TTL_MINUTES: ${SESSION_TTL_MINUTES:-480}
       ALLOW_FIRST_USER_BOOTSTRAP_ADMIN: ${ALLOW_FIRST_USER_BOOTSTRAP_ADMIN:-true}
+      WAZUH_ENABLED: ${WAZUH_ENABLED:-false}
+      WAZUH_API_URL: ${WAZUH_API_URL:-}
+      WAZUH_API_USER: ${WAZUH_API_USER:-}
+      WAZUH_API_PASSWORD: ${WAZUH_API_PASSWORD:-}
+      WAZUH_VERIFY_SSL: ${WAZUH_VERIFY_SSL:-true}
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      OTX_API_KEY: ${OTX_API_KEY:-}
     volumes:
       - chroma_data:/app/chroma_db
       - dataset_data:/app/data/datasets

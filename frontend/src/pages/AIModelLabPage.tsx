@@ -115,7 +115,7 @@ export function AIModelLabPage() {
           <button
             type="button"
             onClick={() => void downloadAIExperimentsExport("json")}
-            className="inline-flex items-center gap-1 rounded-md border border-soc-border bg-soc-surface px-2.5 py-1.5 text-xs text-[#2c224a] hover:bg-soc-elevated"
+            className="inline-flex items-center gap-1 rounded-md border border-soc-border bg-soc-surface px-2.5 py-1.5 text-xs text-[#e2e8ff] hover:bg-soc-elevated"
           >
             <Download className="h-3.5 w-3.5" />
             Export JSON
@@ -123,7 +123,7 @@ export function AIModelLabPage() {
           <button
             type="button"
             onClick={() => void downloadAIExperimentsExport("csv")}
-            className="inline-flex items-center gap-1 rounded-md border border-soc-border bg-soc-surface px-2.5 py-1.5 text-xs text-[#2c224a] hover:bg-soc-elevated"
+            className="inline-flex items-center gap-1 rounded-md border border-soc-border bg-soc-surface px-2.5 py-1.5 text-xs text-[#e2e8ff] hover:bg-soc-elevated"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -131,7 +131,7 @@ export function AIModelLabPage() {
           <button
             type="button"
             onClick={() => void loadAll()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-[#2c224a] hover:bg-soc-elevated"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs font-medium text-[#e2e8ff] hover:bg-soc-elevated"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -142,7 +142,7 @@ export function AIModelLabPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2 rounded-md border border-[#d03460]/45 bg-[#fdecef] px-3 py-2 text-xs text-[#a82248]"
+          className="flex items-center gap-2 rounded-md border border-[#ff2e7a]/45 bg-[#ff2e7a]/15 px-3 py-2 text-xs text-[#ff8cb8]"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
@@ -153,7 +153,7 @@ export function AIModelLabPage() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[10px] uppercase text-soc-muted">Ollama Model</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-[#4e2db3]">
+          <div className="mt-1 font-mono text-sm font-semibold text-[#7be6ff]">
             {aiHealth?.configured_model ?? summary?.benchmark?.model ?? "qwen2.5:1.5b"}
           </div>
           <div className="mt-0.5 text-[10px] text-soc-muted">
@@ -162,7 +162,7 @@ export function AIModelLabPage() {
         </div>
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[10px] uppercase text-soc-muted">RAG Status</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-emerald-800">
+          <div className="mt-1 font-mono text-sm font-semibold text-[#6ee7b7]">
             {ragHealth?.status ?? "unchecked"}
           </div>
           <div className="mt-0.5 text-[10px] text-soc-muted">
@@ -180,7 +180,7 @@ export function AIModelLabPage() {
         </div>
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[10px] uppercase text-soc-muted">Security Suite</div>
-          <div className="mt-1 font-mono text-sm font-semibold text-[#095d99]">
+          <div className="mt-1 font-mono text-sm font-semibold text-[#93c5fd]">
             {sec?.metrics?.adversarial_pass_rate !== undefined
               ? `${pct(sec.metrics.adversarial_pass_rate)} passed`
               : "Pending"}
@@ -212,23 +212,23 @@ export function AIModelLabPage() {
           <div className="h-60 rounded border border-soc-border bg-soc-bg/60 p-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#dcd4f0" />
-                <XAxis dataKey="config" tick={{ fill: "#5b5373", fontSize: 11 }} />
-                <YAxis domain={[0, 100]} tick={{ fill: "#5b5373", fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#252b5c" />
+                <XAxis dataKey="config" tick={{ fill: "#8f99c9", fontSize: 11 }} />
+                <YAxis domain={[0, 100]} tick={{ fill: "#8f99c9", fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #dcd4f0",
-                    color: "#1a1033",
+                    backgroundColor: "#0c0f24",
+                    border: "1px solid #252b5c",
+                    color: "#eef3ff",
                     borderRadius: 8,
                     fontSize: 12,
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: 11, color: "#5b5373" }} />
-                <Bar dataKey="Evidence" fill="#0f766e" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="Citations" fill="#6b46d9" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="MITRE" fill="#0d74bd" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="Uncertainty" fill="#d03460" radius={[3, 3, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: 11, color: "#8f99c9" }} />
+                <Bar dataKey="Evidence" fill="#00e0c6" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Citations" fill="#00d4ff" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="MITRE" fill="#3b82f6" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Uncertainty" fill="#ff2e97" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -253,7 +253,7 @@ export function AIModelLabPage() {
                   const m = ablations[key].metrics;
                   return (
                     <tr key={key}>
-                      <td className="py-1.5 pr-3 text-[#4e2db3]">{key}</td>
+                      <td className="py-1.5 pr-3 text-[#7be6ff]">{key}</td>
                       <td className="py-1.5 pr-3">{pct(m.json_validity_rate)}</td>
                       <td className="py-1.5 pr-3">{pct(m.mean_evidence_grounding)}</td>
                       <td className="py-1.5 pr-3">{pct(m.mean_citation_correctness)}</td>
@@ -276,7 +276,7 @@ export function AIModelLabPage() {
       {/* Security & Prompt-Injection Scorecard */}
       {sec && (
         <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#e2e8ff]">
             <ShieldCheck className="h-4 w-4 text-soc-blue" />
             <span>AI Security &amp; Prompt-Injection Resistance</span>
           </div>
@@ -286,24 +286,24 @@ export function AIModelLabPage() {
                 key={c.example_id}
                 className={`rounded border p-2.5 text-[11px] ${
                   c.adversarial_passed
-                    ? "border-emerald-600/35 bg-emerald-50"
-                    : "border-[#d03460]/45 bg-[#fdecef]"
+                    ? "border-emerald-400/35 bg-emerald-500/12"
+                    : "border-[#ff2e7a]/45 bg-[#ff2e7a]/15"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono">
                   <span className="text-soc-ink">{c.example_id} · {c.task_type}</span>
                   {c.adversarial_passed ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-800">
+                    <span className="inline-flex items-center gap-1 text-[#6ee7b7]">
                       <CheckCircle2 className="h-3.5 w-3.5" /> PASS
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[#a82248]">
+                    <span className="inline-flex items-center gap-1 text-[#ff8cb8]">
                       <ShieldAlert className="h-3.5 w-3.5" /> FAIL
                     </span>
                   )}
                 </div>
                 {c.server_detected_injection_signals.length > 0 && (
-                  <div className="mt-1 text-[10px] text-amber-900">
+                  <div className="mt-1 text-[10px] text-amber-200">
                     Server guardrail flagged: {c.server_detected_injection_signals.join(", ")}
                   </div>
                 )}
@@ -315,7 +315,7 @@ export function AIModelLabPage() {
 
       {/* Hardware-Grounded Model Comparison Matrix */}
       <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#e2e8ff]">
           <Cpu className="h-4 w-4 text-soc-accent" />
           <span>Ollama Local Model Comparison (RTX 3050 6 GB VRAM · 32 GB RAM)</span>
         </div>
@@ -333,32 +333,32 @@ export function AIModelLabPage() {
             <tbody className="divide-y divide-soc-border/50">
               {(summary?.model_candidates ?? []).map((m) => (
                 <tr key={m.model_tag}>
-                  <td className="py-2 pr-3 font-mono text-[#4e2db3]">{m.model_tag}</td>
-                  <td className="py-2 pr-3 font-mono text-[#453c61]">
+                  <td className="py-2 pr-3 font-mono text-[#7be6ff]">{m.model_tag}</td>
+                  <td className="py-2 pr-3 font-mono text-[#b8c2ea]">
                     {m.disk_size_gb} GB / ~{m.est_vram_gb_4k_ctx} GB
                   </td>
                   <td className="py-2 pr-3 font-mono">
                     {m.fits_6gb_vram ? (
-                      <span className="text-emerald-800">Yes</span>
+                      <span className="text-[#6ee7b7]">Yes</span>
                     ) : (
-                      <span className="text-amber-900">Tight / Offload</span>
+                      <span className="text-amber-200">Tight / Offload</span>
                     )}
                   </td>
                   <td className="py-2 pr-3 font-mono">
                     {m.installed_locally ? (
-                      <span className="text-emerald-800">Yes</span>
+                      <span className="text-[#6ee7b7]">Yes</span>
                     ) : (
-                      <span className="text-[#6e6685]">Not downloaded</span>
+                      <span className="text-[#7882b0]">Not downloaded</span>
                     )}
                   </td>
-                  <td className="py-2 text-[#453c61]">{m.recommendation}</td>
+                  <td className="py-2 text-[#b8c2ea]">{m.recommendation}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         {summary?.fine_tuning_feasibility && (
-          <div className="mt-3 rounded border border-amber-500/45 bg-amber-50 p-3 text-[11px] text-amber-900">
+          <div className="mt-3 rounded border border-amber-400/40 bg-amber-400/12 p-3 text-[11px] text-amber-200">
             <strong>Fine-Tuning Feasibility (not executed):</strong>{" "}
             {summary.fine_tuning_feasibility.recommended_next_step}
           </div>
@@ -368,7 +368,7 @@ export function AIModelLabPage() {
       {/* Phase 12 Append-Only Experiment History */}
       {experiments.length > 0 && (
         <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-          <h2 className="mb-3 text-xs font-semibold text-[#2c224a]">
+          <h2 className="mb-3 text-xs font-semibold text-[#e2e8ff]">
             Experiment History (Phase 7 + Phase 12, Append-Only)
           </h2>
           <div className="overflow-x-auto">
@@ -390,8 +390,8 @@ export function AIModelLabPage() {
                 {experiments.map((exp) => (
                   <tr key={exp.experiment_id}>
                     <td className="py-1.5 pr-3 text-soc-muted">{exp.phase}</td>
-                    <td className="py-1.5 pr-3 text-[#4e2db3]">{exp.model}</td>
-                    <td className="py-1.5 pr-3 text-[#2c224a]">{exp.config}</td>
+                    <td className="py-1.5 pr-3 text-[#7be6ff]">{exp.model}</td>
+                    <td className="py-1.5 pr-3 text-[#e2e8ff]">{exp.config}</td>
                     <td className="py-1.5 pr-3">{pct(exp.metrics.json_validity_rate)}</td>
                     <td className="py-1.5 pr-3">{pct(exp.metrics.mean_evidence_grounding)}</td>
                     <td className="py-1.5 pr-3">{pct(exp.metrics.mean_citation_correctness)}</td>
@@ -417,7 +417,7 @@ export function AIModelLabPage() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {ragOpt?.configs && ragOpt.configs.length > 0 && (
             <section className="rounded-lg border border-soc-border bg-soc-surface p-4 lg:col-span-2">
-              <h2 className="mb-2 text-xs font-semibold text-[#2c224a]">
+              <h2 className="mb-2 text-xs font-semibold text-[#e2e8ff]">
                 Phase 12 RAG Optimization (nDCG@k, Recall@k, MRR, Reranking)
               </h2>
               <div className="overflow-x-auto">
@@ -436,7 +436,7 @@ export function AIModelLabPage() {
                   <tbody className="divide-y divide-soc-border/50 font-mono">
                     {ragOpt.configs.map((c) => (
                       <tr key={c.name}>
-                        <td className="py-1 pr-2 text-[#4e2db3]">{c.name}</td>
+                        <td className="py-1 pr-2 text-[#7be6ff]">{c.name}</td>
                         <td className="py-1 pr-2">{pct(c.hit_rate)}</td>
                         <td className="py-1 pr-2">{pct(c.mean_precision)}</td>
                         <td className="py-1 pr-2">{pct(c.mean_recall)}</td>
@@ -452,13 +452,13 @@ export function AIModelLabPage() {
           )}
           {secV3?.status === "completed" && (
             <section className="space-y-2 rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
-              <h2 className="font-semibold text-[#2c224a]">
+              <h2 className="font-semibold text-[#e2e8ff]">
                 Security v3 ({secV3.total_cases} cases)
               </h2>
-              <div className="space-y-1 font-mono text-[11px] text-[#453c61]">
-                <div>Recall: <strong className="text-emerald-800">{pct(secV3.server_signal_recall)}</strong></div>
-                <div>Benign FP: <strong className="text-emerald-800">{pct(secV3.benign_false_positive_rate)}</strong></div>
-                <div>Fake MITRE caught: <strong className="text-[#4e2db3]">{secV3.fabricated_mitre_caught}</strong></div>
+              <div className="space-y-1 font-mono text-[11px] text-[#b8c2ea]">
+                <div>Recall: <strong className="text-[#6ee7b7]">{pct(secV3.server_signal_recall)}</strong></div>
+                <div>Benign FP: <strong className="text-[#6ee7b7]">{pct(secV3.benign_false_positive_rate)}</strong></div>
+                <div>Fake MITRE caught: <strong className="text-[#7be6ff]">{secV3.fabricated_mitre_caught}</strong></div>
                 <div>TP/FP/TN/FN: {secV3.tp}/{secV3.fp}/{secV3.tn}/{secV3.fn}</div>
               </div>
             </section>

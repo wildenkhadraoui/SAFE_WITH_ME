@@ -25,7 +25,7 @@ from app.schemas.system import (
 router = APIRouter(prefix="/system", tags=["System"])
 
 
-def _read_live_counts() -> tuple[int, int, int, int, int, int, int, int, int]:
+def _read_live_counts() -> tuple[int, int, int, int, int, int, int, int, int, int, int, int, int]:
     """Return live database counts strictly from persisted tables."""
     db = SessionLocal()
     try:
@@ -42,6 +42,14 @@ def _read_live_counts() -> tuple[int, int, int, int, int, int, int, int, int]:
             db.scalar(select(func.count(Alert.id)).where(Alert.status.in_(["open", "investigating"])))
             or 0
         )
+        sev_rows = db.execute(
+            select(Alert.severity, func.count(Alert.id)).group_by(Alert.severity)
+        ).all()
+        sev_map = {str(sev).lower(): int(cnt) for sev, cnt in sev_rows if sev is not None}
+        alerts_critical = sev_map.get("critical", 0)
+        alerts_high = sev_map.get("high", 0)
+        alerts_medium = sev_map.get("medium", 0)
+        alerts_low = sev_map.get("low", 0)
         open_incidents = int(
             db.scalar(
                 select(func.count(CorrelatedIncident.id)).where(
@@ -73,13 +81,17 @@ def _read_live_counts() -> tuple[int, int, int, int, int, int, int, int, int]:
             synthetic_events,
             active_agents,
             active_alerts,
+            alerts_critical,
+            alerts_high,
+            alerts_medium,
+            alerts_low,
             open_incidents,
             critical_incidents,
             iocs_indexed,
             rag_docs,
         )
     except SQLAlchemyError:
-        return 0, 0, 0, 0, 0, 0, 0, 0, 0
+        return 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     finally:
         db.close()
 
@@ -99,6 +111,10 @@ def get_system_status() -> SystemStatusResponse:
     synthetic_events = 0
     active_agents = 0
     active_alerts = 0
+    alerts_critical = 0
+    alerts_high = 0
+    alerts_medium = 0
+    alerts_low = 0
     open_incidents = 0
     critical_incidents = 0
     iocs_indexed = 0
@@ -110,6 +126,10 @@ def get_system_status() -> SystemStatusResponse:
             synthetic_events,
             active_agents,
             active_alerts,
+            alerts_critical,
+            alerts_high,
+            alerts_medium,
+            alerts_low,
             open_incidents,
             critical_incidents,
             iocs_indexed,
@@ -254,21 +274,21 @@ def get_system_status() -> SystemStatusResponse:
             category="Threat Intel",
             enabled=settings.virustotal_configured,
             configured=settings.virustotal_configured,
-            status="not_configured" if not settings.virustotal_configured else "disabled",
+            status="configured" if settings.virustotal_configured else "not_configured",
         ),
         IntegrationSummary(
             name="AbuseIPDB API (Optional)",
             category="Threat Intel",
             enabled=settings.abuseipdb_configured,
             configured=settings.abuseipdb_configured,
-            status="not_configured" if not settings.abuseipdb_configured else "disabled",
+            status="configured" if settings.abuseipdb_configured else "not_configured",
         ),
         IntegrationSummary(
             name="AlienVault OTX API (Optional)",
             category="Threat Intel",
             enabled=settings.otx_configured,
             configured=settings.otx_configured,
-            status="not_configured" if not settings.otx_configured else "disabled",
+            status="configured" if settings.otx_configured else "not_configured",
         ),
     ]
 
@@ -295,6 +315,10 @@ def get_system_status() -> SystemStatusResponse:
             synthetic_events=synthetic_events,
             active_agents=active_agents,
             active_alerts=active_alerts,
+            alerts_critical=alerts_critical,
+            alerts_high=alerts_high,
+            alerts_medium=alerts_medium,
+            alerts_low=alerts_low,
             open_incidents=open_incidents,
             critical_incidents=critical_incidents,
             iocs_indexed=iocs_indexed,

@@ -147,7 +147,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void loadAdmin()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs text-[#2c224a] hover:bg-soc-elevated"
+              className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-surface px-3 py-1.5 text-xs text-[#e2e8ff] hover:bg-soc-elevated"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
               Refresh
@@ -155,7 +155,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#d03460]/45 bg-[#fdecef] px-3 py-1.5 text-xs text-[#a82248] hover:bg-[#fadbe3]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#ff2e7a]/45 bg-[#ff2e7a]/15 px-3 py-1.5 text-xs text-[#ff8cb8] hover:bg-[#ff2e7a]/25"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -165,13 +165,13 @@ export function AdminPage() {
       </div>
 
       {error && (
-        <div role="alert" className="flex items-center gap-2 rounded-md border border-[#d03460]/45 bg-[#fdecef] px-3 py-2 text-xs text-[#a82248]">
+        <div role="alert" className="flex items-center gap-2 rounded-md border border-[#ff2e7a]/45 bg-[#ff2e7a]/15 px-3 py-2 text-xs text-[#ff8cb8]">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
       {notice && (
-        <div className="flex items-center gap-2 rounded-md border border-emerald-600/35 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div className="flex items-center gap-2 rounded-md border border-emerald-400/35 bg-emerald-500/12 px-3 py-2 text-xs text-[#6ee7b7]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{notice}</span>
         </div>
@@ -215,14 +215,14 @@ export function AdminPage() {
             />
             <button
               type="submit"
-              className="w-full rounded-md border border-[#6b46d9]/40 bg-[#efeafd] px-3 py-2 font-medium text-[#4e2db3] hover:bg-[#e4dbfb]"
+              className="w-full rounded-md border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-3 py-2 font-medium text-[#7be6ff] hover:bg-[#00d4ff]/20"
             >
               {mode === "login" ? "Sign In" : "Create Account"}
             </button>
             <button
               type="button"
               onClick={() => setMode(mode === "login" ? "register" : "login")}
-              className="w-full text-[11px] text-soc-muted hover:text-[#4e2db3]"
+              className="w-full text-[11px] text-soc-muted hover:text-[#7be6ff]"
             >
               {mode === "login" ? "Need an account? Register" : "Already registered? Sign in"}
             </button>
@@ -234,19 +234,19 @@ export function AdminPage() {
             <section className="grid grid-cols-1 gap-3 md:grid-cols-4">
               <div className="rounded-lg border border-soc-border bg-soc-surface p-3 text-xs">
                 <div className="text-[10px] uppercase text-soc-muted">Password Hashing</div>
-                <div className="mt-1 font-mono text-emerald-800">{String(secStatus.password_hashing)}</div>
+                <div className="mt-1 font-mono text-[#6ee7b7]">{String(secStatus.password_hashing)}</div>
               </div>
               <div className="rounded-lg border border-soc-border bg-soc-surface p-3 text-xs">
                 <div className="text-[10px] uppercase text-soc-muted">Login Rate Limit</div>
-                <div className="mt-1 font-mono text-[#4e2db3]">{String(secStatus.login_rate_limit)}</div>
+                <div className="mt-1 font-mono text-[#7be6ff]">{String(secStatus.login_rate_limit)}</div>
               </div>
               <div className="rounded-lg border border-soc-border bg-soc-surface p-3 text-xs">
                 <div className="text-[10px] uppercase text-soc-muted">Account Lockout</div>
-                <div className="mt-1 font-mono text-amber-900">{String(secStatus.account_lockout)}</div>
+                <div className="mt-1 font-mono text-amber-200">{String(secStatus.account_lockout)}</div>
               </div>
               <div className="rounded-lg border border-soc-border bg-soc-surface p-3 text-xs">
                 <div className="text-[10px] uppercase text-soc-muted">Autonomous Actions</div>
-                <div className="mt-1 font-mono text-emerald-800">
+                <div className="mt-1 font-mono text-[#6ee7b7]">
                   {secStatus.autonomous_response_enabled ? "ENABLED" : "DISABLED (SAFE)"}
                 </div>
               </div>
@@ -254,7 +254,7 @@ export function AdminPage() {
           )}
 
           <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#e2e8ff]">
               <Users className="h-4 w-4 text-soc-accent" />
               <span>User Management ({users.length})</span>
             </div>
@@ -272,8 +272,8 @@ export function AdminPage() {
                 <tbody className="divide-y divide-soc-border/50">
                   {users.map((u) => (
                     <tr key={u.id}>
-                      <td className="py-2 pr-3 font-mono text-[#2c224a]">
-                        {u.username} <span className="text-[10px] text-[#6e6685]">({u.email})</span>
+                      <td className="py-2 pr-3 font-mono text-[#e2e8ff]">
+                        {u.username} <span className="text-[10px] text-[#7882b0]">({u.email})</span>
                       </td>
                       <td className="py-2 pr-3">
                         <select
@@ -283,7 +283,7 @@ export function AdminPage() {
                             await updateAdminUser(u.id, { role: e.target.value });
                             await loadAdmin();
                           }}
-                          className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-[#2c224a]"
+                          className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-[11px] text-[#e2e8ff]"
                         >
                           <option value="admin">admin</option>
                           <option value="security_engineer">security_engineer</option>
@@ -305,7 +305,7 @@ export function AdminPage() {
                               await updateAdminUser(u.id, { is_approved: true });
                               await loadAdmin();
                             }}
-                            className="inline-flex items-center gap-1 rounded border border-emerald-600/35 bg-emerald-50 px-2 py-0.5 text-[10px] text-emerald-800"
+                            className="inline-flex items-center gap-1 rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 text-[10px] text-[#6ee7b7]"
                           >
                             <UserCheck className="h-3 w-3" /> Approve
                           </button>
@@ -316,7 +316,7 @@ export function AdminPage() {
                             await updateAdminUser(u.id, { is_active: !u.is_active });
                             await loadAdmin();
                           }}
-                          className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 text-[10px] text-[#453c61]"
+                          className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 text-[10px] text-[#b8c2ea]"
                         >
                           {u.is_active ? "Deactivate" : "Reactivate"}
                         </button>
@@ -329,14 +329,14 @@ export function AdminPage() {
           </section>
 
           <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#e2e8ff]">
               <ShieldCheck className="h-4 w-4 text-soc-blue" />
               <span>Active Sessions ({sessions.length})</span>
             </div>
             <div className="space-y-1.5 font-mono text-[11px]">
               {sessions.map((s) => (
                 <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-soc-border bg-soc-bg/60 px-3 py-1.5">
-                  <span className="text-[#2c224a]">
+                  <span className="text-[#e2e8ff]">
                     {s.username} ({s.role}) · {s.client_ip ?? "n/a"} · expires {s.expires_at.slice(0, 19)}
                   </span>
                   <button
@@ -345,7 +345,7 @@ export function AdminPage() {
                       await revokeAdminSession(s.id);
                       await loadAdmin();
                     }}
-                    className="rounded border border-[#d03460]/45 bg-[#fdecef] px-2 py-0.5 text-[10px] text-[#a82248]"
+                    className="rounded border border-[#ff2e7a]/45 bg-[#ff2e7a]/15 px-2 py-0.5 text-[10px] text-[#ff8cb8]"
                   >
                     Revoke
                   </button>
@@ -355,7 +355,7 @@ export function AdminPage() {
           </section>
 
           <section className="rounded-lg border border-soc-border bg-soc-surface p-4">
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#2c224a]">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#e2e8ff]">
               <ScrollText className="h-4 w-4 text-soc-accent" />
               <span>Immutable Audit Logs ({auditLogs.length})</span>
             </div>
@@ -373,10 +373,10 @@ export function AdminPage() {
                 <tbody className="divide-y divide-soc-border/40">
                   {auditLogs.map((log) => (
                     <tr key={log.id}>
-                      <td className="py-1 pr-2 text-[#6e6685]">{log.created_at.slice(11, 19)}</td>
-                      <td className="py-1 pr-2 text-[#2c224a]">{log.actor}</td>
-                      <td className="py-1 pr-2 text-[#4e2db3]">{log.action}</td>
-                      <td className="py-1 pr-2 text-[#453c61]">{log.outcome}</td>
+                      <td className="py-1 pr-2 text-[#7882b0]">{log.created_at.slice(11, 19)}</td>
+                      <td className="py-1 pr-2 text-[#e2e8ff]">{log.actor}</td>
+                      <td className="py-1 pr-2 text-[#7be6ff]">{log.action}</td>
+                      <td className="py-1 pr-2 text-[#b8c2ea]">{log.outcome}</td>
                       <td className="py-1 text-soc-muted">{log.details}</td>
                     </tr>
                   ))}

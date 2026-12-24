@@ -25,6 +25,10 @@ export interface PlatformMetrics {
   synthetic_events?: number;
   active_agents?: number;
   active_alerts: number;
+  alerts_critical?: number;
+  alerts_high?: number;
+  alerts_medium?: number;
+  alerts_low?: number;
   open_incidents: number;
   critical_incidents: number;
   iocs_indexed: number;

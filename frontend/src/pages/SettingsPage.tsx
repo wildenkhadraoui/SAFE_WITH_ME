@@ -41,7 +41,7 @@ export function SettingsPage() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
+          className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#e2e8ff]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -49,7 +49,7 @@ export function SettingsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
+        <div role="alert" className="rounded-lg border border-[#ff2e7a]/45 bg-[#2c0a1e]/75 px-4 py-3 text-xs text-[#ff8cb8]">
           {error}
         </div>
       )}
@@ -61,11 +61,11 @@ export function SettingsPage() {
               <Settings className="h-4 w-4 text-soc-accent" />
               User Profile & Role
             </div>
-            <div className="space-y-1 font-mono text-[11px] text-[#453c61]">
+            <div className="space-y-1 font-mono text-[11px] text-[#b8c2ea]">
               <div>Username: {settings.profile.username}</div>
               <div>Email: {settings.profile.email}</div>
               <div>
-                Role: <span className="text-[#4e2db3]">{settings.profile.role_label}</span>
+                Role: <span className="text-[#7be6ff]">{settings.profile.role_label}</span>
               </div>
             </div>
             <div className="pt-1">
@@ -76,7 +76,7 @@ export function SettingsPage() {
                 {settings.profile.permissions.map((perm) => (
                   <span
                     key={perm}
-                    className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] text-[#453c61]"
+                    className="rounded border border-soc-border bg-soc-bg px-1.5 py-0.5 font-mono text-[10px] text-[#b8c2ea]"
                   >
                     {perm}
                   </span>
@@ -87,28 +87,28 @@ export function SettingsPage() {
 
           <div className="space-y-2 rounded-lg border border-soc-border bg-soc-surface p-4 text-xs">
             <div className="flex items-center gap-2 font-semibold text-soc-ink">
-              <ShieldCheck className="h-4 w-4 text-emerald-700" />
+              <ShieldCheck className="h-4 w-4 text-[#34d399]" />
               Security & Runtime Guardrails
             </div>
-            <div className="space-y-1.5 font-mono text-[11px] text-[#453c61]">
+            <div className="space-y-1.5 font-mono text-[11px] text-[#b8c2ea]">
               <div>
                 Phase: <span className="text-soc-ink">{settings.health.current_phase}</span>
               </div>
               <div>
                 Database:{" "}
-                <span className={settings.health.database_connected ? "text-emerald-800" : "text-amber-900"}>
+                <span className={settings.health.database_connected ? "text-[#6ee7b7]" : "text-amber-200"}>
                   {settings.health.database_connected ? "Connected" : "Offline"}
                 </span>
               </div>
               <div>
                 Autonomous Response:{" "}
-                <span className="text-emerald-800">
+                <span className="text-[#6ee7b7]">
                   {settings.security_config.autonomous_response_enabled ? "ENABLED" : "DISABLED (SAFE)"}
                 </span>
               </div>
               <div>
                 Simulation Mode:{" "}
-                <span className="text-[#4e2db3]">
+                <span className="text-[#7be6ff]">
                   {settings.security_config.response_simulation_mode ? "SIMULATED" : "LIVE"}
                 </span>
               </div>
@@ -117,7 +117,7 @@ export function SettingsPage() {
             </div>
           </div>
 
-          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#453c61]">
+          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#b8c2ea]">
             <div className="mb-1 font-sans text-xs font-semibold text-soc-ink">
               Local AI Configuration
             </div>
@@ -127,7 +127,7 @@ export function SettingsPage() {
             <div>Context Window: {settings.ai_config.ollama_num_ctx}</div>
           </div>
 
-          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#453c61]">
+          <div className="space-y-1.5 rounded-lg border border-soc-border bg-soc-surface p-4 font-mono text-[11px] text-[#b8c2ea]">
             <div className="mb-1 font-sans text-xs font-semibold text-soc-ink">
               RAG Configuration
             </div>
@@ -147,7 +147,7 @@ export function SettingsPage() {
               <button
                 type="button"
                 onClick={() => void downloadSocReport("json")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#2c224a]"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#e2e8ff]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export JSON
@@ -155,7 +155,7 @@ export function SettingsPage() {
               <button
                 type="button"
                 onClick={() => void downloadSocReport("csv")}
-                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#2c224a]"
+                className="inline-flex items-center gap-1 rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-[11px] text-[#e2e8ff]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV

@@ -34,19 +34,19 @@ export function MitrePage() {
 
       <div className="flex flex-wrap gap-2 rounded-lg border border-soc-border bg-soc-surface p-3">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#6e6685]" />
+          <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#7882b0]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search technique ID or name..."
-            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-[#2c224a] placeholder:text-[#6e6685]"
+            className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-2.5 text-xs text-[#e2e8ff] placeholder:text-[#7882b0]"
           />
         </div>
         <select
           value={tactic}
           onChange={(e) => setTactic(e.target.value)}
-          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
+          className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#e2e8ff]"
         >
           <option value="">All tactics</option>
           <option value="Credential Access">Credential Access</option>
@@ -59,7 +59,7 @@ export function MitrePage() {
       </div>
 
       {error && (
-        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
+        <div role="alert" className="rounded-lg border border-[#ff2e7a]/45 bg-[#2c0a1e]/75 px-4 py-3 text-xs text-[#ff8cb8]">
           {error}
         </div>
       )}
@@ -73,22 +73,22 @@ export function MitrePage() {
                   href={tech.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#4e2db3] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#7be6ff] hover:underline"
                 >
                   {tech.technique_id}
                   <ExternalLink className="h-3 w-3" />
                 </a>
                 <h2 className="text-sm font-semibold text-soc-ink">{tech.name}</h2>
               </div>
-              <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-[#453c61]">
+              <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-[#b8c2ea]">
                 {tech.alert_count} alert(s)
               </span>
             </div>
-            <div className="text-[11px] font-medium text-[#095d99]">{tech.tactic}</div>
+            <div className="text-[11px] font-medium text-[#93c5fd]">{tech.tactic}</div>
             <p className="text-xs leading-relaxed text-soc-muted">{tech.description}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {tech.mapped_rules.map((r) => (
-                <span key={r} className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-[#453c61]">
+                <span key={r} className="rounded border border-soc-border bg-soc-bg px-2 py-0.5 font-mono text-[10px] text-[#b8c2ea]">
                   {r}
                 </span>
               ))}

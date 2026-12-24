@@ -5,19 +5,22 @@ export default {
     extend: {
       colors: {
         soc: {
-          bg: "#f5f3fa",
-          surface: "#ffffff",
-          elevated: "#ede8f9",
-          border: "#dcd4f0",
-          accent: "#6b46d9",
-          ink: "#1a1033",
-          muted: "#5b5373",
-          blue: "#0d74bd",
-          rose: "#d03460",
+          bg: "#050511",
+          surface: "#0b0d1f",
+          elevated: "#131633",
+          border: "#252b5c",
+          accent: "#00d4ff",
+          ink: "#eef3ff",
+          muted: "#8f99c9",
+          blue: "#2f80ff",
+          magenta: "#ff2e97",
+          violet: "#9d4edd",
+          rose: "#ff3377",
         },
       },
       boxShadow: {
-        "soc-card": "0 4px 20px -4px rgba(26, 16, 51, 0.06), 0 1px 3px rgba(107, 70, 217, 0.06)",
+        "soc-card": "0 8px 32px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(37, 43, 92, 0.55)",
+        "soc-glow": "0 0 24px -6px rgba(0, 212, 255, 0.35), 0 0 28px -10px rgba(255, 46, 151, 0.3)",
       },
       fontFamily: {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],

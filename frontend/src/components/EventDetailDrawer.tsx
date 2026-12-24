@@ -17,7 +17,7 @@ export function EventDetailDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#1a1033]/35 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-[#020208]/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Event details"
@@ -38,7 +38,7 @@ export function EventDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close event details"
-            className="rounded-md border border-soc-border bg-soc-elevated p-1.5 text-[#453c61] transition hover:text-soc-ink"
+            className="rounded-md border border-soc-border bg-soc-elevated p-1.5 text-[#b8c2ea] transition hover:text-soc-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -56,16 +56,16 @@ export function EventDetailDrawer({
                   origin={event.data_origin}
                   isSynthetic={event.is_synthetic}
                 />
-                <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] uppercase text-[#4e2db3]">
+                <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] uppercase text-[#7be6ff]">
                   {event.source_system}
                 </span>
-                <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-[#453c61]">
+                <span className="rounded-full border border-soc-border bg-soc-elevated px-2 py-0.5 font-mono text-[10px] text-[#b8c2ea]">
                   score: {event.severity_score}/100
                 </span>
               </div>
 
               {event.is_synthetic && (
-                <div className="rounded-md border border-[#6b46d9]/35 bg-[#f2effd] px-3 py-2 text-[11px] text-[#522ebc]">
+                <div className="rounded-md border border-[#ff2e97]/35 bg-[#191038]/80 px-3 py-2 text-[11px] text-[#ff93ca]">
                   This record is explicitly tagged as{" "}
                   <strong>{event.data_origin.toUpperCase()}</strong> data for
                   testing/demonstration and is not real production telemetry.
@@ -73,8 +73,8 @@ export function EventDetailDrawer({
               )}
 
               <div>
-                <h3 className="mb-1 font-semibold text-[#453c61]">Description</h3>
-                <p className="rounded-md border border-soc-border bg-soc-bg/70 p-3 leading-relaxed text-[#2c224a]">
+                <h3 className="mb-1 font-semibold text-[#b8c2ea]">Description</h3>
+                <p className="rounded-md border border-soc-border bg-soc-bg/70 p-3 leading-relaxed text-[#e2e8ff]">
                   {event.description}
                 </p>
               </div>
@@ -111,10 +111,10 @@ export function EventDetailDrawer({
                     key={label}
                     className="border-b border-soc-border/50 pb-1.5"
                   >
-                    <dt className="text-[10px] uppercase tracking-wider text-[#6e6685]">
+                    <dt className="text-[10px] uppercase tracking-wider text-[#7882b0]">
                       {label}
                     </dt>
-                    <dd className="mt-0.5 break-all font-mono text-[11px] text-[#2c224a]">
+                    <dd className="mt-0.5 break-all font-mono text-[11px] text-[#e2e8ff]">
                       {value}
                     </dd>
                   </div>
@@ -122,10 +122,10 @@ export function EventDetailDrawer({
               </dl>
 
               <div>
-                <h3 className="mb-1 font-semibold text-[#453c61]">
+                <h3 className="mb-1 font-semibold text-[#b8c2ea]">
                   Preserved Raw Event Evidence
                 </h3>
-                <pre className="max-h-72 overflow-auto rounded-md border border-soc-border bg-soc-bg p-3 font-mono text-[11px] leading-relaxed text-[#095d99]">
+                <pre className="max-h-72 overflow-auto rounded-md border border-soc-border bg-soc-bg p-3 font-mono text-[11px] leading-relaxed text-[#93c5fd]">
                   {JSON.stringify(event.raw_event, null, 2)}
                 </pre>
               </div>

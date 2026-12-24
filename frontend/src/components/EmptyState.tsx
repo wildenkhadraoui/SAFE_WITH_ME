@@ -18,12 +18,12 @@ export function EmptyState({
       <div className="mb-3 rounded-full border border-soc-border bg-soc-elevated p-3 text-soc-muted">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="text-sm font-semibold text-[#2c224a]">{title}</h3>
+      <h3 className="text-sm font-semibold text-[#e2e8ff]">{title}</h3>
       <p className="mt-1.5 max-w-md text-xs leading-relaxed text-soc-muted">
         {description}
       </p>
       {phaseLabel && (
-        <span className="mt-3 rounded-full border border-[#6b46d9]/40 bg-[#efeafd] px-2.5 py-0.5 font-mono text-[11px] text-[#4e2db3]">
+        <span className="mt-3 rounded-full border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-2.5 py-0.5 font-mono text-[11px] text-[#7be6ff]">
           {phaseLabel}
         </span>
       )}

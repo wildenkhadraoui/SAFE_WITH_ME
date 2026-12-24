@@ -92,7 +92,7 @@ export function CorrelationPage() {
             type="button"
             onClick={() => void handleRun()}
             disabled={running}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#7c3aed] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#9333ea] disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             {running ? "Correlating..." : "Run Correlation"}
@@ -100,7 +100,7 @@ export function CorrelationPage() {
           <button
             type="button"
             onClick={() => void loadData()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#e2e8ff]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -109,7 +109,7 @@ export function CorrelationPage() {
       </div>
 
       {runResult && (
-        <div className="rounded-lg border border-emerald-600/35 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
+        <div className="rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-4 py-2.5 text-xs text-[#6ee7b7]">
           Analyzed <strong>{runResult.alerts_analyzed}</strong> alerts ({runResult.window_minutes}m window) → Created{" "}
           <strong>{runResult.incidents_created}</strong> cluster(s), skipped{" "}
           <strong>{runResult.duplicates_skipped}</strong> duplicate(s).
@@ -117,13 +117,13 @@ export function CorrelationPage() {
       )}
 
       {promotedMsg && (
-        <div className="rounded-lg border border-[#6b46d9]/40 bg-[#f2effd] px-4 py-2.5 text-xs text-[#4e2db3]">
+        <div className="rounded-lg border border-[#00d4ff]/40 bg-[#191038]/80 px-4 py-2.5 text-xs text-[#7be6ff]">
           {promotedMsg}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
+        <div role="alert" className="rounded-lg border border-[#ff2e7a]/45 bg-[#2c0a1e]/75 px-4 py-3 text-xs text-[#ff8cb8]">
           {error}
         </div>
       )}
@@ -145,7 +145,7 @@ export function CorrelationPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={inc.severity} />
                   <OriginBadge origin={inc.data_origin} isSynthetic={inc.is_synthetic} />
-                  <span className="font-mono text-xs font-semibold text-[#4e2db3]">
+                  <span className="font-mono text-xs font-semibold text-[#7be6ff]">
                     Risk: {inc.risk_score.toFixed(1)}/100
                   </span>
                 </div>
@@ -159,19 +159,19 @@ export function CorrelationPage() {
                   type="button"
                   disabled={promotingId === inc.id}
                   onClick={() => void handlePromote(inc.id)}
-                  className="rounded border border-[#6b46d9]/40 bg-[#efeafd] px-2 py-0.5 text-[10px] text-[#4e2db3] hover:bg-[#e4dbfb] disabled:opacity-50"
+                  className="rounded border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-2 py-0.5 text-[10px] text-[#7be6ff] hover:bg-[#00d4ff]/20 disabled:opacity-50"
                 >
                   {promotingId === inc.id ? "Promoting..." : "Promote to Incident Case"}
                 </button>
               </div>
             </div>
-            <p className="rounded border border-soc-border bg-soc-bg/60 p-2.5 text-xs text-[#453c61]">
+            <p className="rounded border border-soc-border bg-soc-bg/60 p-2.5 text-xs text-[#b8c2ea]">
               {inc.correlation_reason}
             </p>
             <div className="flex flex-wrap gap-4 font-mono text-[11px] text-soc-muted">
-              <span>Hosts: <strong className="text-[#2c224a]">{inc.affected_hosts.join(", ") || "—"}</strong></span>
-              <span>IPs: <strong className="text-[#2c224a]">{inc.related_ips.join(", ") || "—"}</strong></span>
-              <span>Users: <strong className="text-[#2c224a]">{inc.related_users.join(", ") || "—"}</strong></span>
+              <span>Hosts: <strong className="text-[#e2e8ff]">{inc.affected_hosts.join(", ") || "—"}</strong></span>
+              <span>IPs: <strong className="text-[#e2e8ff]">{inc.related_ips.join(", ") || "—"}</strong></span>
+              <span>Users: <strong className="text-[#e2e8ff]">{inc.related_users.join(", ") || "—"}</strong></span>
             </div>
           </div>
         ))}

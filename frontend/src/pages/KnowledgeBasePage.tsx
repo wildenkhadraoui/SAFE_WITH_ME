@@ -159,7 +159,7 @@ export function KnowledgeBasePage() {
             type="button"
             disabled={seeding}
             onClick={() => void handleSeed()}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#7c3aed] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#9333ea] disabled:opacity-50"
           >
             <Sparkles className="h-3.5 w-3.5" />
             {seeding ? "Indexing..." : "Seed Defensive KB"}
@@ -167,7 +167,7 @@ export function KnowledgeBasePage() {
           <button
             type="button"
             onClick={() => void loadAll()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#2c224a]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-soc-border bg-soc-elevated px-3 py-1.5 text-xs text-[#e2e8ff]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -176,12 +176,12 @@ export function KnowledgeBasePage() {
       </div>
 
       {notice && (
-        <div className="rounded-lg border border-emerald-600/35 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
+        <div className="rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-4 py-2.5 text-xs text-[#6ee7b7]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-lg border border-[#d03460]/45 bg-[#fdf1f4] px-4 py-3 text-xs text-[#a82248]">
+        <div role="alert" className="rounded-lg border border-[#ff2e7a]/45 bg-[#2c0a1e]/75 px-4 py-3 text-xs text-[#ff8cb8]">
           {error}
         </div>
       )}
@@ -195,26 +195,26 @@ export function KnowledgeBasePage() {
         </div>
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[11px] text-soc-muted">Knowledge Chunks</div>
-          <div className="mt-1 font-mono text-xl font-semibold text-[#4e2db3]">
+          <div className="mt-1 font-mono text-xl font-semibold text-[#7be6ff]">
             {stats?.total_chunks ?? 0}
           </div>
         </div>
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[11px] text-soc-muted">Embedding Model</div>
-          <div className="mt-1 truncate font-mono text-xs font-semibold text-[#095d99]">
+          <div className="mt-1 truncate font-mono text-xs font-semibold text-[#93c5fd]">
             {health?.embedding.status.toUpperCase() ?? "—"} ({health?.embedding.device ?? "cpu"})
           </div>
-          <div className="truncate font-mono text-[10px] text-[#6e6685]">
+          <div className="truncate font-mono text-[10px] text-[#7882b0]">
             {health?.embedding.model_name}
           </div>
         </div>
         <div className="rounded-lg border border-soc-border bg-soc-surface p-3">
           <div className="text-[11px] text-soc-muted">ChromaDB Vector Store</div>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-800">
+          <div className="mt-1 flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6ee7b7]">
             <Database className="h-3.5 w-3.5" />
             {health?.vector_store.status.toUpperCase() ?? "—"} ({health?.vector_store.chunk_count ?? 0})
           </div>
-          <div className="truncate font-mono text-[10px] text-[#6e6685]">
+          <div className="truncate font-mono text-[10px] text-[#7882b0]">
             {health?.vector_store.collection_name}
           </div>
         </div>
@@ -230,21 +230,21 @@ export function KnowledgeBasePage() {
         </h2>
         <div className="flex flex-wrap gap-2">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#6e6685]" />
+            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#7882b0]" />
             <input
               type="text"
               aria-label="Search knowledge base"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. How should I investigate SSH brute force with accepted login?"
-              className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-3 text-xs text-soc-ink placeholder:text-[#6e6685]"
+              className="w-full rounded-md border border-soc-border bg-soc-bg py-1.5 pl-8 pr-3 text-xs text-soc-ink placeholder:text-[#7882b0]"
             />
           </div>
           <select
             aria-label="Search mode"
             value={searchMode}
             onChange={(e) => setSearchMode(e.target.value as typeof searchMode)}
-            className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
+            className="rounded-md border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#e2e8ff]"
           >
             <option value="hybrid">Hybrid (Vector + Keyword)</option>
             <option value="semantic">Semantic (Vector Only)</option>
@@ -253,7 +253,7 @@ export function KnowledgeBasePage() {
           <button
             type="submit"
             disabled={searching || !query.trim()}
-            className="rounded-md bg-[#6b46d9] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#5833c4] disabled:opacity-50"
+            className="rounded-md bg-[#0099d6] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#00b4f5] disabled:opacity-50"
           >
             {searching ? "Searching..." : "Search"}
           </button>
@@ -265,7 +265,7 @@ export function KnowledgeBasePage() {
               {searchResults.total} relevant chunk(s) returned ({searchResults.mode})
             </div>
             {searchResults.results.length === 0 ? (
-              <p className="text-xs text-[#6e6685]">No chunks met the relevance threshold.</p>
+              <p className="text-xs text-[#7882b0]">No chunks met the relevance threshold.</p>
             ) : (
               searchResults.results.map((hit) => (
                 <div
@@ -274,17 +274,17 @@ export function KnowledgeBasePage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                      <span className="font-semibold text-[#4e2db3]">{hit.filename}</span>
+                      <span className="font-semibold text-[#7be6ff]">{hit.filename}</span>
                       {hit.section && <span className="text-soc-muted">· {hit.section}</span>}
                       {hit.page_number !== null && (
-                        <span className="text-[#6e6685]">p.{hit.page_number}</span>
+                        <span className="text-[#7882b0]">p.{hit.page_number}</span>
                       )}
                     </div>
-                    <span className="rounded border border-[#0d74bd]/40 bg-[#eaf4fc] px-2 py-0.5 font-mono text-[10px] text-[#095d99]">
+                    <span className="rounded border border-[#2f80ff]/45 bg-[#2f80ff]/14 px-2 py-0.5 font-mono text-[10px] text-[#93c5fd]">
                       score: {hit.score.toFixed(3)} ({hit.retrieval_mode})
                     </span>
                   </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[11px] leading-relaxed text-[#453c61]">
+                  <p className="mt-1.5 whitespace-pre-wrap text-[11px] leading-relaxed text-[#b8c2ea]">
                     {hit.content}
                   </p>
                 </div>
@@ -308,19 +308,19 @@ export function KnowledgeBasePage() {
           aria-label="Upload document"
           accept=".pdf,.txt,.md,.markdown,.docx,.json,.csv"
           onChange={(e) => setUploadFile(e.target.files?.[0] ?? null)}
-          className="text-xs text-[#453c61] file:mr-2 file:rounded file:border-0 file:bg-soc-elevated file:px-2.5 file:py-1 file:text-xs file:text-[#4e2db3] md:col-span-2"
+          className="text-xs text-[#b8c2ea] file:mr-2 file:rounded file:border-0 file:bg-soc-elevated file:px-2.5 file:py-1 file:text-xs file:text-[#7be6ff] md:col-span-2"
         />
         <input
           type="text"
           value={uploadTitle}
           onChange={(e) => setUploadTitle(e.target.value)}
           placeholder="Optional display title"
-          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#2c224a]"
+          className="rounded border border-soc-border bg-soc-bg px-2.5 py-1.5 text-xs text-[#e2e8ff]"
         />
         <select
           value={uploadSourceType}
           onChange={(e) => setUploadSourceType(e.target.value)}
-          className="rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#2c224a]"
+          className="rounded border border-soc-border bg-soc-bg px-2 py-1.5 text-xs text-[#e2e8ff]"
         >
           <option value="cyber_playbook">Playbook</option>
           <option value="mitre_attack">MITRE ATT&CK</option>
@@ -331,7 +331,7 @@ export function KnowledgeBasePage() {
         <button
           type="submit"
           disabled={!uploadFile || uploading}
-          className="rounded-md bg-[#0d74bd] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#095d99] disabled:opacity-50"
+          className="rounded-md bg-[#7c3aed] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#9333ea] disabled:opacity-50"
         >
           {uploading ? "Indexing..." : "Upload & Index"}
         </button>
@@ -349,12 +349,12 @@ export function KnowledgeBasePage() {
               value={docSearch}
               onChange={(e) => setDocSearch(e.target.value)}
               placeholder="Filter documents..."
-              className="rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-[#2c224a]"
+              className="rounded border border-soc-border bg-soc-bg px-2.5 py-1 text-xs text-[#e2e8ff]"
             />
             <select
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
-              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#2c224a]"
+              className="rounded border border-soc-border bg-soc-bg px-2 py-1 text-xs text-[#e2e8ff]"
             >
               <option value="">All types</option>
               <option value="cyber_playbook">Playbook</option>
@@ -389,20 +389,20 @@ export function KnowledgeBasePage() {
                 {docs.map((doc) => (
                   <tr key={doc.id}>
                     <td className="py-2 pr-3">
-                      <div className="font-medium text-[#2c224a]">{doc.title}</div>
-                      <div className="font-mono text-[10px] text-[#6e6685]">{doc.filename}</div>
+                      <div className="font-medium text-[#e2e8ff]">{doc.title}</div>
+                      <div className="font-mono text-[10px] text-[#7882b0]">{doc.filename}</div>
                     </td>
-                    <td className="py-2 font-mono text-[11px] text-[#4e2db3]">{doc.source_type}</td>
+                    <td className="py-2 font-mono text-[11px] text-[#7be6ff]">{doc.source_type}</td>
                     <td className="py-2 font-mono text-[11px] uppercase text-soc-muted">
                       {doc.file_format}
                     </td>
-                    <td className="py-2 font-mono text-[#2c224a]">{doc.chunk_count}</td>
+                    <td className="py-2 font-mono text-[#e2e8ff]">{doc.chunk_count}</td>
                     <td className="py-2">
                       <span
                         className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase ${
                           doc.status === "indexed"
-                            ? "border-emerald-600/35 bg-emerald-50 text-emerald-800"
-                            : "border-[#d03460]/45 bg-[#fdecef] text-[#a82248]"
+                            ? "border-emerald-400/35 bg-emerald-500/12 text-[#6ee7b7]"
+                            : "border-[#ff2e7a]/45 bg-[#ff2e7a]/15 text-[#ff8cb8]"
                         }`}
                       >
                         {doc.status}
@@ -413,7 +413,7 @@ export function KnowledgeBasePage() {
                         type="button"
                         aria-label={`Delete ${doc.filename}`}
                         onClick={() => void handleDelete(doc.id)}
-                        className="rounded p-1 text-soc-muted hover:bg-[#fdf1f4] hover:text-[#a82248]"
+                        className="rounded p-1 text-soc-muted hover:bg-[#2c0a1e]/75 hover:text-[#ff8cb8]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

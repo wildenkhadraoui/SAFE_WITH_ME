@@ -17,15 +17,30 @@ All planned phases (0–16) are implemented and verified. See [FINAL_ACCEPTANCE_
 
 ---
 
-## Screenshots (Real Live Captures — Microsoft Edge)
+## Screenshots (Real Live Captures — Neon Cyber Shield UI)
 
-### SOC Overview (`8/8` Healthy Dependencies, Simulation-Only Guardrails)
-![SAFE_WITH_ME SOC Overview](docs/phase15/evidence/dashboard.png)
+> 📄 **Full Printable Report:** Download [SAFE_WITH_ME_Complete_Technical_Report.pdf](docs/SAFE_WITH_ME_Complete_Technical_Report.pdf) for the complete architecture, every single functionality (all 16 modules), AI/RAG pipeline, security controls, benchmarks, and live screenshot gallery.
 
-### Security & Administration Sign-In (RBAC Enforced, Zero Hardcoded Secrets)
-![SAFE_WITH_ME Administration Login](docs/phase15/evidence/admin_login.png)
+### SOC Overview (`8/8` Healthy Dependencies, Live Severity Cards & Charts)
+![SAFE_WITH_ME SOC Overview](docs/screenshots/overview_dashboard.png)
 
-*(The 7 authenticated page screenshots await interactive password rotation of `p13_admin` — see [Browser E2E Results](docs/phase15/BROWSER_E2E_RESULTS.md).)*
+### Events Explorer & Alerts Triage
+![SAFE_WITH_ME Events Explorer](docs/screenshots/events_explorer.png)
+![SAFE_WITH_ME Alerts Triage](docs/screenshots/alerts_triage.png)
+
+### AI Security Analyst (Local `qwen2.5:1.5b`) & Hybrid RAG Knowledge Base (`49` Vectors)
+![SAFE_WITH_ME AI Security Analyst](docs/screenshots/ai_analyst_rag.png)
+![SAFE_WITH_ME Knowledge Base](docs/screenshots/knowledge_base.png)
+
+### Incident Management, Risk Analysis & Integrations
+![SAFE_WITH_ME Incident Management](docs/screenshots/incidents_management.png)
+![SAFE_WITH_ME Risk Analysis](docs/screenshots/risk_analysis.png)
+![SAFE_WITH_ME Integrations](docs/screenshots/integrations_live.png)
+
+### AI Model Laboratory & Security Sign-In (RBAC Enforced, Zero Secrets)
+![SAFE_WITH_ME AI Model Laboratory](docs/screenshots/ai_model_laboratory.png)
+![SAFE_WITH_ME Settings & Guardrails](docs/screenshots/settings_guardrails.png)
+![SAFE_WITH_ME Administration Login](docs/screenshots/admin_login.png)
 
 ---
 
@@ -120,6 +135,7 @@ npx.cmd playwright test
 
 ## Documentation Index
 
+- **Complete Technical PDF:** [SAFE_WITH_ME_Complete_Technical_Report.pdf](docs/SAFE_WITH_ME_Complete_Technical_Report.pdf)
 - **Architecture (10 Diagrams):** [System](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Backend](docs/architecture/BACKEND_ARCHITECTURE.md) · [Frontend](docs/architecture/FRONTEND_ARCHITECTURE.md) · [Database](docs/architecture/DATABASE_ARCHITECTURE.md) · [AI](docs/architecture/AI_ARCHITECTURE.md) · [RAG](docs/architecture/RAG_ARCHITECTURE.md) · [Security](docs/architecture/SECURITY_ARCHITECTURE.md)
 - **Deployment:** [Installation](docs/deployment/INSTALLATION_GUIDE.md) · [Docker](docs/deployment/DOCKER_DEPLOYMENT.md) · [Configuration](docs/deployment/CONFIGURATION_GUIDE.md) · [Backup & Restore](docs/deployment/BACKUP_AND_RESTORE.md) · [Troubleshooting](docs/deployment/TROUBLESHOOTING.md)
 - **User Guides:** [User](docs/user-guides/USER_GUIDE.md) · [SOC Analyst](docs/user-guides/SOC_ANALYST_GUIDE.md) · [Incident Response](docs/user-guides/INCIDENT_RESPONSE_GUIDE.md) · [AI Analyst](docs/user-guides/AI_ANALYST_GUIDE.md) · [Administration](docs/user-guides/ADMINISTRATION_GUIDE.md)
